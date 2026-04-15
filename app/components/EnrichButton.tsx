@@ -51,7 +51,7 @@ export default function EnrichButton({ remaining }: { remaining: number }) {
         to continue.
       </p>
       {result && (
-        <div className="rounded-md border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700">
+        <div className="flex flex-col gap-2 rounded-md border border-gray-200 bg-gray-50 p-3 text-sm text-gray-700">
           <div className="flex flex-wrap gap-x-4 gap-y-1">
             <span>
               Processed: <b>{result.processed}</b>
@@ -65,15 +65,23 @@ export default function EnrichButton({ remaining }: { remaining: number }) {
             <span>
               LinkedIns: <b>+{result.linkedinsFound}</b>
             </span>
-            {result.failed > 0 && (
-              <span className="text-yellow-700">
-                Failed (retry): <b>{result.failed}</b>
-              </span>
-            )}
+            <span>
+              Websites: <b>+{result.websitesFound}</b>
+            </span>
             <span className="text-gray-500">
               Remaining: <b>{result.remaining}</b>
             </span>
           </div>
+          {result.emailsFound > 0 && (
+            <div className="text-xs text-gray-500">
+              Source: {result.emailsFromAbout} from About · {result.emailsFromIg} from IG bio · {result.emailsFromWebsite} from website
+            </div>
+          )}
+          {result.igRateLimited && (
+            <div className="rounded bg-yellow-50 px-2 py-1 text-xs text-yellow-700">
+              ⛔ Instagram rate limited — try again in a few minutes
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -150,5 +150,8 @@ export function channelToLead(
     about_page_fetched: 0,
     enriched_at: null,
     description_preview: description.slice(0, 500) || null,
+    website_url: null,
+    ig_bio_fetched: 0,
+    website_fetched: 0,
   };
 }

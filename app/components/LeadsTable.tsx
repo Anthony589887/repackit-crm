@@ -33,6 +33,56 @@ function nicheBadge(niche: string): string {
   return NICHE_CLASS[niche] ?? "bg-gray-100 text-gray-700";
 }
 
+function enrichmentLevel(lead: {
+  about_page_fetched: number;
+  ig_bio_fetched: number;
+  website_fetched: number;
+  instagram_handle: string | null;
+  website_url: string | null;
+}): "full" | "partial" | "none" {
+  const aboutOk = lead.about_page_fetched === 1;
+  const igApplicable = !!lead.instagram_handle;
+  const igOk = !igApplicable || lead.ig_bio_fetched === 1;
+  const webApplicable = !!lead.website_url;
+  const webOk = !webApplicable || lead.website_fetched === 1;
+  if (aboutOk && igOk && webOk) return "full";
+  if (!aboutOk && lead.ig_bio_fetched === 0 && lead.website_fetched === 0)
+    return "none";
+  return "partial";
+}
+
+function EnrichBadge({
+  lead,
+}: {
+  lead: {
+    about_page_fetched: number;
+    ig_bio_fetched: number;
+    website_fetched: number;
+    instagram_handle: string | null;
+    website_url: string | null;
+  };
+}) {
+  const level = enrichmentLevel(lead);
+  const color =
+    level === "full"
+      ? "bg-green-500"
+      : level === "partial"
+        ? "bg-amber-400"
+        : "bg-gray-300";
+  const title =
+    level === "full"
+      ? "Fully enriched — all applicable levels fetched"
+      : level === "partial"
+        ? "Partially enriched — some levels still pending"
+        : "Not enriched";
+  return (
+    <span
+      className={`ml-1 inline-block h-1.5 w-1.5 rounded-full ${color}`}
+      title={title}
+    />
+  );
+}
+
 type SortKey = "subscribers" | "channel_name";
 type SortDir = "asc" | "desc";
 
@@ -58,6 +108,9 @@ export default function LeadsTable({
   const [hasInstagram, setHasInstagram] = useState(
     searchParams.get("hasInstagram") === "true",
   );
+  const [enrichment, setEnrichment] = useState(
+    searchParams.get("enrichment") ?? "",
+  );
 
   const [sortKey, setSortKey] = useState<SortKey>("subscribers");
   const [sortDir, setSortDir] = useState<SortDir>("desc");
@@ -75,10 +128,11 @@ export default function LeadsTable({
     if (status) params.set("status", status);
     if (hasEmail) params.set("hasEmail", "true");
     if (hasInstagram) params.set("hasInstagram", "true");
+    if (enrichment) params.set("enrichment", enrichment);
     const qs = params.toString();
     const url = qs ? `${pathname}?${qs}` : pathname;
     router.replace(url, { scroll: false });
-  }, [search, niche, status, hasEmail, hasInstagram, icpParam, pathname, router]);
+  }, [search, niche, status, hasEmail, hasInstagram, enrichment, icpParam, pathname, router]);
 
   const filtered = useMemo(() => {
     const s = search.trim().toLowerCase();
@@ -88,6 +142,10 @@ export default function LeadsTable({
       if (hasEmail && (!l.email || l.email === "")) return false;
       if (hasInstagram && (!l.instagram_handle || l.instagram_handle === ""))
         return false;
+      if (enrichment) {
+        const level = enrichmentLevel(l);
+        if (level !== enrichment) return false;
+      }
       if (s && !l.channel_name.toLowerCase().includes(s)) return false;
       return true;
     });
@@ -101,7 +159,7 @@ export default function LeadsTable({
       return sortDir === "desc" ? -cmp : cmp;
     });
     return sorted;
-  }, [leads, search, niche, status, hasEmail, hasInstagram, sortKey, sortDir]);
+  }, [leads, search, niche, status, hasEmail, hasInstagram, enrichment, sortKey, sortDir]);
 
   const stats = useMemo(() => {
     const withEmailCount = filtered.filter((l) => !!l.email).length;
@@ -110,7 +168,7 @@ export default function LeadsTable({
   }, [filtered]);
 
   const filtersActive =
-    !!search || !!niche || !!status || hasEmail || hasInstagram;
+    !!search || !!niche || !!status || hasEmail || hasInstagram || !!enrichment;
 
   const clearFilters = useCallback(() => {
     setSearch("");
@@ -118,6 +176,7 @@ export default function LeadsTable({
     setStatus("");
     setHasEmail(false);
     setHasInstagram(false);
+    setEnrichment("");
   }, []);
 
   function toggleSort(key: SortKey) {
@@ -228,6 +287,18 @@ export default function LeadsTable({
           Has Instagram
         </label>
 
+        <select
+          value={enrichment}
+          onChange={(e) => setEnrichment(e.target.value)}
+          className="rounded-md border border-gray-300 px-2 py-1.5 text-sm outline-none focus:border-gray-500"
+          title="Enrichment status"
+        >
+          <option value="">Enrichment: All</option>
+          <option value="full">Fully enriched</option>
+          <option value="partial">Partially enriched</option>
+          <option value="none">Not enriched</option>
+        </select>
+
         {filtersActive && (
           <button
             type="button"
@@ -314,9 +385,13 @@ export default function LeadsTable({
                           {truncateEmail(lead.email)}
                         </span>
                         <CopyButton value={lead.email} />
+                        <EnrichBadge lead={lead} />
                       </div>
                     ) : (
-                      <span className="text-gray-300">—</span>
+                      <span className="inline-flex items-center">
+                        <span className="text-gray-300">—</span>
+                        <EnrichBadge lead={lead} />
+                      </span>
                     )}
                   </td>
                   <td className="px-4 py-2.5 align-top">

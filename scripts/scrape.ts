@@ -38,7 +38,7 @@ import {
   searchChannels,
   YouTubeApiError,
 } from '../lib/youtube';
-import { enrichLead } from '../lib/enrichment';
+import { enrichLeadFull } from '../lib/enrichment';
 import type { Icp } from '../lib/icp';
 
 const VALID_ICPS: ReadonlySet<Icp> = new Set<Icp>(['icp1', 'icp2', 'icp3']);
@@ -235,65 +235,129 @@ async function cmdEnrich(args: Args): Promise<void> {
     return;
   }
 
-  let emailFound = 0;
-  let igFound = 0;
-  let liFound = 0;
-  let failed = 0;
+  const levelStats = {
+    aboutAttempted: 0,
+    aboutSucceeded: 0,
+    aboutEmails: 0,
+    igAttempted: 0,
+    igSucceeded: 0,
+    igEmails: 0,
+    igRateLimited: 0,
+    webAttempted: 0,
+    webSucceeded: 0,
+    webEmails: 0,
+    totalEmails: 0,
+    totalInstagrams: 0,
+    totalLinkedins: 0,
+  };
+
+  let igBlocked = false;
 
   for (let i = 0; i < leads.length; i++) {
     const lead = leads[i];
     const handle = lead.custom_url ?? lead.channel_name;
     const cleanHandle = handle.startsWith('@') ? handle : `@${handle}`;
     const label = `[${i + 1}/${leads.length}] ${cleanHandle}`;
+
     try {
-      const result = await enrichLead(lead);
-      if (result.failed) {
-        failed++;
-        console.log(`${label} — ⚠️ About page fetch failed, will retry next run`);
-      } else {
-        const updates: Parameters<typeof updateLeadContacts>[1] = {
-          about_page_fetched: 1,
-          enriched_at: new Date().toISOString(),
-          all_links: result.allLinks.length ? JSON.stringify(result.allLinks) : null,
-        };
-        if (!lead.email && result.email) {
-          updates.email = result.email;
-          updates.email_source = 'about_page';
-          emailFound++;
-        }
-        if (!lead.instagram_handle && result.instagram) {
-          updates.instagram_handle = result.instagram.handle;
-          updates.instagram_url = result.instagram.url;
-          updates.instagram_source = 'about_page';
-          igFound++;
-        }
-        if (!lead.linkedin_url && result.linkedin) {
-          updates.linkedin_url = result.linkedin;
-          liFound++;
-        }
-        await updateLeadContacts(lead.id, updates);
-        const emailMark = result.email ? `✅ email: ${result.email}` : '❌ email';
-        const igMark = result.instagram ? `✅ IG: @${result.instagram.handle}` : '❌ IG';
-        const liMark = result.linkedin ? '✅ LinkedIn' : '❌ LinkedIn';
-        console.log(`${label} — ${emailMark}, ${igMark}, ${liMark}`);
+      const r = await enrichLeadFull(lead, { skipInstagramBio: igBlocked });
+
+      // Persist
+      await updateLeadContacts(lead.id, {
+        email: r.email ?? null,
+        email_source: r.emailSource ?? null,
+        instagram_handle: r.instagramHandle ?? null,
+        instagram_url: r.instagramUrl ?? null,
+        instagram_source: r.instagramSource ?? null,
+        linkedin_url: r.linkedinUrl ?? null,
+        website_url: r.websiteUrl ?? null,
+        all_links: r.allLinks.length ? JSON.stringify(r.allLinks) : null,
+        about_page_fetched: r.aboutPageFetched,
+        ig_bio_fetched: r.igBioFetched,
+        website_fetched: r.websiteFetched,
+        enriched_at: new Date().toISOString(),
+      });
+
+      // Stats
+      if (r.levelsAttempted.includes('about_page')) levelStats.aboutAttempted++;
+      if (r.levelsSucceeded.includes('about_page')) levelStats.aboutSucceeded++;
+      if (r.emailFoundAt === 'about_page') levelStats.aboutEmails++;
+      if (r.levelsAttempted.includes('instagram_bio')) levelStats.igAttempted++;
+      if (r.levelsSucceeded.includes('instagram_bio')) levelStats.igSucceeded++;
+      if (r.emailFoundAt === 'instagram_bio') levelStats.igEmails++;
+      if (r.igRateLimited) levelStats.igRateLimited++;
+      if (r.levelsAttempted.includes('website')) levelStats.webAttempted++;
+      if (r.levelsSucceeded.includes('website')) levelStats.webSucceeded++;
+      if (r.emailFoundAt === 'website') levelStats.webEmails++;
+      if (r.newEmail) levelStats.totalEmails++;
+      if (r.newInstagram) levelStats.totalInstagrams++;
+      if (r.newLinkedin) levelStats.totalLinkedins++;
+
+      // Per-lead log
+      const aboutMark = r.levelsAttempted.includes('about_page')
+        ? r.levelsSucceeded.includes('about_page')
+          ? '✅'
+          : '⚠️'
+        : 'skipped';
+      const igMark = r.levelsAttempted.includes('instagram_bio')
+        ? r.igRateLimited
+          ? '⛔ blocked'
+          : r.emailFoundAt === 'instagram_bio'
+            ? '✅ email found'
+            : r.levelsSucceeded.includes('instagram_bio')
+              ? '✅ no email'
+              : '⚠️ failed'
+        : igBlocked
+          ? 'skipped (rate-limited)'
+          : 'skipped';
+      const webMark = r.levelsAttempted.includes('website')
+        ? r.emailFoundAt === 'website'
+          ? '✅ email found'
+          : r.levelsSucceeded.includes('website')
+            ? '✅ no email'
+            : '⚠️ failed'
+        : 'skipped';
+
+      const summary = r.email
+        ? ` → ${r.email} (from ${r.emailSource})`
+        : '';
+      console.log(
+        `${label} — About: ${aboutMark} | IG bio: ${igMark} | Website: ${webMark}${summary}`,
+      );
+
+      // Stop Level-3 for remaining leads if rate-limited
+      if (r.igRateLimited && !igBlocked) {
+        igBlocked = true;
+        console.log(
+          `[IG] Rate limited after ${levelStats.igAttempted} profile${levelStats.igAttempted === 1 ? '' : 's'}, stopping IG enrichment for remaining leads`,
+        );
       }
     } catch (err) {
-      failed++;
       console.log(`${label} — ⚠️ error: ${(err as Error).message}`);
     }
 
     if (i < leads.length - 1) {
-      await new Promise((r) => setTimeout(r, 2000));
+      // Base delay + extra if we just fetched IG
+      const didIg = !igBlocked;
+      await new Promise((r) => setTimeout(r, didIg ? 3000 : 2000));
     }
   }
 
   console.log('');
-  console.log('✅ Enrichment complete');
+  console.log('✅ Enrichment v2 complete');
   console.log(`Processed: ${leads.length}`);
-  console.log(`Email found: ${emailFound}`);
-  console.log(`Instagram found: ${igFound}`);
-  console.log(`LinkedIn found: ${liFound}`);
-  console.log(`Failed (will retry): ${failed}`);
+  console.log(
+    `Level 2 (About page): ${levelStats.aboutSucceeded}/${levelStats.aboutAttempted} fetched, ${levelStats.aboutEmails} emails found`,
+  );
+  console.log(
+    `Level 3 (IG bio): ${levelStats.igSucceeded}/${levelStats.igAttempted} fetched, ${levelStats.igEmails} emails found, ${levelStats.igRateLimited} rate-limited`,
+  );
+  console.log(
+    `Level 4 (Website): ${levelStats.webSucceeded}/${levelStats.webAttempted} fetched, ${levelStats.webEmails} emails found`,
+  );
+  console.log(`Total emails found this run: ${levelStats.totalEmails}`);
+  console.log(`Total Instagram found this run: ${levelStats.totalInstagrams}`);
+  console.log(`Total LinkedIn found this run: ${levelStats.totalLinkedins}`);
 }
 
 // ---------------- dispatcher ----------------

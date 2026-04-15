@@ -22,7 +22,7 @@ import {
   searchChannels,
   YouTubeApiError,
 } from "@/lib/youtube";
-import { enrichLead } from "@/lib/enrichment";
+import { enrichLeadFull } from "@/lib/enrichment";
 import type { Icp } from "@/lib/icp";
 import type { InValue } from "@libsql/client";
 
@@ -194,9 +194,13 @@ export async function scrapeFromUi(
 export interface EnrichUiResult {
   processed: number;
   emailsFound: number;
+  emailsFromAbout: number;
+  emailsFromIg: number;
+  emailsFromWebsite: number;
   instagramsFound: number;
   linkedinsFound: number;
-  failed: number;
+  websitesFound: number;
+  igRateLimited: boolean;
   remaining: number;
 }
 
@@ -205,58 +209,64 @@ export async function enrichFromUi(limit: number): Promise<EnrichUiResult> {
   const leads = await getUnenrichedLeads(cap);
 
   let emailsFound = 0;
+  let emailsFromAbout = 0;
+  let emailsFromIg = 0;
+  let emailsFromWebsite = 0;
   let instagramsFound = 0;
   let linkedinsFound = 0;
-  let failed = 0;
+  let websitesFound = 0;
+  let igRateLimited = false;
 
   for (let i = 0; i < leads.length; i++) {
     const lead = leads[i];
     try {
-      const result = await enrichLead(lead);
-      if (result.failed) {
-        failed++;
-      } else {
-        const updates: Parameters<typeof updateLeadContacts>[1] = {
-          about_page_fetched: 1,
-          enriched_at: new Date().toISOString(),
-          all_links: result.allLinks.length
-            ? JSON.stringify(result.allLinks)
-            : null,
-        };
-        if (!lead.email && result.email) {
-          updates.email = result.email;
-          updates.email_source = "about_page";
-          emailsFound++;
-        }
-        if (!lead.instagram_handle && result.instagram) {
-          updates.instagram_handle = result.instagram.handle;
-          updates.instagram_url = result.instagram.url;
-          updates.instagram_source = "about_page";
-          instagramsFound++;
-        }
-        if (!lead.linkedin_url && result.linkedin) {
-          updates.linkedin_url = result.linkedin;
-          linkedinsFound++;
-        }
-        await updateLeadContacts(lead.id, updates);
+      const r = await enrichLeadFull(lead, { skipInstagramBio: igRateLimited });
+
+      await updateLeadContacts(lead.id, {
+        email: r.email ?? null,
+        email_source: r.emailSource ?? null,
+        instagram_handle: r.instagramHandle ?? null,
+        instagram_url: r.instagramUrl ?? null,
+        instagram_source: r.instagramSource ?? null,
+        linkedin_url: r.linkedinUrl ?? null,
+        website_url: r.websiteUrl ?? null,
+        all_links: r.allLinks.length ? JSON.stringify(r.allLinks) : null,
+        about_page_fetched: r.aboutPageFetched,
+        ig_bio_fetched: r.igBioFetched,
+        website_fetched: r.websiteFetched,
+        enriched_at: new Date().toISOString(),
+      });
+
+      if (r.newEmail) {
+        emailsFound++;
+        if (r.emailFoundAt === "about_page") emailsFromAbout++;
+        else if (r.emailFoundAt === "instagram_bio") emailsFromIg++;
+        else if (r.emailFoundAt === "website") emailsFromWebsite++;
       }
+      if (r.newInstagram) instagramsFound++;
+      if (r.newLinkedin) linkedinsFound++;
+      if (r.newWebsite) websitesFound++;
+      if (r.igRateLimited) igRateLimited = true;
     } catch {
-      failed++;
+      // swallow — this lead failed but continue with others
     }
     if (i < leads.length - 1) {
-      await new Promise((r) => setTimeout(r, 2000));
+      await new Promise((r) => setTimeout(r, igRateLimited ? 2000 : 3000));
     }
   }
 
-  // Remaining count for UI
   const remaining = (await getUnenrichedLeads(1000)).length;
 
   return {
     processed: leads.length,
     emailsFound,
+    emailsFromAbout,
+    emailsFromIg,
+    emailsFromWebsite,
     instagramsFound,
     linkedinsFound,
-    failed,
+    websitesFound,
+    igRateLimited,
     remaining,
   };
 }

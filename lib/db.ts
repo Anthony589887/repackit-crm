@@ -30,6 +30,9 @@ export interface Lead {
   about_page_fetched: number;
   enriched_at: string | null;
   description_preview: string | null;
+  website_url: string | null;
+  ig_bio_fetched: number;
+  website_fetched: number;
   created_at?: string;
   updated_at?: string;
 }
@@ -106,6 +109,9 @@ export async function initDb(): Promise<void> {
           enriched_at TEXT,
           description_preview TEXT,
           icp TEXT,
+          website_url TEXT,
+          ig_bio_fetched INTEGER NOT NULL DEFAULT 0,
+          website_fetched INTEGER NOT NULL DEFAULT 0,
           created_at TEXT NOT NULL DEFAULT (datetime('now')),
           updated_at TEXT NOT NULL DEFAULT (datetime('now'))
         )`,
@@ -115,6 +121,19 @@ export async function initDb(): Promise<void> {
       ],
       'write',
     );
+    // Idempotent ALTERs for pre-existing tables (ignore "duplicate column" errors)
+    const alters = [
+      'ALTER TABLE leads ADD COLUMN website_url TEXT',
+      'ALTER TABLE leads ADD COLUMN ig_bio_fetched INTEGER NOT NULL DEFAULT 0',
+      'ALTER TABLE leads ADD COLUMN website_fetched INTEGER NOT NULL DEFAULT 0',
+    ];
+    for (const sql of alters) {
+      try {
+        await db.execute(sql);
+      } catch {
+        // column already exists
+      }
+    }
   })();
   await globalThis.__leadsDbInitPromise;
 }
@@ -151,6 +170,12 @@ function rowToLead(row: Row): Lead {
     enriched_at: row.enriched_at === null ? null : String(row.enriched_at),
     description_preview:
       row.description_preview === null ? null : String(row.description_preview),
+    website_url:
+      row.website_url === null || row.website_url === undefined
+        ? null
+        : String(row.website_url),
+    ig_bio_fetched: Number(row.ig_bio_fetched ?? 0),
+    website_fetched: Number(row.website_fetched ?? 0),
     icp:
       row.icp === null || row.icp === undefined
         ? null
@@ -241,6 +266,9 @@ export async function upsertLead(input: UpsertLeadInput): Promise<Lead> {
     input.enriched_at,
     input.description_preview,
     icp,
+    input.website_url ?? null,
+    input.ig_bio_fetched ?? 0,
+    input.website_fetched ?? 0,
   ];
   const sql = `
     INSERT INTO leads (
@@ -248,8 +276,9 @@ export async function upsertLead(input: UpsertLeadInput): Promise<Lead> {
       total_views, video_count, country, niche, sub_niche, source_query,
       email, email_source, instagram_handle, instagram_url, instagram_source,
       linkedin_url, all_links, status, notes, contacted_at, responded_at,
-      scraped_at, about_page_fetched, enriched_at, description_preview, icp
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      scraped_at, about_page_fetched, enriched_at, description_preview, icp,
+      website_url, ig_bio_fetched, website_fetched
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(channel_id) DO UPDATE SET
       channel_name = excluded.channel_name,
       custom_url = COALESCE(leads.custom_url, excluded.custom_url),
@@ -270,6 +299,7 @@ export async function upsertLead(input: UpsertLeadInput): Promise<Lead> {
       all_links = COALESCE(leads.all_links, excluded.all_links),
       description_preview = COALESCE(leads.description_preview, excluded.description_preview),
       icp = COALESCE(leads.icp, excluded.icp),
+      website_url = COALESCE(leads.website_url, excluded.website_url),
       updated_at = datetime('now')
     RETURNING *
   `;
@@ -323,6 +353,9 @@ export type LeadContactUpdates = Partial<
     | 'all_links'
     | 'about_page_fetched'
     | 'enriched_at'
+    | 'website_url'
+    | 'ig_bio_fetched'
+    | 'website_fetched'
   >
 >;
 
@@ -391,11 +424,57 @@ export async function getStats(): Promise<Stats> {
 
 export async function getUnenrichedLeads(limit: number): Promise<Lead[]> {
   await initDb();
+  // Pick leads where at least one enrichment level is still pending AND
+  // we don't already have an email (no point re-trying for an email we have).
+  // Prioritize: (a) no email yet, (b) at least one level still un-fetched.
   const res = await db.execute({
-    sql: 'SELECT * FROM leads WHERE about_page_fetched = 0 ORDER BY subscribers DESC LIMIT ?',
+    sql: `SELECT * FROM leads
+           WHERE (email IS NULL OR email = '')
+             AND (
+               about_page_fetched = 0
+               OR (instagram_handle IS NOT NULL AND instagram_handle != '' AND ig_bio_fetched = 0)
+               OR (website_url IS NOT NULL AND website_url != '' AND website_fetched = 0)
+             )
+           ORDER BY subscribers DESC
+           LIMIT ?`,
     args: [limit],
   });
   return res.rows.map(rowToLead);
+}
+
+export async function getEnrichmentStats(): Promise<{
+  total: number;
+  fully: number;
+  partially: number;
+  notStarted: number;
+}> {
+  await initDb();
+  const total = Number(
+    (await db.execute('SELECT COUNT(*) as c FROM leads')).rows[0].c,
+  );
+  const fully = Number(
+    (
+      await db.execute(
+        `SELECT COUNT(*) as c FROM leads
+           WHERE about_page_fetched = 1
+             AND (instagram_handle IS NULL OR instagram_handle = '' OR ig_bio_fetched = 1)
+             AND (website_url IS NULL OR website_url = '' OR website_fetched = 1)`,
+      )
+    ).rows[0].c,
+  );
+  const notStarted = Number(
+    (
+      await db.execute(
+        'SELECT COUNT(*) as c FROM leads WHERE about_page_fetched = 0 AND ig_bio_fetched = 0 AND website_fetched = 0',
+      )
+    ).rows[0].c,
+  );
+  return {
+    total,
+    fully,
+    partially: Math.max(0, total - fully - notStarted),
+    notStarted,
+  };
 }
 
 export async function getLeadById(id: number): Promise<Lead | null> {
