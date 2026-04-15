@@ -9,6 +9,7 @@ import {
   type Lead,
   type UpsertLeadInput,
 } from '../lib/db';
+import type { InValue } from '@libsql/client';
 import { extractAllContacts, extractEmails } from '../lib/contacts';
 
 // Load .env.local manually (no external dep)
@@ -241,16 +242,22 @@ async function cmdSearch(args: Args): Promise<void> {
   let withEmail = 0;
   let withInstagram = 0;
 
-  const checkExistsStmt = db.prepare('SELECT id FROM leads WHERE channel_id = ?');
+  async function channelExists(channelId: string): Promise<boolean> {
+    const res = await db.execute({
+      sql: 'SELECT id FROM leads WHERE channel_id = ?',
+      args: [channelId as InValue],
+    });
+    return res.rows.length > 0;
+  }
 
   for (const ch of channels) {
     const subs = parseInt(ch.statistics.subscriberCount ?? '0', 10) || 0;
     if (subs < minSubs || subs > maxSubs) continue;
     inRange++;
-    const wasExisting = !!checkExistsStmt.get(ch.id);
+    const wasExisting = await channelExists(ch.id);
     const lead = channelToLead(ch, niche, query);
     try {
-      upsertLead(lead);
+      await upsertLead(lead);
       if (wasExisting) existing++;
       else newImports++;
       if (lead.email) withEmail++;
@@ -312,7 +319,7 @@ async function cmdImport(args: Args): Promise<void> {
     process.exit(1);
   }
   const lead = channelToLead(channels[0], niche, null);
-  const result = upsertLead(lead);
+  const result = await upsertLead(lead);
   console.log(
     `✅ Imported ${result.channel_name} (${result.subscribers.toLocaleString()} subs, niche: ${niche})`,
   );
@@ -497,7 +504,7 @@ async function enrichLead(lead: Lead): Promise<EnrichResult> {
 
 async function cmdEnrich(args: Args): Promise<void> {
   const limit = parseInt(String(args.flags.limit ?? '20'), 10) || 20;
-  const leads = getUnenrichedLeads(limit);
+  const leads = await getUnenrichedLeads(limit);
   if (leads.length === 0) {
     console.log('0 leads to enrich.');
     return;
@@ -537,7 +544,7 @@ async function cmdEnrich(args: Args): Promise<void> {
           updates.linkedin_url = result.linkedin;
           liFound++;
         }
-        updateLeadContacts(lead.id, updates);
+        await updateLeadContacts(lead.id, updates);
         const emailMark = result.email ? `✅ email: ${result.email}` : '❌ email';
         const igMark = result.instagram ? `✅ IG: @${result.instagram.handle}` : '❌ IG';
         const liMark = result.linkedin ? '✅ LinkedIn' : '❌ LinkedIn';

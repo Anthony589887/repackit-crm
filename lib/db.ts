@@ -1,6 +1,4 @@
-import Database from 'better-sqlite3';
-import fs from 'node:fs';
-import path from 'node:path';
+import { createClient, type Client, type InValue, type Row } from '@libsql/client';
 
 export interface Lead {
   id: number;
@@ -34,64 +32,126 @@ export interface Lead {
   updated_at?: string;
 }
 
-const DATA_DIR = path.join(process.cwd(), 'data');
-if (!fs.existsSync(DATA_DIR)) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-}
-
-const DB_PATH = path.join(DATA_DIR, 'leads.db');
-
-type DbSingleton = Database.Database;
+type DbSingleton = Client;
 
 declare global {
   // eslint-disable-next-line no-var
   var __leadsDb: DbSingleton | undefined;
+  // eslint-disable-next-line no-var
+  var __leadsDbInitPromise: Promise<void> | undefined;
 }
 
-function init(database: DbSingleton): DbSingleton {
-  database.pragma('journal_mode = WAL');
-  database.exec(`
-    CREATE TABLE IF NOT EXISTS leads (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      channel_id TEXT UNIQUE NOT NULL,
-      channel_name TEXT NOT NULL,
-      custom_url TEXT,
-      channel_url TEXT NOT NULL,
-      subscribers INTEGER NOT NULL DEFAULT 0,
-      total_views INTEGER NOT NULL DEFAULT 0,
-      video_count INTEGER NOT NULL DEFAULT 0,
-      country TEXT,
-      niche TEXT NOT NULL,
-      sub_niche TEXT,
-      source_query TEXT,
-      email TEXT,
-      email_source TEXT,
-      instagram_handle TEXT,
-      instagram_url TEXT,
-      instagram_source TEXT,
-      linkedin_url TEXT,
-      all_links TEXT,
-      status TEXT NOT NULL DEFAULT 'new',
-      notes TEXT,
-      contacted_at TEXT,
-      responded_at TEXT,
-      scraped_at TEXT NOT NULL,
-      about_page_fetched INTEGER NOT NULL DEFAULT 0,
-      enriched_at TEXT,
-      description_preview TEXT,
-      created_at TEXT NOT NULL DEFAULT (datetime('now')),
-      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+function makeClient(): DbSingleton {
+  const url = process.env.TURSO_DATABASE_URL;
+  const authToken = process.env.TURSO_AUTH_TOKEN;
+  if (!url) {
+    throw new Error('TURSO_DATABASE_URL is not set');
+  }
+  return createClient({ url, authToken });
+}
+
+// Lazy proxy — defers client creation until first use, so env vars loaded
+// after module import (e.g. by scripts/scrape.ts loadEnv IIFE) still apply.
+function getDb(): DbSingleton {
+  if (!globalThis.__leadsDb) {
+    globalThis.__leadsDb = makeClient();
+  }
+  return globalThis.__leadsDb;
+}
+
+export const db: DbSingleton = new Proxy({} as DbSingleton, {
+  get(_target, prop) {
+    const real = getDb() as unknown as Record<string | symbol, unknown>;
+    const value = real[prop];
+    return typeof value === 'function' ? (value as (...a: unknown[]) => unknown).bind(real) : value;
+  },
+});
+
+export async function initDb(): Promise<void> {
+  if (globalThis.__leadsDbInitPromise) {
+    await globalThis.__leadsDbInitPromise;
+    return;
+  }
+  globalThis.__leadsDbInitPromise = (async () => {
+    await db.batch(
+      [
+        `CREATE TABLE IF NOT EXISTS leads (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          channel_id TEXT UNIQUE NOT NULL,
+          channel_name TEXT NOT NULL,
+          custom_url TEXT,
+          channel_url TEXT NOT NULL,
+          subscribers INTEGER NOT NULL DEFAULT 0,
+          total_views INTEGER NOT NULL DEFAULT 0,
+          video_count INTEGER NOT NULL DEFAULT 0,
+          country TEXT,
+          niche TEXT NOT NULL,
+          sub_niche TEXT,
+          source_query TEXT,
+          email TEXT,
+          email_source TEXT,
+          instagram_handle TEXT,
+          instagram_url TEXT,
+          instagram_source TEXT,
+          linkedin_url TEXT,
+          all_links TEXT,
+          status TEXT NOT NULL DEFAULT 'new',
+          notes TEXT,
+          contacted_at TEXT,
+          responded_at TEXT,
+          scraped_at TEXT NOT NULL,
+          about_page_fetched INTEGER NOT NULL DEFAULT 0,
+          enriched_at TEXT,
+          description_preview TEXT,
+          created_at TEXT NOT NULL DEFAULT (datetime('now')),
+          updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+        )`,
+        `CREATE INDEX IF NOT EXISTS idx_leads_niche ON leads(niche)`,
+        `CREATE INDEX IF NOT EXISTS idx_leads_status ON leads(status)`,
+        `CREATE INDEX IF NOT EXISTS idx_leads_niche_status ON leads(niche, status)`,
+      ],
+      'write',
     );
-
-    CREATE INDEX IF NOT EXISTS idx_leads_niche ON leads(niche);
-    CREATE INDEX IF NOT EXISTS idx_leads_status ON leads(status);
-    CREATE INDEX IF NOT EXISTS idx_leads_niche_status ON leads(niche, status);
-  `);
-  return database;
+  })();
+  await globalThis.__leadsDbInitPromise;
 }
 
-export const db: DbSingleton =
-  globalThis.__leadsDb ?? (globalThis.__leadsDb = init(new Database(DB_PATH)));
+function rowToLead(row: Row): Lead {
+  return {
+    id: Number(row.id),
+    channel_id: String(row.channel_id),
+    channel_name: String(row.channel_name),
+    custom_url: row.custom_url === null ? null : String(row.custom_url),
+    channel_url: String(row.channel_url),
+    subscribers: Number(row.subscribers ?? 0),
+    total_views: Number(row.total_views ?? 0),
+    video_count: Number(row.video_count ?? 0),
+    country: row.country === null ? null : String(row.country),
+    niche: String(row.niche),
+    sub_niche: row.sub_niche === null ? null : String(row.sub_niche),
+    source_query: row.source_query === null ? null : String(row.source_query),
+    email: row.email === null ? null : String(row.email),
+    email_source: row.email_source === null ? null : String(row.email_source),
+    instagram_handle:
+      row.instagram_handle === null ? null : String(row.instagram_handle),
+    instagram_url: row.instagram_url === null ? null : String(row.instagram_url),
+    instagram_source:
+      row.instagram_source === null ? null : String(row.instagram_source),
+    linkedin_url: row.linkedin_url === null ? null : String(row.linkedin_url),
+    all_links: row.all_links === null ? null : String(row.all_links),
+    status: String(row.status),
+    notes: row.notes === null ? null : String(row.notes),
+    contacted_at: row.contacted_at === null ? null : String(row.contacted_at),
+    responded_at: row.responded_at === null ? null : String(row.responded_at),
+    scraped_at: String(row.scraped_at),
+    about_page_fetched: Number(row.about_page_fetched ?? 0),
+    enriched_at: row.enriched_at === null ? null : String(row.enriched_at),
+    description_preview:
+      row.description_preview === null ? null : String(row.description_preview),
+    created_at: row.created_at === null ? undefined : String(row.created_at),
+    updated_at: row.updated_at === null ? undefined : String(row.updated_at),
+  };
+}
 
 export interface LeadFilters {
   niche?: string;
@@ -100,16 +160,17 @@ export interface LeadFilters {
   hasInstagram?: boolean;
 }
 
-export function getLeads(filters: LeadFilters = {}): Lead[] {
+export async function getLeads(filters: LeadFilters = {}): Promise<Lead[]> {
+  await initDb();
   const clauses: string[] = [];
-  const params: Record<string, unknown> = {};
+  const args: InValue[] = [];
   if (filters.niche) {
-    clauses.push('niche = @niche');
-    params.niche = filters.niche;
+    clauses.push('niche = ?');
+    args.push(filters.niche);
   }
   if (filters.status) {
-    clauses.push('status = @status');
-    params.status = filters.status;
+    clauses.push('status = ?');
+    args.push(filters.status);
   }
   if (filters.hasEmail) {
     clauses.push("email IS NOT NULL AND email != ''");
@@ -118,27 +179,53 @@ export function getLeads(filters: LeadFilters = {}): Lead[] {
     clauses.push("instagram_handle IS NOT NULL AND instagram_handle != ''");
   }
   const where = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';
-  const stmt = db.prepare(`SELECT * FROM leads ${where} ORDER BY subscribers DESC`);
-  return stmt.all(params) as Lead[];
+  const result = await db.execute({
+    sql: `SELECT * FROM leads ${where} ORDER BY subscribers DESC`,
+    args,
+  });
+  return result.rows.map(rowToLead);
 }
 
 export type UpsertLeadInput = Omit<Lead, 'id' | 'created_at' | 'updated_at'>;
 
-const upsertStmt = () =>
-  db.prepare(`
+export async function upsertLead(input: UpsertLeadInput): Promise<Lead> {
+  await initDb();
+  const args: InValue[] = [
+    input.channel_id,
+    input.channel_name,
+    input.custom_url,
+    input.channel_url,
+    input.subscribers,
+    input.total_views,
+    input.video_count,
+    input.country,
+    input.niche,
+    input.sub_niche,
+    input.source_query,
+    input.email,
+    input.email_source,
+    input.instagram_handle,
+    input.instagram_url,
+    input.instagram_source,
+    input.linkedin_url,
+    input.all_links,
+    input.status,
+    input.notes,
+    input.contacted_at,
+    input.responded_at,
+    input.scraped_at,
+    input.about_page_fetched,
+    input.enriched_at,
+    input.description_preview,
+  ];
+  const sql = `
     INSERT INTO leads (
       channel_id, channel_name, custom_url, channel_url, subscribers,
       total_views, video_count, country, niche, sub_niche, source_query,
       email, email_source, instagram_handle, instagram_url, instagram_source,
       linkedin_url, all_links, status, notes, contacted_at, responded_at,
       scraped_at, about_page_fetched, enriched_at, description_preview
-    ) VALUES (
-      @channel_id, @channel_name, @custom_url, @channel_url, @subscribers,
-      @total_views, @video_count, @country, @niche, @sub_niche, @source_query,
-      @email, @email_source, @instagram_handle, @instagram_url, @instagram_source,
-      @linkedin_url, @all_links, @status, @notes, @contacted_at, @responded_at,
-      @scraped_at, @about_page_fetched, @enriched_at, @description_preview
-    )
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(channel_id) DO UPDATE SET
       channel_name = excluded.channel_name,
       custom_url = COALESCE(leads.custom_url, excluded.custom_url),
@@ -160,34 +247,42 @@ const upsertStmt = () =>
       description_preview = COALESCE(leads.description_preview, excluded.description_preview),
       updated_at = datetime('now')
     RETURNING *
-  `);
-
-export function upsertLead(input: UpsertLeadInput): Lead {
-  const row = upsertStmt().get(input) as Lead;
-  return row;
+  `;
+  const result = await db.execute({ sql, args });
+  if (result.rows.length === 0) {
+    throw new Error('upsertLead: no row returned');
+  }
+  return rowToLead(result.rows[0]);
 }
 
-export function updateLeadStatus(id: number, status: string, notes?: string): void {
+export async function updateLeadStatus(
+  id: number,
+  status: string,
+  notes?: string,
+): Promise<void> {
+  await initDb();
   const now = new Date().toISOString();
   if (notes !== undefined) {
-    db.prepare(
-      `UPDATE leads
-         SET status = ?,
-             notes = ?,
-             contacted_at = CASE WHEN ? = 'contacted' AND contacted_at IS NULL THEN ? ELSE contacted_at END,
-             responded_at = CASE WHEN ? = 'responded' AND responded_at IS NULL THEN ? ELSE responded_at END,
-             updated_at = datetime('now')
-       WHERE id = ?`,
-    ).run(status, notes, status, now, status, now, id);
+    await db.execute({
+      sql: `UPDATE leads
+             SET status = ?,
+                 notes = ?,
+                 contacted_at = CASE WHEN ? = 'contacted' AND contacted_at IS NULL THEN ? ELSE contacted_at END,
+                 responded_at = CASE WHEN ? = 'responded' AND responded_at IS NULL THEN ? ELSE responded_at END,
+                 updated_at = datetime('now')
+           WHERE id = ?`,
+      args: [status, notes, status, now, status, now, id],
+    });
   } else {
-    db.prepare(
-      `UPDATE leads
-         SET status = ?,
-             contacted_at = CASE WHEN ? = 'contacted' AND contacted_at IS NULL THEN ? ELSE contacted_at END,
-             responded_at = CASE WHEN ? = 'responded' AND responded_at IS NULL THEN ? ELSE responded_at END,
-             updated_at = datetime('now')
-       WHERE id = ?`,
-    ).run(status, status, now, status, now, id);
+    await db.execute({
+      sql: `UPDATE leads
+             SET status = ?,
+                 contacted_at = CASE WHEN ? = 'contacted' AND contacted_at IS NULL THEN ? ELSE contacted_at END,
+                 responded_at = CASE WHEN ? = 'responded' AND responded_at IS NULL THEN ? ELSE responded_at END,
+                 updated_at = datetime('now')
+           WHERE id = ?`,
+      args: [status, status, now, status, now, id],
+    });
   }
 }
 
@@ -206,15 +301,24 @@ export type LeadContactUpdates = Partial<
   >
 >;
 
-export function updateLeadContacts(id: number, updates: LeadContactUpdates): void {
+export async function updateLeadContacts(
+  id: number,
+  updates: LeadContactUpdates,
+): Promise<void> {
+  await initDb();
   const entries = Object.entries(updates).filter(([, v]) => v !== undefined);
   if (entries.length === 0) return;
-  const setClause = entries.map(([k]) => `${k} = @${k}`).join(', ');
-  const params: Record<string, unknown> = { id };
-  for (const [k, v] of entries) params[k] = v;
-  db.prepare(
-    `UPDATE leads SET ${setClause}, updated_at = datetime('now') WHERE id = @id`,
-  ).run(params);
+  const setParts: string[] = [];
+  const args: InValue[] = [];
+  for (const [k, v] of entries) {
+    setParts.push(`${k} = ?`);
+    args.push(v as InValue);
+  }
+  args.push(id);
+  await db.execute({
+    sql: `UPDATE leads SET ${setParts.join(', ')}, updated_at = datetime('now') WHERE id = ?`,
+    args,
+  });
 }
 
 export interface Stats {
@@ -225,59 +329,74 @@ export interface Stats {
   byNiche: Record<string, number>;
 }
 
-export function getStats(): Stats {
-  const total = (db.prepare('SELECT COUNT(*) as c FROM leads').get() as { c: number }).c;
-  const withEmail = (
-    db.prepare("SELECT COUNT(*) as c FROM leads WHERE email IS NOT NULL AND email != ''").get() as {
-      c: number;
-    }
-  ).c;
-  const withInstagram = (
-    db
-      .prepare(
-        "SELECT COUNT(*) as c FROM leads WHERE instagram_handle IS NOT NULL AND instagram_handle != ''",
-      )
-      .get() as { c: number }
-  ).c;
-  const statusRows = db
-    .prepare('SELECT status, COUNT(*) as c FROM leads GROUP BY status')
-    .all() as { status: string; c: number }[];
-  const nicheRows = db
-    .prepare('SELECT niche, COUNT(*) as c FROM leads GROUP BY niche')
-    .all() as { niche: string; c: number }[];
+export async function getStats(): Promise<Stats> {
+  await initDb();
+  const totalRes = await db.execute('SELECT COUNT(*) as c FROM leads');
+  const total = Number(totalRes.rows[0]?.c ?? 0);
+
+  const withEmailRes = await db.execute(
+    "SELECT COUNT(*) as c FROM leads WHERE email IS NOT NULL AND email != ''",
+  );
+  const withEmail = Number(withEmailRes.rows[0]?.c ?? 0);
+
+  const withIgRes = await db.execute(
+    "SELECT COUNT(*) as c FROM leads WHERE instagram_handle IS NOT NULL AND instagram_handle != ''",
+  );
+  const withInstagram = Number(withIgRes.rows[0]?.c ?? 0);
+
+  const statusRes = await db.execute(
+    'SELECT status, COUNT(*) as c FROM leads GROUP BY status',
+  );
+  const nicheRes = await db.execute(
+    'SELECT niche, COUNT(*) as c FROM leads GROUP BY niche',
+  );
+
   return {
     total,
     withEmail,
     withInstagram,
-    byStatus: Object.fromEntries(statusRows.map((r) => [r.status, r.c])),
-    byNiche: Object.fromEntries(nicheRows.map((r) => [r.niche, r.c])),
+    byStatus: Object.fromEntries(
+      statusRes.rows.map((r) => [String(r.status), Number(r.c)]),
+    ),
+    byNiche: Object.fromEntries(
+      nicheRes.rows.map((r) => [String(r.niche), Number(r.c)]),
+    ),
   };
 }
 
-export function getUnenrichedLeads(limit: number): Lead[] {
-  return db
-    .prepare('SELECT * FROM leads WHERE about_page_fetched = 0 ORDER BY subscribers DESC LIMIT ?')
-    .all(limit) as Lead[];
+export async function getUnenrichedLeads(limit: number): Promise<Lead[]> {
+  await initDb();
+  const res = await db.execute({
+    sql: 'SELECT * FROM leads WHERE about_page_fetched = 0 ORDER BY subscribers DESC LIMIT ?',
+    args: [limit],
+  });
+  return res.rows.map(rowToLead);
 }
 
-export function getLeadById(id: number): Lead | null {
-  return (db.prepare('SELECT * FROM leads WHERE id = ?').get(id) as Lead | undefined) ?? null;
+export async function getLeadById(id: number): Promise<Lead | null> {
+  await initDb();
+  const res = await db.execute({
+    sql: 'SELECT * FROM leads WHERE id = ?',
+    args: [id],
+  });
+  return res.rows[0] ? rowToLead(res.rows[0]) : null;
 }
 
-export function deleteLeadById(id: number): void {
-  db.prepare('DELETE FROM leads WHERE id = ?').run(id);
+export async function deleteLeadById(id: number): Promise<void> {
+  await initDb();
+  await db.execute({ sql: 'DELETE FROM leads WHERE id = ?', args: [id] });
 }
 
-export function updateLeadNotes(id: number, notes: string): void {
-  db.prepare("UPDATE leads SET notes = ?, updated_at = datetime('now') WHERE id = ?").run(
-    notes,
-    id,
-  );
+export async function updateLeadNotes(id: number, notes: string): Promise<void> {
+  await initDb();
+  await db.execute({
+    sql: "UPDATE leads SET notes = ?, updated_at = datetime('now') WHERE id = ?",
+    args: [notes, id],
+  });
 }
 
-export function getDistinctNiches(): string[] {
-  const rows = db.prepare('SELECT DISTINCT niche FROM leads ORDER BY niche').all() as {
-    niche: string;
-  }[];
-  return rows.map((r) => r.niche);
+export async function getDistinctNiches(): Promise<string[]> {
+  await initDb();
+  const res = await db.execute('SELECT DISTINCT niche FROM leads ORDER BY niche');
+  return res.rows.map((r) => String(r.niche));
 }
