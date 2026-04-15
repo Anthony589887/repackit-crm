@@ -1,12 +1,13 @@
 "use client";
 
 import { useMemo, useState, useTransition, useEffect, useCallback } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import type { Lead } from "@/lib/db";
 import StatusSelect, { STATUS_OPTIONS } from "./StatusSelect";
 import CopyButton from "./CopyButton";
 import NotesModal from "./NotesModal";
 import StatsBar from "./StatsBar";
+import IcpSelect from "./IcpSelect";
 import { removeLead } from "@/app/actions";
 
 function formatSubs(n: number): string {
@@ -44,6 +45,10 @@ export default function LeadsTable({
 }) {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const pathname = usePathname();
+
+  // icp is externally controlled (via URL / tabs) — not a local filter state
+  const icpParam = searchParams.get("icp") ?? "";
 
   // Filter state — initialized from URL query params
   const [search, setSearch] = useState(searchParams.get("search") ?? "");
@@ -61,18 +66,19 @@ export default function LeadsTable({
   const [deleting, setDeleting] = useState<number | null>(null);
   const [, startTransition] = useTransition();
 
-  // Sync state → URL query params
+  // Sync state → URL query params (preserves the ICP tab selection)
   useEffect(() => {
     const params = new URLSearchParams();
+    if (icpParam) params.set("icp", icpParam);
     if (search) params.set("search", search);
     if (niche) params.set("niche", niche);
     if (status) params.set("status", status);
     if (hasEmail) params.set("hasEmail", "true");
     if (hasInstagram) params.set("hasInstagram", "true");
     const qs = params.toString();
-    const url = qs ? `?${qs}` : "/";
+    const url = qs ? `${pathname}?${qs}` : pathname;
     router.replace(url, { scroll: false });
-  }, [search, niche, status, hasEmail, hasInstagram, router]);
+  }, [search, niche, status, hasEmail, hasInstagram, icpParam, pathname, router]);
 
   const filtered = useMemo(() => {
     const s = search.trim().toLowerCase();
@@ -140,19 +146,14 @@ export default function LeadsTable({
 
   return (
     <div className="flex flex-col gap-4 pb-20">
-      {/* Header */}
+      {/* Stats */}
       <div>
-        <h1 className="text-3xl font-bold tracking-tight text-gray-900">
-          RepackIt Leads
-        </h1>
-        <div className="mt-1">
-          <StatsBar
-            visible={filtered.length}
-            total={leads.length}
-            withEmail={stats.withEmailCount}
-            withInstagram={stats.withIgCount}
-          />
-        </div>
+        <StatsBar
+          visible={filtered.length}
+          total={leads.length}
+          withEmail={stats.withEmailCount}
+          withInstagram={stats.withIgCount}
+        />
       </div>
 
       {/* Filters */}
@@ -259,6 +260,7 @@ export default function LeadsTable({
                   Subs{sortIndicator("subscribers")}
                 </th>
                 <th className="px-4 py-2 font-medium">Niche</th>
+                <th className="px-4 py-2 font-medium">ICP</th>
                 <th className="px-4 py-2 font-medium">Email</th>
                 <th className="px-4 py-2 font-medium">Instagram</th>
                 <th className="px-4 py-2 font-medium">Status</th>
@@ -298,6 +300,9 @@ export default function LeadsTable({
                     >
                       {lead.niche}
                     </span>
+                  </td>
+                  <td className="px-4 py-2.5 align-top">
+                    <IcpSelect id={lead.id} initialIcp={lead.icp} />
                   </td>
                   <td className="px-4 py-2.5 align-top">
                     {lead.email ? (
@@ -385,7 +390,7 @@ export default function LeadsTable({
               ))}
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="px-4 py-10 text-center text-sm text-gray-400">
+                  <td colSpan={8} className="px-4 py-10 text-center text-sm text-gray-400">
                     No leads match the current filters.
                   </td>
                 </tr>

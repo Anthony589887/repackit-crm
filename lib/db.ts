@@ -1,4 +1,5 @@
 import { createClient, type Client, type InValue, type Row } from '@libsql/client';
+import { assignIcp, type Icp } from './icp';
 
 export interface Lead {
   id: number;
@@ -13,6 +14,7 @@ export interface Lead {
   niche: string;
   sub_niche: string | null;
   source_query: string | null;
+  icp: Icp | null;
   email: string | null;
   email_source: string | null;
   instagram_handle: string | null;
@@ -103,6 +105,7 @@ export async function initDb(): Promise<void> {
           about_page_fetched INTEGER NOT NULL DEFAULT 0,
           enriched_at TEXT,
           description_preview TEXT,
+          icp TEXT,
           created_at TEXT NOT NULL DEFAULT (datetime('now')),
           updated_at TEXT NOT NULL DEFAULT (datetime('now'))
         )`,
@@ -148,6 +151,10 @@ function rowToLead(row: Row): Lead {
     enriched_at: row.enriched_at === null ? null : String(row.enriched_at),
     description_preview:
       row.description_preview === null ? null : String(row.description_preview),
+    icp:
+      row.icp === null || row.icp === undefined
+        ? null
+        : (String(row.icp) as Icp),
     created_at: row.created_at === null ? undefined : String(row.created_at),
     updated_at: row.updated_at === null ? undefined : String(row.updated_at),
   };
@@ -158,6 +165,7 @@ export interface LeadFilters {
   status?: string;
   hasEmail?: boolean;
   hasInstagram?: boolean;
+  icp?: Icp | 'unclassified';
 }
 
 export async function getLeads(filters: LeadFilters = {}): Promise<Lead[]> {
@@ -178,6 +186,12 @@ export async function getLeads(filters: LeadFilters = {}): Promise<Lead[]> {
   if (filters.hasInstagram) {
     clauses.push("instagram_handle IS NOT NULL AND instagram_handle != ''");
   }
+  if (filters.icp === 'unclassified') {
+    clauses.push('icp IS NULL');
+  } else if (filters.icp) {
+    clauses.push('icp = ?');
+    args.push(filters.icp);
+  }
   const where = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';
   const result = await db.execute({
     sql: `SELECT * FROM leads ${where} ORDER BY subscribers DESC`,
@@ -190,6 +204,15 @@ export type UpsertLeadInput = Omit<Lead, 'id' | 'created_at' | 'updated_at'>;
 
 export async function upsertLead(input: UpsertLeadInput): Promise<Lead> {
   await initDb();
+  // Auto-assign ICP if not provided
+  const icp =
+    input.icp === undefined
+      ? assignIcp(
+          input.subscribers,
+          input.niche,
+          input.description_preview ?? '',
+        )
+      : input.icp;
   const args: InValue[] = [
     input.channel_id,
     input.channel_name,
@@ -217,6 +240,7 @@ export async function upsertLead(input: UpsertLeadInput): Promise<Lead> {
     input.about_page_fetched,
     input.enriched_at,
     input.description_preview,
+    icp,
   ];
   const sql = `
     INSERT INTO leads (
@@ -224,8 +248,8 @@ export async function upsertLead(input: UpsertLeadInput): Promise<Lead> {
       total_views, video_count, country, niche, sub_niche, source_query,
       email, email_source, instagram_handle, instagram_url, instagram_source,
       linkedin_url, all_links, status, notes, contacted_at, responded_at,
-      scraped_at, about_page_fetched, enriched_at, description_preview
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      scraped_at, about_page_fetched, enriched_at, description_preview, icp
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(channel_id) DO UPDATE SET
       channel_name = excluded.channel_name,
       custom_url = COALESCE(leads.custom_url, excluded.custom_url),
@@ -245,6 +269,7 @@ export async function upsertLead(input: UpsertLeadInput): Promise<Lead> {
       linkedin_url = COALESCE(leads.linkedin_url, excluded.linkedin_url),
       all_links = COALESCE(leads.all_links, excluded.all_links),
       description_preview = COALESCE(leads.description_preview, excluded.description_preview),
+      icp = COALESCE(leads.icp, excluded.icp),
       updated_at = datetime('now')
     RETURNING *
   `;
@@ -399,4 +424,108 @@ export async function getDistinctNiches(): Promise<string[]> {
   await initDb();
   const res = await db.execute('SELECT DISTINCT niche FROM leads ORDER BY niche');
   return res.rows.map((r) => String(r.niche));
+}
+
+export async function updateLeadIcp(id: number, icp: Icp | null): Promise<void> {
+  await initDb();
+  await db.execute({
+    sql: "UPDATE leads SET icp = ?, updated_at = datetime('now') WHERE id = ?",
+    args: [icp, id],
+  });
+}
+
+export async function getRecentLeads(limit: number): Promise<Lead[]> {
+  await initDb();
+  const res = await db.execute({
+    sql: 'SELECT * FROM leads ORDER BY created_at DESC LIMIT ?',
+    args: [limit],
+  });
+  return res.rows.map(rowToLead);
+}
+
+export async function getRecentlyUpdatedLeads(limit: number): Promise<Lead[]> {
+  await initDb();
+  // Heuristic: leads whose status is not 'new' and whose updated_at > created_at
+  const res = await db.execute({
+    sql: `SELECT * FROM leads
+           WHERE status != 'new'
+           ORDER BY updated_at DESC
+           LIMIT ?`,
+    args: [limit],
+  });
+  return res.rows.map(rowToLead);
+}
+
+export interface IcpStats {
+  total: number;
+  withEmail: number;
+  withInstagram: number;
+  byStatus: Record<string, number>;
+}
+
+export async function getIcpStats(
+  icp: Icp | 'unclassified' | 'all',
+): Promise<IcpStats> {
+  await initDb();
+  let where = '';
+  const args: InValue[] = [];
+  if (icp === 'unclassified') {
+    where = 'WHERE icp IS NULL';
+  } else if (icp !== 'all') {
+    where = 'WHERE icp = ?';
+    args.push(icp);
+  }
+  const totalRes = await db.execute({
+    sql: `SELECT COUNT(*) as c FROM leads ${where}`,
+    args,
+  });
+  const emailRes = await db.execute({
+    sql: `SELECT COUNT(*) as c FROM leads ${where}${where ? ' AND' : 'WHERE'} email IS NOT NULL AND email != ''`,
+    args,
+  });
+  const igRes = await db.execute({
+    sql: `SELECT COUNT(*) as c FROM leads ${where}${where ? ' AND' : 'WHERE'} instagram_handle IS NOT NULL AND instagram_handle != ''`,
+    args,
+  });
+  const statusRes = await db.execute({
+    sql: `SELECT status, COUNT(*) as c FROM leads ${where} GROUP BY status`,
+    args,
+  });
+  return {
+    total: Number(totalRes.rows[0]?.c ?? 0),
+    withEmail: Number(emailRes.rows[0]?.c ?? 0),
+    withInstagram: Number(igRes.rows[0]?.c ?? 0),
+    byStatus: Object.fromEntries(
+      statusRes.rows.map((r) => [String(r.status), Number(r.c)]),
+    ),
+  };
+}
+
+export async function reclassifyUnassigned(): Promise<{
+  reclassified: number;
+  stillNull: number;
+}> {
+  await initDb();
+  const res = await db.execute(
+    'SELECT id, subscribers, niche, description_preview FROM leads WHERE icp IS NULL',
+  );
+  let reclassified = 0;
+  let stillNull = 0;
+  for (const row of res.rows) {
+    const subs = Number(row.subscribers ?? 0);
+    const niche = String(row.niche ?? '');
+    const desc =
+      row.description_preview === null ? '' : String(row.description_preview);
+    const icp = assignIcp(subs, niche, desc);
+    if (icp) {
+      reclassified++;
+      await db.execute({
+        sql: 'UPDATE leads SET icp = ? WHERE id = ?',
+        args: [icp, Number(row.id)],
+      });
+    } else {
+      stillNull++;
+    }
+  }
+  return { reclassified, stillNull };
 }
