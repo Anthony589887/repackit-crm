@@ -7,6 +7,8 @@ export default function Nav() {
   const pathname = usePathname();
   const isDashboard = pathname === "/";
   const isLeads = pathname.startsWith("/leads");
+  const isOutreach = pathname.startsWith("/outreach");
+  const isFunnel = pathname.startsWith("/funnel");
 
   return (
     <header className="border-b border-gray-200 bg-white">
@@ -34,6 +36,26 @@ export default function Nav() {
             }
           >
             Leads
+          </Link>
+          <Link
+            href="/outreach"
+            className={
+              isOutreach
+                ? "font-medium text-gray-900"
+                : "text-gray-500 hover:text-gray-900"
+            }
+          >
+            Outreach
+          </Link>
+          <Link
+            href="/funnel"
+            className={
+              isFunnel
+                ? "font-medium text-gray-900"
+                : "text-gray-500 hover:text-gray-900"
+            }
+          >
+            Funnel
           </Link>
         </nav>
       </div>
