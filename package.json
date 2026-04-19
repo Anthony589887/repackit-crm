@@ -6,10 +6,24 @@
     "dev": "next dev -p 3002",
     "build": "next build",
     "start": "next start -p 3002",
-    "scrape": "npx tsx scripts/scrape.ts"
+    "scrape": "npx tsx scripts/scrape.ts",
+    "backup-turso": "tsx scripts/backup-turso.ts",
+    "re-extract": "tsx scripts/re-extract.ts",
+    "audit:market": "tsx scripts/audit-market-isolation.ts",
+    "migrate:001": "tsx scripts/migrations/001-add-target-market.ts",
+    "migrate:001:rollback": "tsx scripts/migrations/001-rollback.ts",
+    "migrate:002": "tsx scripts/migrations/002-fr-niche-rename.ts",
+    "migrate:002:rollback": "tsx scripts/migrations/002-rollback.ts",
+    "migrate:003": "tsx scripts/migrations/003-add-activity-tracking.ts",
+    "migrate:003:rollback": "tsx scripts/migrations/003-rollback.ts",
+    "migrate:010": "tsx scripts/migrations/010-add-template-id-to-events.ts",
+    "migrate:010:rollback": "tsx scripts/migrations/010-rollback.ts",
+    "backfill:activity": "tsx scripts/backfill-activity.ts",
+    "test": "node --import tsx --test lib/extractors/__tests__/*.test.ts lib/__tests__/*.test.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.17.2",
+    "apify-client": "^2.23.0",
     "next": "16.2.3",
     "react": "19.2.4",
     "react-dom": "19.2.4"
