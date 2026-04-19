@@ -1,24 +1,22 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState } from "react";
 import { updateNotes } from "@/app/actions";
-import { useRouter } from "next/navigation";
 
 export default function NotesModal({
   id,
   channelName,
   initialNotes,
   onClose,
+  onSaved,
 }: {
   id: number;
   channelName: string;
   initialNotes: string | null;
   onClose: () => void;
+  onSaved?: (notes: string) => void;
 }) {
   const [value, setValue] = useState(initialNotes ?? "");
-  const [, startTransition] = useTransition();
-  const [saving, setSaving] = useState(false);
-  const router = useRouter();
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
@@ -29,12 +27,13 @@ export default function NotesModal({
   }, [onClose]);
 
   function onSave() {
-    setSaving(true);
-    startTransition(async () => {
-      await updateNotes(id, value);
-      router.refresh();
-      setSaving(false);
-      onClose();
+    // Optimistic: close immediately, fire-and-forget the save.
+    const text = value;
+    onSaved?.(text);
+    onClose();
+    // Don't await — let it run in the background.
+    void updateNotes(id, text).catch(() => {
+      // best-effort; if it fails the user will see stale data on next fetch
     });
   }
 
@@ -69,10 +68,9 @@ export default function NotesModal({
           <button
             type="button"
             onClick={onSave}
-            disabled={saving}
-            className="rounded-md bg-gray-900 px-3 py-1.5 text-sm text-white hover:bg-gray-800 disabled:opacity-50"
+            className="rounded-md bg-gray-900 px-3 py-1.5 text-sm text-white hover:bg-gray-800"
           >
-            {saving ? "Saving..." : "Save"}
+            Save
           </button>
         </div>
       </div>

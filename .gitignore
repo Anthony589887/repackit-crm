@@ -39,6 +39,10 @@ data/*.db-journal
 data/*.db-shm
 data/*.db-wal
 
+# turso backups + re-extraction logs (Phase 3)
+data/backups/
+data/re-extraction-*.jsonl
+
 # vercel
 .vercel
 

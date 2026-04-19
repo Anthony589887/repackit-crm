@@ -2,17 +2,26 @@ import Link from "next/link";
 import {
   getDistinctNiches,
   getIcpStats,
+  getOutreachCountsToday,
   getRecentLeads,
   getRecentlyUpdatedLeads,
   getUnenrichedLeads,
 } from "@/lib/db";
-import IcpCard, { UnclassifiedCard } from "./components/IcpCard";
+import DashboardClient, {
+  type DashboardBundle,
+  type DashboardData,
+} from "./components/DashboardClient";
+import PageTitle from "./components/PageTitle";
 import ScrapeForm from "./components/ScrapeForm";
 import EnrichButton from "./components/EnrichButton";
+import ClassifyButton from "./components/ClassifyButton";
+import VerifyButton from "./components/VerifyButton";
+import { countUnverifiedEmails } from "./actions";
 import { ICP_BADGE, ICP_LABELS, type Icp } from "@/lib/icp";
+import type { TargetMarket } from "@/lib/markets";
 
 export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const revalidate = 30;
 
 function formatSubs(n: number): string {
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
@@ -33,54 +42,65 @@ function timeAgo(iso: string | undefined): string {
   return `${d}d ago`;
 }
 
-export default async function Dashboard() {
-  const [
-    icp1Stats,
-    icp2Stats,
-    icp3Stats,
-    unclassifiedStats,
-    niches,
-    recent,
-    recentStatusChanges,
-    unenriched,
-  ] = await Promise.all([
-    getIcpStats("icp1"),
-    getIcpStats("icp2"),
-    getIcpStats("icp3"),
-    getIcpStats("unclassified"),
-    getDistinctNiches(),
-    getRecentLeads(10),
-    getRecentlyUpdatedLeads(5),
-    getUnenrichedLeads(1000),
+// One bundle (ICP cards + outreach counts) scoped to a specific market, or
+// `undefined` for the organization-wide aggregate.
+async function fetchBundle(
+  market: TargetMarket | undefined,
+): Promise<DashboardBundle> {
+  const [icp1, icp2, icp3, unclassified, outreachCounts] = await Promise.all([
+    getIcpStats("icp1", market),
+    getIcpStats("icp2", market),
+    getIcpStats("icp3", market),
+    getIcpStats("unclassified", market),
+    getOutreachCountsToday(market),
   ]);
+  return { icp1, icp2, icp3, unclassified, outreachCounts };
+}
+
+export default async function Dashboard() {
+  const [overall, fr, us, row, niches, recent, recentStatusChanges, unenriched] =
+    await Promise.all([
+      fetchBundle(undefined),
+      fetchBundle("fr"),
+      fetchBundle("us"),
+      fetchBundle("row"),
+      getDistinctNiches(),
+      getRecentLeads(10),
+      getRecentlyUpdatedLeads(5),
+      getUnenrichedLeads(1000),
+    ]);
+  const unverifiedCount = await countUnverifiedEmails();
+
+  const data: DashboardData = { overall, fr, us, row };
 
   return (
     <div className="flex flex-col gap-8">
-      <div>
-        <h1 className="text-2xl font-bold text-gray-900">RepackIt CRM</h1>
-        <p className="text-sm text-gray-500">
-          YouTube Creator Distribution Engine
-        </p>
-      </div>
+      <PageTitle
+        base="Dashboard"
+        subtitle="YouTube Creator Distribution Engine"
+      />
 
-      {/* ICP cards */}
+      <DashboardClient data={data} />
+
+      {/* Scrape (full width, houses the taxonomy) */}
+      <section className="rounded-lg border border-gray-200 bg-white p-5">
+        <h2 className="mb-3 text-lg font-semibold text-gray-900">Scrape</h2>
+        <ScrapeForm niches={niches} />
+      </section>
+
+      {/* Quick actions: Enrich / Classify / Verify */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        <IcpCard icp="icp1" stats={icp1Stats} />
-        <IcpCard icp="icp2" stats={icp2Stats} />
-        <IcpCard icp="icp3" stats={icp3Stats} />
-      </div>
-
-      <UnclassifiedCard stats={unclassifiedStats} />
-
-      {/* Quick actions */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <section className="rounded-lg border border-gray-200 bg-white p-5">
-          <h2 className="mb-3 text-lg font-semibold text-gray-900">Scrape</h2>
-          <ScrapeForm niches={niches} />
-        </section>
         <section className="rounded-lg border border-gray-200 bg-white p-5">
           <h2 className="mb-3 text-lg font-semibold text-gray-900">Enrich</h2>
           <EnrichButton remaining={unenriched.length} />
+        </section>
+        <section className="rounded-lg border border-gray-200 bg-white p-5">
+          <h2 className="mb-3 text-lg font-semibold text-gray-900">Classify</h2>
+          <ClassifyButton unclassifiedCount={overall.unclassified.total} />
+        </section>
+        <section className="rounded-lg border border-gray-200 bg-white p-5">
+          <h2 className="mb-3 text-lg font-semibold text-gray-900">Verify</h2>
+          <VerifyButton unverifiedCount={unverifiedCount} />
         </section>
       </div>
 

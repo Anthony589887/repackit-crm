@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-
 const TABS: { value: string; label: string }[] = [
   { value: "", label: "All" },
   { value: "icp1", label: "ICP1 — Entrepreneurs" },
@@ -13,20 +11,22 @@ const TABS: { value: string; label: string }[] = [
 export default function IcpTabs({
   active,
   counts,
+  onChange,
 }: {
   active: string;
   counts: Record<string, number>;
+  onChange: (value: string) => void;
 }) {
   return (
     <div className="flex flex-wrap gap-1 border-b border-gray-200">
       {TABS.map((t) => {
-        const href = t.value ? `/leads?icp=${t.value}` : "/leads";
         const isActive = active === t.value;
         const count = counts[t.value] ?? 0;
         return (
-          <Link
+          <button
             key={t.value || "all"}
-            href={href}
+            type="button"
+            onClick={() => onChange(t.value)}
             className={
               "-mb-px border-b-2 px-3 py-2 text-sm transition-colors " +
               (isActive
@@ -45,7 +45,7 @@ export default function IcpTabs({
             >
               {count}
             </span>
-          </Link>
+          </button>
         );
       })}
     </div>

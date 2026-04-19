@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useTransition } from "react";
-import { useRouter } from "next/navigation";
 import { updateLeadIcp } from "@/app/actions";
 import { ICP_BADGE, ICP_LABELS, type Icp } from "@/lib/icp";
 
@@ -26,15 +25,18 @@ export default function IcpSelect({
 }) {
   const [icp, setIcp] = useState<Icp | null>(initialIcp);
   const [, startTransition] = useTransition();
-  const router = useRouter();
 
   function onChange(e: React.ChangeEvent<HTMLSelectElement>) {
     const value = e.target.value;
     const next: Icp | null = value === "" ? null : (value as Icp);
-    setIcp(next);
+    const prev = icp;
+    setIcp(next); // optimistic
     startTransition(async () => {
-      await updateLeadIcp(id, next);
-      router.refresh();
+      try {
+        await updateLeadIcp(id, next);
+      } catch {
+        setIcp(prev); // rollback
+      }
     });
   }
 

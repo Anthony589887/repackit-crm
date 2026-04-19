@@ -2,7 +2,6 @@
 
 import { useState, useTransition } from "react";
 import { updateStatus } from "@/app/actions";
-import { useRouter } from "next/navigation";
 
 export const STATUS_OPTIONS = [
   "new",
@@ -35,14 +34,17 @@ export default function StatusSelect({
 }) {
   const [status, setStatusState] = useState(initialStatus);
   const [, startTransition] = useTransition();
-  const router = useRouter();
 
   function onChange(e: React.ChangeEvent<HTMLSelectElement>) {
     const next = e.target.value;
+    const prev = status;
     setStatusState(next); // optimistic
     startTransition(async () => {
-      await updateStatus(id, next);
-      router.refresh();
+      try {
+        await updateStatus(id, next);
+      } catch {
+        setStatusState(prev); // rollback
+      }
     });
   }
 

@@ -47,6 +47,11 @@ export default function IcpCard({
           <div>
             <span className="font-medium">{stats.withEmail}</span>
             <span className="text-gray-500"> with email ({pctEmail}%)</span>
+            {stats.withVerifiedEmail > 0 && (
+              <span className="ml-1 text-green-700">
+                · {stats.withVerifiedEmail} verified
+              </span>
+            )}
           </div>
           <div>
             <span className="font-medium">{stats.withInstagram}</span>

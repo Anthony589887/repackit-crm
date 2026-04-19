@@ -1,85 +1,40 @@
-const EMAIL_REGEX = /[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}/gi;
-
-const EMAIL_EXCLUDES = ['example', 'youremail', 'your@', 'email@email'];
-
-const IG_URL_REGEX = /https?:\/\/(?:www\.)?instagram\.com\/([a-zA-Z0-9_.]+)/gi;
-const IG_TEXT_REGEX =
-  /(?:ig|insta|instagram)\s*[:\-]?\s*@?([a-zA-Z0-9_.]{2,30})|@([a-zA-Z0-9_.]{2,30})\s*\(?\s*(?:ig|insta|instagram)/gi;
-
-const INVALID_IG_HANDLES = new Set([
-  'p',
-  'reel',
-  'reels',
-  'stories',
-  'explore',
-  'tv',
-  'accounts',
-  'about',
-  'directory',
-  'developer',
-  'legal',
-  'privacy',
-]);
-
-const LINKEDIN_REGEX =
-  /https?:\/\/(?:www\.)?linkedin\.com\/(?:in|company)\/[a-zA-Z0-9\-_%]+/gi;
+// Thin compatibility facade over lib/extractors/. Preserves the public
+// signatures used by the rest of the codebase (lib/youtube.ts,
+// lib/enrichment.ts) while delegating all parsing to the hardened
+// extractor modules.
+import { extractEmails as extractEmailsRaw } from './extractors/email';
+import { extractInstagram as extractInstagramRaw } from './extractors/instagram';
+import { extractLinkedinUrls } from './extractors/linkedin';
 
 export function extractEmails(text: string): string[] {
-  if (!text) return [];
-  const matches = text.match(EMAIL_REGEX) ?? [];
-  const out = new Set<string>();
-  for (const raw of matches) {
-    const email = raw.toLowerCase();
-    if (EMAIL_EXCLUDES.some((e) => email.includes(e))) continue;
-    out.add(email);
-  }
-  return [...out];
+  return extractEmailsRaw(text).map((r) => r.value);
 }
 
-function validIgHandle(handle: string): boolean {
-  if (!handle) return false;
-  const h = handle.toLowerCase();
-  if (h.length < 2 || h.length > 30) return false;
-  if (INVALID_IG_HANDLES.has(h)) return false;
-  if (!/^[a-zA-Z0-9_.]+$/.test(handle)) return false;
-  return true;
+export interface InstagramExtraction {
+  handle: string;
+  url: string;
 }
 
-export function extractInstagram(
-  text: string,
-): { handle: string; url: string } | null {
-  if (!text) return null;
-  const candidates: string[] = [];
-
-  let m: RegExpExecArray | null;
-  IG_URL_REGEX.lastIndex = 0;
-  while ((m = IG_URL_REGEX.exec(text)) !== null) {
-    candidates.push(m[1]);
-  }
-
-  IG_TEXT_REGEX.lastIndex = 0;
-  while ((m = IG_TEXT_REGEX.exec(text)) !== null) {
-    const handle = m[1] ?? m[2];
-    if (handle) candidates.push(handle);
-  }
-
-  for (const c of candidates) {
-    if (validIgHandle(c)) {
-      return { handle: c, url: `https://instagram.com/${c}` };
-    }
-  }
-  return null;
+export function extractInstagram(text: string): InstagramExtraction | null {
+  const results = extractInstagramRaw(text);
+  if (results.length === 0) return null;
+  // Results are already sorted URL-first (high confidence) by the
+  // extractor module, so [0] is always the best candidate.
+  const best = results[0];
+  return {
+    handle: best.value,
+    url: `https://instagram.com/${best.value}`,
+  };
 }
 
 export function extractLinkedin(text: string): string | null {
-  if (!text) return null;
-  const match = text.match(LINKEDIN_REGEX);
-  return match?.[0] ?? null;
+  const results = extractLinkedinUrls(text);
+  return results[0]?.value ?? null;
 }
 
 export interface ExtractedContacts {
   emails: string[];
-  instagram: { handle: string; url: string } | null;
+  instagram: InstagramExtraction | null;
   linkedin: string | null;
 }
 

@@ -1,104 +1,56 @@
-import { extractEmails } from './contacts';
-import type { Lead } from './db';
+import { updateLeadContacts, type Lead } from './db';
+import {
+  extractEmailFromProfile,
+  extractWebsiteFromProfile,
+  fetchInstagramProfiles,
+  type ApifyInstagramProfile,
+} from './apify';
+import {
+  isZeroBounceConfigured,
+  shouldDiscardEmail,
+  verifyEmail,
+} from './emailVerify';
+import { extractEmails } from './extractors/email';
+import { extractInstagram } from './extractors/instagram';
+import { extractLinkedinUrls } from './extractors/linkedin';
+import {
+  extractWebsites,
+  normalizeWebsite,
+  validateWebsite,
+} from './extractors/website';
 
-const INVALID_IG = new Set([
-  'p',
-  'reel',
-  'reels',
-  'stories',
-  'explore',
-  'tv',
-  'accounts',
-  'about',
-  'directory',
-  'developer',
-  'legal',
-  'privacy',
-]);
-
-const SOCIAL_AND_LINK_DOMAINS = [
-  'instagram.com',
-  'twitter.com',
-  'x.com',
-  'tiktok.com',
-  'facebook.com',
-  'fb.com',
-  'discord.com',
-  'discord.gg',
-  'youtube.com',
-  'youtu.be',
-  'twitch.tv',
-  'patreon.com',
-  'ko-fi.com',
-  'kofi.com',
-  'linktr.ee',
-  'linktree',
-  'bit.ly',
-  'amzn.to',
-  'amazon.com',
-  'open.spotify.com',
-  'music.apple.com',
-  'soundcloud.com',
-  'pinterest.com',
-  'threads.net',
-  'snapchat.com',
-  'reddit.com',
-  'telegram.me',
-  't.me',
-  'whatsapp.com',
-  'wa.me',
-  'gumroad.com',
-  'stan.store',
-  'beacons.ai',
-  'mailto:',
-  // Google-internal CDN hosts that sometimes leak from YouTube About JSON
-  'googlevideo.com',
-  'ytimg.com',
-  'ggpht.com',
-  'googleusercontent.com',
-  'googleapis.com',
-  'gstatic.com',
-  'google.com/url',
-];
-
-const JUNK_EMAIL_PATTERNS = [
-  'noreply',
-  'no-reply',
-  'wordpress',
-  'wix.com',
-  'squarespace',
-  'example',
-  'sentry',
-  'cloudflare',
-  'godaddy',
-  'hostgator',
-  'bluehost',
-  'siteground',
-  '@cdn',
-  '@static',
-  'user@domain',
-  'youremail',
-  'yourname@',
-  'your-email',
-  'name@email',
-  'name@domain',
-  'mail@mail',
-  'email@email',
-  '@sentry.io',
-  '@yourdomain',
-  'test@test',
-];
+/**
+ * Verify an email candidate before storing it.
+ * Returns the validated email + status, or null if it should be discarded.
+ */
+async function verifyBeforeStore(
+  email: string,
+): Promise<{ email: string | null; status: string | null }> {
+  if (!isZeroBounceConfigured()) {
+    return { email, status: null };
+  }
+  try {
+    const r = await verifyEmail(email);
+    if (shouldDiscardEmail(r.status)) {
+      console.log(`[Email] ❌ Invalid discarded: ${email} (${r.status})`);
+      return { email: null, status: r.status };
+    }
+    return { email, status: r.status };
+  } catch {
+    return { email, status: null };
+  }
+}
 
 // -------- URL helpers --------
+// Picks the first link from a pre-extracted list that looks like a real
+// personal site. Validation (scheme, junk-domain, known TLD) is delegated
+// to the centralized website extractor so the rules stay in one place.
 export function findWebsiteUrl(links: string[]): string | null {
   for (const raw of links) {
     if (!raw || typeof raw !== 'string') continue;
     const url = raw.trim();
     if (!url) continue;
-    const lower = url.toLowerCase();
-    if (!lower.startsWith('http')) continue;
-    if (SOCIAL_AND_LINK_DOMAINS.some((d) => lower.includes(d))) continue;
-    return url;
+    if (validateWebsite(url)) return normalizeWebsite(url);
   }
   return null;
 }
@@ -230,43 +182,39 @@ export async function fetchAboutPage(
     haystack = collectStringsFromJson(jsonObj) + '\n' + html;
   }
 
-  const igFromHtml =
-    haystack.match(/https?:\/\/(?:www\.)?instagram\.com\/([a-zA-Z0-9_.]+)/gi) ?? [];
-  const liFromHtml =
-    haystack.match(/https?:\/\/(?:www\.)?linkedin\.com\/(?:in|company)\/[a-zA-Z0-9\-_%]+/gi) ?? [];
+  // Single source of truth for IG / LinkedIn extraction. We run the
+  // hardened extractors on the full haystack (HTML + JSON strings) and
+  // keep the highest-confidence result.
+  const igResults = extractInstagram(haystack);
+  const liResults = extractLinkedinUrls(haystack);
 
-  const candidateUrls = [...new Set<string>([...urls, ...igFromHtml, ...liFromHtml])];
+  const instagramHandle: string | null = igResults[0]?.value ?? null;
+  const linkedinUrl: string | null = liResults[0]?.value ?? null;
 
-  let instagramHandle: string | null = null;
-  let linkedinUrl: string | null = null;
+  // Build the candidate URL list for downstream use (website detection,
+  // diagnostics). Reconstruct canonical IG/LI URLs from the extractor
+  // values so the list always contains normalized strings.
+  const candidateUrls = [
+    ...new Set<string>([
+      ...urls,
+      ...igResults.map((r) => `https://instagram.com/${r.value}`),
+      ...liResults.map((r) => r.value),
+    ]),
+  ];
+
+  // Email collection: mailto: links + raw text on the full haystack.
+  // The extractor already filters junk (noreply, placeholders, etc.).
   const emails = new Set<string>();
-
   for (const u of candidateUrls) {
-    if (!instagramHandle) {
-      const im = u.match(/instagram\.com\/([a-zA-Z0-9_.]+)/i);
-      if (im) {
-        const handle = im[1];
-        if (
-          handle &&
-          handle.length >= 2 &&
-          handle.length <= 30 &&
-          !INVALID_IG.has(handle.toLowerCase())
-        ) {
-          instagramHandle = handle;
-        }
+    if (u.startsWith('mailto:')) {
+      for (const e of extractEmails(u.slice(7)).map((r) => r.value)) {
+        emails.add(e);
       }
     }
-    if (!linkedinUrl) {
-      const lm = u.match(/linkedin\.com\/(?:in|company)\/[a-zA-Z0-9\-_%]+/i);
-      if (lm) linkedinUrl = u.startsWith('http') ? u : `https://${lm[0]}`;
-    }
-    if (u.startsWith('mailto:')) {
-      for (const e of extractEmails(u.slice(7))) emails.add(e);
-    }
   }
-
-  // Raw email fallback on the full HTML
-  for (const e of extractEmails(haystack)) emails.add(e);
+  for (const e of extractEmails(haystack).map((r) => r.value)) {
+    emails.add(e);
+  }
 
   const websiteUrl = findWebsiteUrl(candidateUrls);
 
@@ -374,29 +322,18 @@ export async function fetchInstagramBio(
       .replace(/&#64;/g, '@')
       .replace(/&quot;/g, '"');
 
-    const emails = extractEmails(decoded);
-
-    // Website in bio: first non-social domain
-    let website: string | null = null;
-    const urlRe = /(https?:\/\/)?([a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+)(?:\/[^\s"]*)?/g;
-    let m: RegExpExecArray | null;
-    while ((m = urlRe.exec(decoded)) !== null) {
-      const full = m[0];
-      const candidate = full.startsWith('http') ? full : `https://${full}`;
-      const lower = candidate.toLowerCase();
-      if (SOCIAL_AND_LINK_DOMAINS.some((d) => lower.includes(d))) continue;
-      // Reject things that look like handles or filenames
-      if (lower.endsWith('.jpg') || lower.endsWith('.png')) continue;
-      website = candidate;
-      break;
-    }
+    // Email + website extraction delegated to the centralized extractors,
+    // which already filter junk domains and require a real scheme/www
+    // prefix (so "Mr.Smith"-style false positives can't slip through).
+    const emails = extractEmails(decoded).map((r) => r.value);
+    const websites = extractWebsites(decoded);
 
     return {
       success: true,
       rateLimited: false,
       bio: decoded.trim() || null,
       email: emails[0] ?? null,
-      website,
+      website: websites[0]?.value ?? null,
     };
   } catch (err) {
     return {
@@ -417,13 +354,6 @@ export interface WebsiteEmailResult {
   success: boolean;
   email: string | null;
   error?: string;
-}
-
-function filterJunkEmails(emails: string[]): string[] {
-  return emails.filter((e) => {
-    const lower = e.toLowerCase();
-    return !JUNK_EMAIL_PATTERNS.some((p) => lower.includes(p));
-  });
 }
 
 export async function fetchWebsiteEmail(
@@ -447,7 +377,8 @@ export async function fetchWebsiteEmail(
       return { success: false, email: null, error: `HTTP ${response.status}` };
     }
     const html = await response.text();
-    const emails = filterJunkEmails(extractEmails(html));
+    // Junk filtering is applied internally by the extractor.
+    const emails = extractEmails(html).map((r) => r.value);
     return { success: true, email: emails[0] ?? null };
   } catch (err) {
     return {
@@ -487,6 +418,9 @@ export interface FullEnrichmentResult {
   newInstagram: boolean;
   newLinkedin: boolean;
   newWebsite: boolean;
+  // ZeroBounce status for newly-found email (null = not verified)
+  emailVerified: string | null;
+  emailVerifiedAt: string | null;
 }
 
 export interface EnrichOptions {
@@ -530,6 +464,8 @@ export async function enrichLeadFull(
     newInstagram: false,
     newLinkedin: false,
     newWebsite: false,
+    emailVerified: null,
+    emailVerifiedAt: null,
   };
 
   // ---- Level 2: About page ----
@@ -618,6 +554,23 @@ export async function enrichLeadFull(
     }
   }
 
+  // ---- Post-step: ZeroBounce verification for newly-found emails ----
+  if (out.newEmail && out.email) {
+    const v = await verifyBeforeStore(out.email);
+    if (v.email === null) {
+      // Discard — do not store.
+      out.email = null;
+      out.emailSource = null;
+      out.emailFoundAt = null;
+      out.newEmail = false;
+      out.emailVerified = v.status;
+      out.emailVerifiedAt = new Date().toISOString();
+    } else if (v.status) {
+      out.emailVerified = v.status;
+      out.emailVerifiedAt = new Date().toISOString();
+    }
+  }
+
   return out;
 }
 
@@ -628,4 +581,93 @@ export interface EnrichResult {
   linkedin: string | null;
   allLinks: string[];
   failed: boolean;
+}
+
+// -------- Apify batch enrichment (Level 3 via official API) --------
+export interface ApifyBatchResult {
+  processed: number;
+  emailsFound: number;
+  websitesFound: number;
+  errors: number;
+}
+
+/**
+ * Enrich a batch of leads via Apify Instagram Profile Scraper.
+ * Only acts on leads that have an IG handle, no email yet, and ig_bio_fetched=0.
+ * One Apify run handles the whole batch → drastically lower cost/latency vs
+ * the direct fetch loop.
+ */
+export async function enrichBatchViaApify(
+  leads: Lead[],
+): Promise<ApifyBatchResult> {
+  const eligible = leads.filter(
+    (l) => l.instagram_handle && !l.email && !l.ig_bio_fetched,
+  );
+  if (eligible.length === 0) {
+    return { processed: 0, emailsFound: 0, websitesFound: 0, errors: 0 };
+  }
+
+  const handles = [...new Set(eligible.map((l) => l.instagram_handle!))];
+
+  let profiles: Map<string, ApifyInstagramProfile>;
+  try {
+    profiles = await fetchInstagramProfiles(handles);
+  } catch (error) {
+    console.error('[Apify] Error fetching profiles:', error);
+    return {
+      processed: 0,
+      emailsFound: 0,
+      websitesFound: 0,
+      errors: eligible.length,
+    };
+  }
+
+  let emailsFound = 0;
+  let websitesFound = 0;
+  let errors = 0;
+
+  for (const lead of eligible) {
+    const handle = lead.instagram_handle!.toLowerCase();
+    const profile = profiles.get(handle);
+
+    if (!profile) {
+      errors++;
+      // Mark as fetched anyway so we don't retry.
+      await updateLeadContacts(lead.id, { ig_bio_fetched: 1 });
+      continue;
+    }
+
+    const email = extractEmailFromProfile(profile);
+    const website = extractWebsiteFromProfile(profile);
+
+    const updates: Parameters<typeof updateLeadContacts>[1] = {
+      ig_bio_fetched: 1,
+      enriched_at: new Date().toISOString(),
+    };
+
+    if (email && !lead.email) {
+      const v = await verifyBeforeStore(email);
+      if (v.email) {
+        updates.email = v.email;
+        updates.email_source = 'apify_instagram';
+        if (v.status) {
+          (updates as Record<string, unknown>).email_verified = v.status;
+          (updates as Record<string, unknown>).email_verified_at = new Date().toISOString();
+        }
+        emailsFound++;
+      } else if (v.status) {
+        // Verified as invalid — record the verdict so we don't retry.
+        (updates as Record<string, unknown>).email_verified = v.status;
+        (updates as Record<string, unknown>).email_verified_at = new Date().toISOString();
+      }
+    }
+    if (website && !lead.website_url) {
+      updates.website_url = website;
+      websitesFound++;
+    }
+
+    await updateLeadContacts(lead.id, updates);
+  }
+
+  return { processed: eligible.length, emailsFound, websitesFound, errors };
 }
