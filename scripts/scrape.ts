@@ -25,11 +25,29 @@ import path from 'node:path';
 })();
 
 import {
+  clearEmailAndMarkInvalid,
   db,
+  getLeads,
+  getUnclassifiedLeads,
   getUnenrichedLeads,
+  getUnverifiedEmails,
+  updateEmailVerification,
   updateLeadContacts,
   upsertLead,
 } from '../lib/db';
+import { enrichBatchViaApify } from '../lib/enrichment';
+import { isApifyConfigured } from '../lib/apify';
+import { classifyBatch, isClaudeConfigured } from '../lib/classify';
+import {
+  isZeroBounceConfigured,
+  shouldDiscardEmail,
+  verifyEmail,
+} from '../lib/emailVerify';
+import {
+  getCategoriesByIcp,
+  getCategoryById,
+  type ScrapingCategory,
+} from '../lib/categories';
 import type { InValue } from '@libsql/client';
 import {
   channelToLead,
@@ -40,6 +58,7 @@ import {
 } from '../lib/youtube';
 import { enrichLeadFull } from '../lib/enrichment';
 import type { Icp } from '../lib/icp';
+import { daysSinceLastVideo, isInactive } from '../lib/activity';
 
 const VALID_ICPS: ReadonlySet<Icp> = new Set<Icp>(['icp1', 'icp2', 'icp3']);
 
@@ -147,7 +166,7 @@ async function cmdSearch(args: Args): Promise<void> {
     if (subs < minSubs || subs > maxSubs) continue;
     inRange++;
     const wasExisting = await channelExists(ch.id);
-    const lead = channelToLead(ch, niche, query, icpFlag);
+    const lead = await channelToLead(ch, niche, query, icpFlag, undefined, apiKey);
     try {
       await upsertLead(lead);
       if (wasExisting) existing++;
@@ -216,7 +235,14 @@ async function cmdImport(args: Args): Promise<void> {
     console.error(`❌ Channel not found: ${channelId}`);
     process.exit(1);
   }
-  const lead = channelToLead(channels[0], niche, null, icpFlag);
+  const lead = await channelToLead(
+    channels[0],
+    niche,
+    null,
+    icpFlag,
+    undefined,
+    apiKey,
+  );
   const result = await upsertLead(lead);
   console.log(
     `✅ Imported ${result.channel_name} (${result.subscribers.toLocaleString()} subs, niche: ${niche}, icp: ${result.icp ?? '—'})`,
@@ -229,6 +255,29 @@ async function cmdImport(args: Args): Promise<void> {
 // ---------------- enrich command ----------------
 async function cmdEnrich(args: Args): Promise<void> {
   const limit = parseInt(String(args.flags.limit ?? '20'), 10) || 20;
+  const useApify = args.flags.apify === true || args.flags.apify === 'true';
+
+  if (useApify) {
+    if (!isApifyConfigured()) {
+      console.error('❌ APIFY_API_TOKEN not configured in .env.local');
+      process.exit(1);
+    }
+    const leads = await getUnenrichedLeads(limit);
+    if (leads.length === 0) {
+      console.log('0 leads to enrich.');
+      return;
+    }
+    console.log(`🧪 [Apify] Enriching ${leads.length} leads via Instagram Profile Scraper...`);
+    const r = await enrichBatchViaApify(leads);
+    console.log('');
+    console.log('✅ [Apify] Enrichment complete');
+    console.log(`Processed: ${r.processed}`);
+    console.log(`Emails found: ${r.emailsFound}`);
+    console.log(`Websites found: ${r.websitesFound}`);
+    console.log(`Errors (no profile data): ${r.errors}`);
+    return;
+  }
+
   const leads = await getUnenrichedLeads(limit);
   if (leads.length === 0) {
     console.log('0 leads to enrich.');
@@ -266,6 +315,8 @@ async function cmdEnrich(args: Args): Promise<void> {
       await updateLeadContacts(lead.id, {
         email: r.email ?? null,
         email_source: r.emailSource ?? null,
+        email_verified: r.emailVerified ?? null,
+        email_verified_at: r.emailVerifiedAt ?? null,
         instagram_handle: r.instagramHandle ?? null,
         instagram_url: r.instagramUrl ?? null,
         instagram_source: r.instagramSource ?? null,
@@ -360,6 +411,325 @@ async function cmdEnrich(args: Args): Promise<void> {
   console.log(`Total LinkedIn found this run: ${levelStats.totalLinkedins}`);
 }
 
+// ---------------- classify command ----------------
+async function cmdClassify(args: Args): Promise<void> {
+  if (!isClaudeConfigured()) {
+    console.error('❌ ANTHROPIC_API_KEY not configured in .env.local');
+    process.exit(1);
+  }
+  const limit = parseInt(String(args.flags.limit ?? '50'), 10) || 50;
+  const force = args.flags.force === true || args.flags.force === 'true';
+
+  const leads = force
+    ? (await getLeads({})).slice(0, limit)
+    : await getUnclassifiedLeads(limit);
+
+  if (leads.length === 0) {
+    console.log('0 leads to classify.');
+    return;
+  }
+
+  console.log(`🤖 Classifying ${leads.length} leads via Claude Haiku...`);
+  const stats = await classifyBatch(leads);
+
+  stats.details.forEach((d, i) => {
+    const icpLabel = d.icp ?? '—';
+    const sub = d.sub_niche ? `/${d.sub_niche}` : '';
+    console.log(
+      `[${i + 1}/${stats.processed}] ${d.channel_name} — ${icpLabel} (${d.niche}${sub}) [${d.confidence}]`,
+    );
+  });
+
+  console.log('');
+  console.log('✅ Classification complete');
+  console.log(`Classified: ${stats.classified}/${stats.processed}`);
+  const byIcp = Object.entries(stats.byIcp)
+    .map(([k, v]) => `${k.toUpperCase()}: ${v}`)
+    .join(', ');
+  if (byIcp) console.log(byIcp);
+  console.log(`Errors: ${stats.errors}`);
+}
+
+// ---------------- verify-emails command ----------------
+async function cmdVerifyEmails(args: Args): Promise<void> {
+  if (!isZeroBounceConfigured()) {
+    console.error('❌ ZEROBOUNCE_API_KEY not configured in .env.local');
+    process.exit(1);
+  }
+  const limit = parseInt(String(args.flags.limit ?? '50'), 10) || 50;
+  const leads = await getUnverifiedEmails(limit);
+  if (leads.length === 0) {
+    console.log('0 emails to verify.');
+    return;
+  }
+
+  let valid = 0;
+  let invalid = 0;
+  let catchAll = 0;
+  let unknown = 0;
+  const now = () => new Date().toISOString();
+
+  for (let i = 0; i < leads.length; i++) {
+    const lead = leads[i];
+    if (!lead.email) continue;
+    const label = `[${i + 1}/${leads.length}] ${lead.email}`;
+    try {
+      const v = await verifyEmail(lead.email);
+      if (shouldDiscardEmail(v.status)) {
+        await clearEmailAndMarkInvalid(lead.id, now());
+        invalid++;
+        console.log(`${label} → ❌ ${v.status} → email supprimé du lead`);
+      } else {
+        await updateEmailVerification(lead.id, v.status, now());
+        if (v.status === 'valid') {
+          valid++;
+          console.log(`${label} → ✅ valid`);
+        } else if (v.status === 'catch-all') {
+          catchAll++;
+          console.log(`${label} → ⚠️ catch-all`);
+        } else {
+          unknown++;
+          console.log(`${label} → ? ${v.status}`);
+        }
+      }
+    } catch (err) {
+      console.error(`${label} — error: ${(err as Error).message}`);
+    }
+    if (i < leads.length - 1) {
+      await new Promise((r) => setTimeout(r, 500));
+    }
+  }
+
+  console.log('');
+  console.log('✅ Verification complete');
+  console.log(`Valid: ${valid}`);
+  console.log(`Invalid: ${invalid} (removed)`);
+  console.log(`Catch-all: ${catchAll}`);
+  console.log(`Unknown: ${unknown}`);
+}
+
+// ---------------- scrape-category command ----------------
+async function runCategoryCli(category: ScrapingCategory): Promise<{
+  queriesRun: number;
+  found: number;
+  inRange: number;
+  newLeads: number;
+  skipped: number;
+  skippedInactive: number;
+}> {
+  const apiKey = requireApiKey();
+  let found = 0;
+  let inRange = 0;
+  let newLeads = 0;
+  let skipped = 0;
+  let skippedInactive = 0;
+  let queriesRun = 0;
+
+  async function exists(channelId: string): Promise<boolean> {
+    const r = await db.execute({
+      sql: 'SELECT id FROM leads WHERE channel_id = ?',
+      args: [channelId as InValue],
+    });
+    return r.rows.length > 0;
+  }
+
+  for (const query of category.queries) {
+    let qFound = 0;
+    let qInRange = 0;
+    let qNew = 0;
+    let qSkippedDedup = 0;
+    let qSkippedInactive = 0;
+    try {
+      // Steer YouTube toward the target language so FR queries don't bring
+      // back anglophone creators (and vice versa).
+      const ids = await searchChannels(apiKey, query, 20, category.language);
+      queriesRun++;
+      const channels = await getChannelDetails(apiKey, ids);
+      found += channels.length;
+      qFound = channels.length;
+      for (const ch of channels) {
+        const subs = parseInt(ch.statistics.subscriberCount ?? '0', 10) || 0;
+        if (
+          subs < category.subscribers_min ||
+          subs > category.subscribers_max
+        )
+          continue;
+        inRange++;
+        qInRange++;
+        const wasExisting = await exists(ch.id);
+        // Override the country-inferred market/language with the category's
+        // own values so a FR-targeted query forces target_market='fr' even
+        // when YouTube's `country` field is missing or incorrect. Also
+        // fetches last_video_published_at (2 units/channel).
+        const lead = await channelToLead(
+          ch,
+          category.niche,
+          query,
+          category.icp,
+          {
+            targetMarket: category.target_market,
+            language: category.language,
+            subNiche: category.sub_niche ?? null,
+          },
+          apiKey,
+        );
+        // Activity filter — strict 90 days. Inactive channels never land in
+        // the DB (no soft delete needed after the fact).
+        if (isInactive(lead.last_video_published_at ?? null)) {
+          const d = daysSinceLastVideo(lead.last_video_published_at ?? null);
+          console.log(
+            `   - skip inactive: ${ch.snippet.title} (last video ${d ?? '?'}d ago)`,
+          );
+          skippedInactive++;
+          qSkippedInactive++;
+          continue;
+        }
+        try {
+          await upsertLead(lead);
+          if (wasExisting) {
+            skipped++;
+            qSkippedDedup++;
+          } else {
+            newLeads++;
+            qNew++;
+          }
+        } catch {
+          skipped++;
+          qSkippedDedup++;
+        }
+      }
+    } catch (err) {
+      if (err instanceof YouTubeApiError) {
+        console.error(`   ⚠️ YouTube API ${err.code}: ${err.message}`);
+        continue;
+      }
+      throw err;
+    }
+    console.log(
+      `   query "${query}" — videos=${qFound} in_range=${qInRange} new=${qNew} dedup=${qSkippedDedup} inactive=${qSkippedInactive}`,
+    );
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+
+  return { queriesRun, found, inRange, newLeads, skipped, skippedInactive };
+}
+
+// ---------------- scrape-category-pilot --dry-run ----------------
+// Prints the exact plan that scrape-category would execute, without making
+// any external API calls. Used to validate a new FR category before burning
+// YouTube quota on it.
+async function cmdScrapeCategoryPilot(args: Args): Promise<void> {
+  const id = String(args.flags.category ?? '').trim();
+  const dryRun = args.flags['dry-run'] === true || args.flags['dry-run'] === 'true';
+  if (!id) {
+    console.error(
+      'Usage: npm run scrape -- scrape-category-pilot --category CATEGORY_ID --dry-run',
+    );
+    process.exit(1);
+  }
+  const cat = getCategoryById(id);
+  if (!cat) {
+    console.error(`❌ Unknown category: ${id}`);
+    process.exit(1);
+  }
+
+  console.log('');
+  console.log(`=== scrape-category-pilot :: ${cat.id} ===`);
+  console.log(`  name            : ${cat.name}`);
+  console.log(`  target_market   : ${cat.target_market}`);
+  console.log(`  language        : ${cat.language}`);
+  console.log(`  icp             : ${cat.icp}`);
+  console.log(`  niche           : ${cat.niche}`);
+  console.log(`  sub_niche       : ${cat.sub_niche ?? '(none)'}`);
+  console.log(`  subscribers_min : ${cat.subscribers_min}`);
+  console.log(`  subscribers_max : ${cat.subscribers_max}`);
+  console.log(`  relevanceLanguage (YouTube param) : ${cat.language}`);
+  console.log(`  queries (${cat.queries.length}) :`);
+  for (let i = 0; i < cat.queries.length; i++) {
+    console.log(`    [${i + 1}] ${cat.queries[i]}`);
+  }
+
+  const quotaEstimate = cat.queries.length * 100 + Math.ceil(cat.queries.length * 20 / 50);
+  console.log('');
+  console.log(`  YouTube quota estimate : ~${quotaEstimate} units`);
+  console.log(
+    `    (${cat.queries.length} search × 100 + ~${Math.ceil(cat.queries.length * 20 / 50)} channels.list × 1 units)`,
+  );
+
+  if (dryRun) {
+    console.log('');
+    console.log('  [DRY-RUN] No YouTube calls were made.');
+    console.log(
+      '  To run live: npm run scrape -- scrape-category --category ' +
+        cat.id,
+    );
+    return;
+  }
+
+  // Non-dry-run = just delegate to the normal path (same as scrape-category).
+  console.log('');
+  console.log('  LIVE — executing queries...');
+  const s = await runCategoryCli(cat);
+  console.log('');
+  console.log(
+    `✅ ${cat.name}: ${s.queriesRun} queries, ${s.found} channels, ${s.inRange} in range, ${s.newLeads} new, ${s.skipped} skipped`,
+  );
+}
+
+async function cmdScrapeCategory(args: Args): Promise<void> {
+  const id = String(args.flags.category ?? '').trim();
+  if (!id) {
+    console.error(
+      'Usage: npm run scrape -- scrape-category --category CATEGORY_ID',
+    );
+    process.exit(1);
+  }
+  const cat = getCategoryById(id);
+  if (!cat) {
+    console.error(`❌ Unknown category: ${id}`);
+    process.exit(1);
+  }
+  console.log(`🗂  Category '${cat.name}' (${cat.icp}, ${cat.queries.length} queries)...`);
+  const s = await runCategoryCli(cat);
+  console.log('');
+  console.log(
+    `✅ Category '${cat.name}': ${s.queriesRun} queries, ${s.found} channels found, ${s.inRange} in range, ${s.newLeads} new, ${s.skippedInactive} inactive skipped`,
+  );
+}
+
+// ---------------- scrape-icp command ----------------
+async function cmdScrapeIcp(args: Args): Promise<void> {
+  const icpFlag = parseIcpFlag(args.flags.icp);
+  if (!icpFlag || icpFlag === null) {
+    console.error(
+      'Usage: npm run scrape -- scrape-icp --icp icp1|icp2|icp3',
+    );
+    process.exit(1);
+  }
+  const cats = getCategoriesByIcp(icpFlag);
+  console.log(
+    `⚠️  Estimated YouTube API quota: ~${cats.length * 500} units / 10000 daily`,
+  );
+  console.log(
+    `🗂  ICP ${icpFlag.toUpperCase()} — ${cats.length} categories, ${cats.length * 5} queries total...`,
+  );
+  let totalNew = 0;
+  let totalQueries = 0;
+  for (let i = 0; i < cats.length; i++) {
+    const cat = cats[i];
+    const s = await runCategoryCli(cat);
+    totalNew += s.newLeads;
+    totalQueries += s.queriesRun;
+    console.log(
+      `[${i + 1}/${cats.length}] ${cat.name} — ${s.newLeads} new leads (${s.inRange}/${s.found} in range)`,
+    );
+  }
+  console.log('');
+  console.log(
+    `✅ ${icpFlag.toUpperCase()} complete: ${cats.length} categories, ${totalQueries} queries, ${totalNew} new leads`,
+  );
+}
+
 // ---------------- dispatcher ----------------
 async function main(): Promise<void> {
   const args = parseArgs();
@@ -373,6 +743,21 @@ async function main(): Promise<void> {
     case 'enrich':
       await cmdEnrich(args);
       break;
+    case 'classify':
+      await cmdClassify(args);
+      break;
+    case 'verify-emails':
+      await cmdVerifyEmails(args);
+      break;
+    case 'scrape-category':
+      await cmdScrapeCategory(args);
+      break;
+    case 'scrape-category-pilot':
+      await cmdScrapeCategoryPilot(args);
+      break;
+    case 'scrape-icp':
+      await cmdScrapeIcp(args);
+      break;
     default:
       console.error('Usage:');
       console.error(
@@ -381,7 +766,22 @@ async function main(): Promise<void> {
       console.error(
         '  npm run scrape -- import "URL" --niche NICHE [--icp icp1|icp2|icp3]',
       );
-      console.error('  npm run scrape -- enrich [--limit N]');
+      console.error('  npm run scrape -- enrich [--limit N] [--apify]');
+      console.error(
+        '  npm run scrape -- classify [--limit N] [--force]   (uses Claude Haiku)',
+      );
+      console.error(
+        '  npm run scrape -- verify-emails [--limit N]        (uses ZeroBounce)',
+      );
+      console.error(
+        '  npm run scrape -- scrape-category --category CATEGORY_ID',
+      );
+      console.error(
+        '  npm run scrape -- scrape-category-pilot --category CATEGORY_ID --dry-run',
+      );
+      console.error(
+        '  npm run scrape -- scrape-icp --icp icp1|icp2|icp3',
+      );
       process.exit(1);
   }
 }
