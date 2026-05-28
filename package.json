@@ -19,12 +19,14 @@
     "migrate:010": "tsx scripts/migrations/010-add-template-id-to-events.ts",
     "migrate:010:rollback": "tsx scripts/migrations/010-rollback.ts",
     "backfill:activity": "tsx scripts/backfill-activity.ts",
-    "test": "node --import tsx --test lib/extractors/__tests__/*.test.ts lib/__tests__/*.test.ts"
+    "test": "node --import tsx --test lib/extractors/__tests__/*.test.ts lib/__tests__/*.test.ts lib/linkedin/__tests__/*.test.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.17.2",
+    "@types/papaparse": "^5.5.2",
     "apify-client": "^2.23.0",
     "next": "16.2.3",
+    "papaparse": "^5.5.3",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },

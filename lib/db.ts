@@ -108,6 +108,13 @@ export interface Lead {
   last_video_published_at: string | null;
   last_video_check_at: string | null;
   videos_count_total: number | null;
+  // LinkedIn-first import pipeline. YouTube-first leads keep the defaults
+  // (source='youtube', needs_review=0); linkedin_url stays the cross-flow
+  // dedup key (see findLeadByLinkedin).
+  source: string;
+  needs_review: number;
+  confidence: number | null;
+  linkedin_headline: string | null;
   created_at?: string;
   updated_at?: string;
 }
@@ -215,6 +222,11 @@ export async function initDb(): Promise<void> {
       'ALTER TABLE leads ADD COLUMN last_video_published_at TEXT',
       'ALTER TABLE leads ADD COLUMN last_video_check_at TEXT',
       'ALTER TABLE leads ADD COLUMN videos_count_total INTEGER',
+      // LinkedIn-first import pipeline (source='linkedin').
+      `ALTER TABLE leads ADD COLUMN source TEXT NOT NULL DEFAULT 'youtube'`,
+      'ALTER TABLE leads ADD COLUMN needs_review INTEGER NOT NULL DEFAULT 0',
+      'ALTER TABLE leads ADD COLUMN confidence INTEGER',
+      'ALTER TABLE leads ADD COLUMN linkedin_headline TEXT',
     ];
     for (const sql of alters) {
       try {
@@ -408,6 +420,19 @@ function rowToLead(row: Row): Lead {
       row.videos_count_total === null || row.videos_count_total === undefined
         ? null
         : Number(row.videos_count_total),
+    source:
+      row.source === null || row.source === undefined
+        ? 'youtube'
+        : String(row.source),
+    needs_review: Number(row.needs_review ?? 0),
+    confidence:
+      row.confidence === null || row.confidence === undefined
+        ? null
+        : Number(row.confidence),
+    linkedin_headline:
+      row.linkedin_headline === null || row.linkedin_headline === undefined
+        ? null
+        : String(row.linkedin_headline),
     created_at: row.created_at === null ? undefined : String(row.created_at),
     updated_at: row.updated_at === null ? undefined : String(row.updated_at),
   };
@@ -515,6 +540,10 @@ export type UpsertLeadInput = Omit<
   | 'last_video_published_at'
   | 'last_video_check_at'
   | 'videos_count_total'
+  | 'source'
+  | 'needs_review'
+  | 'confidence'
+  | 'linkedin_headline'
 > & {
   // Optional — if omitted, upsertLead derives them from `country`.
   target_market?: TargetMarket;
@@ -524,6 +553,12 @@ export type UpsertLeadInput = Omit<
   last_video_published_at?: string | null;
   last_video_check_at?: string | null;
   videos_count_total?: number | null;
+  // LinkedIn-first import. YouTube-first callers omit these: source defaults
+  // to 'youtube', needs_review to 0, the rest to null.
+  source?: string;
+  needs_review?: number;
+  confidence?: number | null;
+  linkedin_headline?: string | null;
 };
 
 export async function upsertLead(input: UpsertLeadInput): Promise<Lead> {
@@ -589,6 +624,10 @@ export async function upsertLead(input: UpsertLeadInput): Promise<Lead> {
     input.last_video_published_at ?? null,
     input.last_video_check_at ?? null,
     input.videos_count_total ?? null,
+    input.source ?? 'youtube',
+    input.needs_review ?? 0,
+    input.confidence ?? null,
+    input.linkedin_headline ?? null,
   ];
   const sql = `
     INSERT INTO leads (
@@ -599,8 +638,9 @@ export async function upsertLead(input: UpsertLeadInput): Promise<Lead> {
       scraped_at, about_page_fetched, enriched_at, description_preview, icp,
       website_url, ig_bio_fetched, website_fetched, priority,
       target_market, language,
-      last_video_published_at, last_video_check_at, videos_count_total
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      last_video_published_at, last_video_check_at, videos_count_total,
+      source, needs_review, confidence, linkedin_headline
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(channel_id) DO UPDATE SET
       channel_name = excluded.channel_name,
       custom_url = COALESCE(leads.custom_url, excluded.custom_url),
@@ -626,6 +666,7 @@ export async function upsertLead(input: UpsertLeadInput): Promise<Lead> {
       last_video_published_at = COALESCE(excluded.last_video_published_at, leads.last_video_published_at),
       last_video_check_at = COALESCE(excluded.last_video_check_at, leads.last_video_check_at),
       videos_count_total = COALESCE(excluded.videos_count_total, leads.videos_count_total),
+      linkedin_headline = COALESCE(leads.linkedin_headline, excluded.linkedin_headline),
       updated_at = datetime('now')
     RETURNING *
   `;
@@ -634,6 +675,20 @@ export async function upsertLead(input: UpsertLeadInput): Promise<Lead> {
     throw new Error('upsertLead: no row returned');
   }
   return rowToLead(result.rows[0]);
+}
+
+// Cross-flow dedup for the LinkedIn-first import: a prospect may already exist
+// as a YouTube-first lead (same person, same resolved channel). The import
+// matches on linkedin_url before inserting to avoid a duplicate row.
+export async function findLeadByLinkedin(
+  linkedinUrl: string,
+): Promise<Lead | null> {
+  await initDb();
+  const res = await db.execute({
+    sql: 'SELECT * FROM leads WHERE linkedin_url = ? LIMIT 1',
+    args: [linkedinUrl],
+  });
+  return res.rows[0] ? rowToLead(res.rows[0]) : null;
 }
 
 export async function updateLeadStatus(
