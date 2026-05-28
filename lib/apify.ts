@@ -7,7 +7,7 @@ import {
 import { isJunkDomain } from './extractors/shared/junk-domains';
 import { extractDomain } from './extractors/website';
 
-const getClient = (): ApifyClient => {
+export const getClient = (): ApifyClient => {
   const token = process.env.APIFY_API_TOKEN;
   if (!token || token === 'placeholder_change_me') {
     throw new Error('APIFY_API_TOKEN not configured');

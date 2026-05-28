@@ -1,0 +1,3523 @@
+[
+  {
+    "id": "ACoAABrT30ABfZpBiaS7f_Qk9gRUWbgXAVNqvlQ",
+    "publicIdentifier": "axel-guérot-4a889a106",
+    "linkedinUrl": "https://www.linkedin.com/in/axel-guérot-4a889a106",
+    "firstName": "Axel",
+    "lastName": "Guérot",
+    "headline": "Cyber Security Consultant",
+    "about": "Ingénieur dynamique et motivé, j’aime transmettre et partager les connaissances en les rendant accessibles à tous les profils, quelque soit leur niveau de technicité.",
+    "followerCount": 569,
+    "connectionsCount": 573,
+    "currentPosition": [
+      {
+        "companyId": "938935",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/agiris-eic/",
+        "companyName": "EIC"
+      }
+    ],
+    "experience": [
+      {
+        "position": "Consultant",
+        "location": null,
+        "employmentType": "Permanent",
+        "workplaceType": null,
+        "companyName": "AGIRIS-EIC",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/agiris-eic/",
+        "companyId": "938935",
+        "companyUniversalName": "agiris-eic",
+        "duration": null,
+        "description": null,
+        "skills": [],
+        "startDate": {
+          "month": "Jun",
+          "year": 2021,
+          "text": "Jun 2021"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyIT-Es6L6tQ/company-logo_400_400/company-logo_400_400/0/1725281290103/agiris_eic_logo?e=1781740800&v=beta&t=nubccIL4sLyYxD9CpM3NdL7NgULl5ySgSPqYqwCRqIY",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Cyber Security Consultant",
+        "location": null,
+        "employmentType": "Self-employed",
+        "workplaceType": null,
+        "companyName": "Indépendant",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "- Audit, conseil et accompagnement dans le cadre de projets de sécurisation informatique\n- Gestion de risques EBIOS RM\n- Formation et sensibilisations aux cyber-malveillances\n\nhttps://shield-informatique.fr/",
+        "skills": [],
+        "startDate": {
+          "month": null,
+          "year": 2016,
+          "text": "2016"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "CTF Player",
+        "location": null,
+        "employmentType": "Self-employed",
+        "workplaceType": null,
+        "companyName": "Hack The Box",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/hackthebox/",
+        "companyId": "13305381",
+        "companyUniversalName": "hackthebox",
+        "duration": null,
+        "description": "Grade : Pro Hacker\n\nhttps://app.hackthebox.eu/profile/174520",
+        "skills": [],
+        "startDate": {
+          "month": "Aug",
+          "year": 2019,
+          "text": "Aug 2019"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4D0BAQEl0vw0EBKctA/company-logo_400_400/company-logo_400_400/0/1736427077568/hackthebox_logo?e=1781740800&v=beta&t=CS51CGrvPZCcBARzQvb29ls9L5VquCVaFX-9k9d_bDY",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Youtube - Créateur de contenu à thématique cybersécurité et éthique",
+        "location": null,
+        "employmentType": "Self-employed",
+        "workplaceType": null,
+        "companyName": "YouTube",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/youtube/",
+        "companyId": "16140",
+        "companyUniversalName": "youtube",
+        "duration": null,
+        "description": "https://www.youtube.com/c/KhaosFarbautiIbnOblivion",
+        "skills": [],
+        "startDate": {
+          "month": "Aug",
+          "year": 2007,
+          "text": "Aug 2007"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_400_400/B4EZb.zwGgGQAY-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=0GGmXahZszpw-iFoi8WztN6obfPwfz70wd8a_Lx9lsk",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Twitch Affiliate - Créateur de contenu à thématique cybersécurité et éthique",
+        "location": null,
+        "employmentType": "Self-employed",
+        "workplaceType": null,
+        "companyName": "Twitch",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/twitch-tv/",
+        "companyId": "2320329",
+        "companyUniversalName": "twitch-tv",
+        "duration": null,
+        "description": "https://www.twitch.tv/khaos_farbauti/",
+        "skills": [],
+        "startDate": {
+          "month": "Jun",
+          "year": 2018,
+          "text": "Jun 2018"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D560BAQHbYCvrNGC17g/company-logo_400_400/company-logo_400_400/0/1695062101897/twitch_tv_logo?e=1781740800&v=beta&t=mVWg02JExrlABj8mh6tsX2zTXw_xRLGqkgQ3_vJzglY",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Enseignant",
+        "location": "Vannes, Bretagne, France",
+        "employmentType": "Self-employed",
+        "workplaceType": null,
+        "companyName": "Université Bretagne Sud",
+        "companyLinkedinUrl": "https://www.linkedin.com/school/universite-bretagne-sud/",
+        "companyId": "15094131",
+        "companyUniversalName": "universite-bretagne-sud",
+        "duration": null,
+        "description": "Enseignement du module « Gouvernance, Risque et Conformité »",
+        "skills": [],
+        "startDate": {
+          "month": "Sep",
+          "year": 2020,
+          "text": "Sep 2020"
+        },
+        "endDate": {
+          "month": "Sep",
+          "year": 2020,
+          "text": "Sep 2020"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFZ0M9B4zQKKA/company-logo_400_400/company-logo_400_400/0/1697613088483/universite_bretagne_sud_logo?e=1781740800&v=beta&t=V7O9oarC3xSxv0bcvXAZNes8iE2kPIkp8hh0iskMC4g",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Cyber Security Consultant",
+        "location": null,
+        "employmentType": "Full-time",
+        "workplaceType": null,
+        "companyName": "Amossys",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/amossys/",
+        "companyId": "10608583",
+        "companyUniversalName": "amossys",
+        "duration": null,
+        "description": "- Gestion des risques pour grand compte\n- Audit de conformité",
+        "skills": [],
+        "startDate": {
+          "month": "Nov",
+          "year": 2019,
+          "text": "Nov 2019"
+        },
+        "endDate": {
+          "month": "Nov",
+          "year": 2019,
+          "text": "Nov 2019"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQF4g2IdZzklYQ/company-logo_400_400/B4EZuSmx3AK4AY-/0/1767691201961/amossys_logo?e=1781740800&v=beta&t=jZkN-91C4lZ7Lcq5JpiijjKq_ZYJY08VWj6UrvzqIpY",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Responsable de projet",
+        "location": "Mayenne",
+        "employmentType": "Permanent",
+        "workplaceType": null,
+        "companyName": "Jouve",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/jouve-fr/",
+        "companyId": "16073",
+        "companyUniversalName": "jouve-fr",
+        "duration": null,
+        "description": "Au sein du service infogérance :\n- Conception et déploiement d'architectures pour les projets clients,\n- Réalisation de la documentation projet,\n- Administration des plate-formes clients (Linux et Windows)\n- Analyse et proposition de solutions d’amélioration.\n- Projets devops\nEn tant que référent sécurité :\n- Organisation de projets sécurité infogérance,\n- Veille des techniques et outils,\n- Audit de projets clients,\n- Analyse d'attaques et déploiement de solutions de sécurisation\n- Formation des collaborateurs aux outils et aux bonnes pratiques",
+        "skills": [],
+        "startDate": {
+          "month": null,
+          "year": 2008,
+          "text": "2008"
+        },
+        "endDate": {
+          "month": null,
+          "year": 2016,
+          "text": "2016"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C4D0BAQEtVoF7n5igOQ/company-logo_400_400/company-logo_400_400/0/1635950240846/jouve_fr_logo?e=1781740800&v=beta&t=CguRdo9LgdAWQu7uVRmvRCf6vbFOGhnXcBfxAb_4dIo",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Responsable de projet",
+        "location": "Laval",
+        "employmentType": "Permanent",
+        "workplaceType": null,
+        "companyName": "Groupe Lactalis",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/lactalis/",
+        "companyId": "12394",
+        "companyUniversalName": "lactalis",
+        "duration": null,
+        "description": "En charge du service Études Groupware :\n- Développement d’applications métier Intranet\n- Mise en œuvre d’outils collaboratifs à l’échelle du Groupe Lactalis (plus de 5000 utilisateurs)\n- Coordination des collaborateurs et des prestataires sur les projets Internet\n- Formation des sites logistiques du Groupe sur les outils bureautiques",
+        "skills": [],
+        "startDate": {
+          "month": null,
+          "year": 2005,
+          "text": "2005"
+        },
+        "endDate": {
+          "month": null,
+          "year": 2007,
+          "text": "2007"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D560BAQFbffFtD6gLvA/company-logo_400_400/company-logo_400_400/0/1697735973323/lactalis_logo?e=1781740800&v=beta&t=tHM0zRO18ipSaaIrAFHkspfNsMAIlJzGa01iil-dp7E",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Assistant qualité",
+        "location": "Mayenne, Pays de la Loire, France",
+        "employmentType": "Internship",
+        "workplaceType": null,
+        "companyName": "ETABLISSEMENTS MERIEN",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/etablissements-merien/",
+        "companyId": "25838252",
+        "companyUniversalName": "etablissements-merien",
+        "duration": null,
+        "description": "Audit ISO9001",
+        "skills": [],
+        "startDate": {
+          "month": "Apr",
+          "year": 2004,
+          "text": "Apr 2004"
+        },
+        "endDate": {
+          "month": "Sep",
+          "year": 2004,
+          "text": "Sep 2004"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "ACoAAAhU_0sBgOxg1S1sq2tRrreXT7OGu6F9fRo",
+    "publicIdentifier": "fredericplisson",
+    "linkedinUrl": "https://www.linkedin.com/in/fredericplisson",
+    "firstName": "Frédéric",
+    "lastName": "Plisson",
+    "headline": "Formation, Création de site et SEO",
+    "about": "Créateur de LinkCM : marketplace entre marque, community manager et influenceur (8 pays)\nFondateur de Latlas : moteur de recherche et veille (latlas.pro), outil récupérateur de liens naturels (latlas.tf).\nIntervenant dans l'Actu web by SeoCamp 2022 et 2023\nCréation et gestion du portail La Boussole (15 millions de visiteurs) https://www.boussole-fr.com\nConférencier au SEO camp Paris 2019 (Atelier GTM et Optimize) et 2021 (Brave)\nConférencier au SEO campus Nantes 2016,\nMeasure Campus Nantes 2016-2017\nAnimateur aux conférences SES en 2005-2006,  \nSponsor de Ref Party en 2005\nCertification Google Adwords, Google Analytics, et Bing Ads\nSpécialisations : Depuis 2000, dans le référencement, optimisation de site web\nStratégie sur les réseaux sociaux (Facebook, Twitter, Linkedin, Instagram, Pinterest)",
+    "followerCount": 1073,
+    "connectionsCount": 889,
+    "currentPosition": [
+      {
+        "position": "Formateur",
+        "location": "Beaune, Bourgogne-Franche-Comté, France",
+        "employmentType": "Permanent",
+        "workplaceType": null,
+        "companyName": "\"La Viti\" Beaune Viti Agro Campus",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/laviti-beaunevitiagrocampus/",
+        "companyId": "111311398",
+        "companyUniversalName": "laviti-beaunevitiagrocampus",
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFatWmEwFaCsQ/company-logo_400_400/B4EZwdsGmgKMAY-/0/1770024627002?e=1781740800&v=beta&t=HGm3Lf82vLFsqcDvYgfVTE1N2m3LE8IpfMx9uHmcoOI",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFatWmEwFaCsQ/company-logo_400_400/B4EZwdsGmgKMAY-/0/1770024627002?e=1781740800&v=beta&t=HGm3Lf82vLFsqcDvYgfVTE1N2m3LE8IpfMx9uHmcoOI",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFatWmEwFaCsQ/company-logo_200_200/B4EZwdsGmgKMAI-/0/1770024627002?e=1781740800&v=beta&t=lUddK7x0aq8oR0B6H0m_micK9NWcdD-5L6m-2Ww0Y84",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFatWmEwFaCsQ/company-logo_100_100/B4EZwdsGmgKMAQ-/0/1770024627002?e=1781740800&v=beta&t=ANob5Fz0DLN7hnrpJhA6C2RFWjcPo1URbcFTkYERqOA",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        },
+        "description": null,
+        "startDate": {
+          "month": "Sep",
+          "year": 2023,
+          "text": "Sep 2023"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "experienceGroupId": "urn:li:fsd_profilePositionGroup:(ACoAAAhU_0sBgOxg1S1sq2tRrreXT7OGu6F9fRo,3906f05a514a13b771b7217d50f7c44be9c450f6)"
+      }
+    ],
+    "experience": [
+      {
+        "position": "Formateur",
+        "location": "Beaune, Bourgogne-Franche-Comté, France",
+        "employmentType": "Permanent",
+        "workplaceType": null,
+        "companyName": "\"La Viti\" Beaune Viti Agro Campus",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/laviti-beaunevitiagrocampus/",
+        "companyId": "111311398",
+        "companyUniversalName": "laviti-beaunevitiagrocampus",
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFatWmEwFaCsQ/company-logo_400_400/B4EZwdsGmgKMAY-/0/1770024627002?e=1781740800&v=beta&t=HGm3Lf82vLFsqcDvYgfVTE1N2m3LE8IpfMx9uHmcoOI",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFatWmEwFaCsQ/company-logo_400_400/B4EZwdsGmgKMAY-/0/1770024627002?e=1781740800&v=beta&t=HGm3Lf82vLFsqcDvYgfVTE1N2m3LE8IpfMx9uHmcoOI",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFatWmEwFaCsQ/company-logo_200_200/B4EZwdsGmgKMAI-/0/1770024627002?e=1781740800&v=beta&t=lUddK7x0aq8oR0B6H0m_micK9NWcdD-5L6m-2Ww0Y84",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFatWmEwFaCsQ/company-logo_100_100/B4EZwdsGmgKMAQ-/0/1770024627002?e=1781740800&v=beta&t=ANob5Fz0DLN7hnrpJhA6C2RFWjcPo1URbcFTkYERqOA",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        },
+        "description": null,
+        "startDate": {
+          "month": "Sep",
+          "year": 2023,
+          "text": "Sep 2023"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "experienceGroupId": "urn:li:fsd_profilePositionGroup:(ACoAAAhU_0sBgOxg1S1sq2tRrreXT7OGu6F9fRo,3906f05a514a13b771b7217d50f7c44be9c450f6)"
+      },
+      {
+        "position": "Fondateur",
+        "location": "France",
+        "employmentType": "Permanent",
+        "workplaceType": null,
+        "companyName": "Link CM",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/link-cm/",
+        "companyId": "98399287",
+        "companyUniversalName": "link-cm",
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFT5VylEocufw/company-logo_400_400/company-logo_400_400/0/1690972362498/link_cm_logo?e=1781740800&v=beta&t=3IWipBoYoD-NmZqXDrnbaEdaFZuW6IfAaSrd0cZY_q4",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFT5VylEocufw/company-logo_400_400/company-logo_400_400/0/1690972362498/link_cm_logo?e=1781740800&v=beta&t=3IWipBoYoD-NmZqXDrnbaEdaFZuW6IfAaSrd0cZY_q4",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFT5VylEocufw/company-logo_200_200/company-logo_200_200/0/1690972362497/link_cm_logo?e=1781740800&v=beta&t=CH6jTwOAmuHMAN5M0IdAOFXUUm2Jc9WhOfzmIE3g33k",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFT5VylEocufw/company-logo_100_100/company-logo_100_100/0/1690972362497/link_cm_logo?e=1781740800&v=beta&t=rIgYJhU2ThxSuhwS9b-bETCgKkczP39wpfOcqmQ3SqM",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        },
+        "description": "Plateforme de mise en relation (networking) entre Entreprise - Marque, Community Manager et Influenceur. \nImplanté dans 7 pays",
+        "startDate": {
+          "month": "Aug",
+          "year": 2023,
+          "text": "Aug 2023"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "experienceGroupId": "urn:li:fsd_profilePositionGroup:(ACoAAAhU_0sBgOxg1S1sq2tRrreXT7OGu6F9fRo,050d7bfb3eaa6506cd5dc3265fee67d68e33ec61)"
+      },
+      {
+        "position": "Spécialiste en marketing des moteurs de recherche et Création de site",
+        "location": "Шалон-сюр-Сон",
+        "employmentType": "Self-employed",
+        "workplaceType": null,
+        "companyName": "Misterindex",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/misterindex/",
+        "companyId": "112632043",
+        "companyUniversalName": "misterindex",
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFKhjdfHxIVvg/company-logo_400_400/B4EZ1UU9RNIEAc-/0/1775236273764?e=1781740800&v=beta&t=BzkgkYTrJDusOQAEMDZRUun04eRkRGcL0orQ9_mf8SY",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFKhjdfHxIVvg/company-logo_400_400/B4EZ1UU9RNIEAc-/0/1775236273764?e=1781740800&v=beta&t=BzkgkYTrJDusOQAEMDZRUun04eRkRGcL0orQ9_mf8SY",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFKhjdfHxIVvg/company-logo_200_200/B4EZ1UU9RNIEAM-/0/1775236273764?e=1781740800&v=beta&t=7PP75zYp0vnquInK8rAG-5pTHU9my_hkaCpXaLbrrzw",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFKhjdfHxIVvg/company-logo_100_100/B4EZ1UU9RNIEAU-/0/1775236273764?e=1781740800&v=beta&t=Buy5xhuaRrXBOsqWE9-zRNQBxBUObl2H7zOjp2D3Oq0",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        },
+        "description": null,
+        "startDate": {
+          "month": "Aug",
+          "year": 2021,
+          "text": "Aug 2021"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "experienceGroupId": "urn:li:fsd_profilePositionGroup:(ACoAAAhU_0sBgOxg1S1sq2tRrreXT7OGu6F9fRo,60d1b3bae9459571c0ab5a58e3f8d1ab35b1d607)"
+      },
+      {
+        "position": "Youtubeur",
+        "location": null,
+        "employmentType": "Self-employed",
+        "workplaceType": null,
+        "companyName": "YouTube",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/youtube/",
+        "companyId": "16140",
+        "companyUniversalName": "youtube",
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_400_400/B4EZb.zwGgGQAY-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=0GGmXahZszpw-iFoi8WztN6obfPwfz70wd8a_Lx9lsk",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_400_400/B4EZb.zwGgGQAY-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=0GGmXahZszpw-iFoi8WztN6obfPwfz70wd8a_Lx9lsk",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_200_200/B4EZb.zwGgGQAI-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=uaDXfJ_hRQWvxIwOJDeuZkmH5pOWzpUacyI6Z9J_axY",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_100_100/B4EZb.zwGgGQAQ-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=XP4Q0taN_A0lbhFPvB8wuRnNbnUlkqXOH0xaBytjrMQ",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        },
+        "description": "Chaine avec 5100 abonnés https://www.youtube.com/c/fredericplisson?sub_confirmation=1",
+        "startDate": {
+          "month": "Nov",
+          "year": 2017,
+          "text": "Nov 2017"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "experienceGroupId": "urn:li:fsd_profilePositionGroup:(ACoAAAhU_0sBgOxg1S1sq2tRrreXT7OGu6F9fRo,9ec34135764537ab05aac65fe32b3ee6eec80f37)"
+      },
+      {
+        "position": "Formateur ",
+        "location": "Beaune, Bourgogne-Franche-Comté, France",
+        "employmentType": "Contract Part-time",
+        "workplaceType": null,
+        "companyName": "GRETA 21",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/greta-21/",
+        "companyId": "47065505",
+        "companyUniversalName": "greta-21",
+        "companyLogo": null,
+        "description": "Formateur Excel pour ASCA et ASCOM\nFormateur Web Wordpress + HTML CSS pour titre CRG",
+        "startDate": {
+          "month": "Jan",
+          "year": 2023,
+          "text": "Jan 2023"
+        },
+        "endDate": {
+          "month": "Feb",
+          "year": 2026,
+          "text": "Feb 2026"
+        },
+        "experienceGroupId": "urn:li:fsd_profilePositionGroup:(ACoAAAhU_0sBgOxg1S1sq2tRrreXT7OGu6F9fRo,00c76d8932aac1104db1ebec3ccc5d02990cfc20)"
+      },
+      {
+        "position": "Consultant en référencement",
+        "location": null,
+        "employmentType": "Contract",
+        "workplaceType": null,
+        "companyName": "ACTIV",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/groupe-activ/",
+        "companyId": "90789848",
+        "companyUniversalName": "groupe-activ",
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQER49sHuKgUow/company-logo_400_400/company-logo_400_400/0/1729167432541/groupe_activ_logo?e=1781740800&v=beta&t=KK_P2uOiMeqhP_SHjwuSQnO13-YwOob3Yb53_giMkUI",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQER49sHuKgUow/company-logo_400_400/company-logo_400_400/0/1729167432541/groupe_activ_logo?e=1781740800&v=beta&t=KK_P2uOiMeqhP_SHjwuSQnO13-YwOob3Yb53_giMkUI",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQER49sHuKgUow/company-logo_200_200/company-logo_200_200/0/1729167432541/groupe_activ_logo?e=1781740800&v=beta&t=iQAhmw6RvRfCyIA0BIn0IkFYE3WbLojThu0dpMTYvwE",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQER49sHuKgUow/company-logo_100_100/company-logo_100_100/0/1729167432541/groupe_activ_logo?e=1781740800&v=beta&t=4H9eny9-KHXC3UdZ0VSZy_Gz4Wv4v3wRoG5lUyYkxxY",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        },
+        "description": null,
+        "startDate": {
+          "month": "May",
+          "year": 2025,
+          "text": "May 2025"
+        },
+        "endDate": {
+          "month": "Aug",
+          "year": 2025,
+          "text": "Aug 2025"
+        },
+        "experienceGroupId": "urn:li:fsd_profilePositionGroup:(ACoAAAhU_0sBgOxg1S1sq2tRrreXT7OGu6F9fRo,2b0cb5b7a775defa3f49d31ea2133efdf9ec951f)"
+      },
+      {
+        "position": "Président Fondateur",
+        "location": "Chalon-sur-Saône, Bourgogne-Franche-Comté, France",
+        "employmentType": "Permanent",
+        "workplaceType": null,
+        "companyName": "Latlas",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "companyLogo": null,
+        "description": "Création de moteur de recherche personnel et moteur de veille.\nCréation de l'outil pour rechercher des liens en citation Latlas.tf",
+        "startDate": {
+          "month": "Sep",
+          "year": 2021,
+          "text": "Sep 2021"
+        },
+        "endDate": {
+          "month": "Dec",
+          "year": 2024,
+          "text": "Dec 2024"
+        },
+        "experienceGroupId": "urn:li:fsd_profilePositionGroup:(ACoAAAhU_0sBgOxg1S1sq2tRrreXT7OGu6F9fRo,9d70b757175bdd8fd990c6d60e55eae981abd814)"
+      },
+      {
+        "position": "Responsable de projet référencement seo",
+        "location": null,
+        "employmentType": "Permanent",
+        "workplaceType": null,
+        "companyName": "Nestenn Immobilier",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/nestennimmobilier/",
+        "companyId": "18327415",
+        "companyUniversalName": "nestennimmobilier",
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4D0BAQE_RH9kvaWE1w/company-logo_400_400/B4DZ1tnPeMGUAY-/0/1775660497553/nestennimmobilier_logo?e=1781740800&v=beta&t=2lMkjZh9Qut89RgftA55sxZ4ou4brr3G_p_eZEymo-A",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4D0BAQE_RH9kvaWE1w/company-logo_400_400/B4DZ1tnPeMGUAY-/0/1775660497553/nestennimmobilier_logo?e=1781740800&v=beta&t=2lMkjZh9Qut89RgftA55sxZ4ou4brr3G_p_eZEymo-A",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4D0BAQE_RH9kvaWE1w/company-logo_200_200/B4DZ1tnPeMGUAI-/0/1775660497553/nestennimmobilier_logo?e=1781740800&v=beta&t=ZZZTKW9diyk7r2D_MJApG4hBQiGQ4_mnvF7DsEngVJI",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4D0BAQE_RH9kvaWE1w/company-logo_100_100/B4DZ1tnPeMGUAQ-/0/1775660497553/nestennimmobilier_logo?e=1781740800&v=beta&t=oHxtgOYA8NuhWRWk6nEWnbrV12faFi4lB3U0lEeZW70",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        },
+        "description": "Je tiens à garder confidentiel la stratégie digitale adoptée pour le groupe Nestenn",
+        "startDate": {
+          "month": "Jul",
+          "year": 2020,
+          "text": "Jul 2020"
+        },
+        "endDate": {
+          "month": "Nov",
+          "year": 2020,
+          "text": "Nov 2020"
+        },
+        "experienceGroupId": "urn:li:fsd_profilePositionGroup:(ACoAAAhU_0sBgOxg1S1sq2tRrreXT7OGu6F9fRo,b22c87c91c3f98f7747e64d5ddbdf8193f1d481b)"
+      },
+      {
+        "position": "Formateur E-marketing",
+        "location": "Nantes",
+        "employmentType": "Permanent",
+        "workplaceType": null,
+        "companyName": "Dawan",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/dawan/",
+        "companyId": "3247964",
+        "companyUniversalName": "dawan",
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGHVUP60CzzUQ/company-logo_400_400/B4EZsCxb5YGcAY-/0/1765278072879/dawan_logo?e=1781740800&v=beta&t=wIBQ5Fuzfm4Hj6UCFZVYHZg2jbBFpGmR8xJAarGd35s",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGHVUP60CzzUQ/company-logo_400_400/B4EZsCxb5YGcAY-/0/1765278072879/dawan_logo?e=1781740800&v=beta&t=wIBQ5Fuzfm4Hj6UCFZVYHZg2jbBFpGmR8xJAarGd35s",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGHVUP60CzzUQ/company-logo_200_200/B4EZsCxb5YGcAI-/0/1765278072879/dawan_logo?e=1781740800&v=beta&t=vaeWtz6OO_2FQFH0W3lUvBDJ16YF_wEH8IZun5lwfhk",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGHVUP60CzzUQ/company-logo_100_100/B4EZsCxb5YGcAQ-/0/1765278072879/dawan_logo?e=1781740800&v=beta&t=UNkdoFBXUSe_iBhJzKl8ppGH7p-ibSjMJg61_z--TzI",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        },
+        "description": "Les différentes thématiques  :\nRéférencement naturel SEO\nRéseaux sociaux (Facebook, Twitter, Linkedin, Instagram) et SMA\nRéférencement payant SEA (Adwords-Bing)\nGoogle Analytics, TMS (Google Tag Manager)\nEmailing\n\nChef de projet web\nWebmaster initiation et approfondissement\nErgonomie web\n\nPrezi\nLimeSurvey\nBureautique (Word, Powerpoint)\n\nInitiation et avancé",
+        "startDate": {
+          "month": "Sep",
+          "year": 2014,
+          "text": "Sep 2014"
+        },
+        "endDate": {
+          "month": "Jun",
+          "year": 2020,
+          "text": "Jun 2020"
+        },
+        "experienceGroupId": "urn:li:fsd_profilePositionGroup:(ACoAAAhU_0sBgOxg1S1sq2tRrreXT7OGu6F9fRo,59019f2f5f52a5966d81bba8bb6c2a3d71b7dc7a)"
+      },
+      {
+        "position": "SEO Specialist",
+        "location": "Brest",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Compte Épargne CO2 - 450 SAS",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/compteco2/",
+        "companyId": "3703984",
+        "companyUniversalName": "compteco2",
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C4E0BAQF7ZL5indWRQQ/company-logo_400_400/company-logo_400_400/0/1631335337273?e=1781740800&v=beta&t=NbFJJe1DmLALRe_0LoPTKi_7L66Ihivb_gR0j4tIWh4",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4E0BAQF7ZL5indWRQQ/company-logo_400_400/company-logo_400_400/0/1631335337273?e=1781740800&v=beta&t=NbFJJe1DmLALRe_0LoPTKi_7L66Ihivb_gR0j4tIWh4",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4E0BAQF7ZL5indWRQQ/company-logo_200_200/company-logo_200_200/0/1631335337273?e=1781740800&v=beta&t=yNlCkkZenLw_LGtVxjYuW9M5WPW1UT5G_Ox1gQbrZxw",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4E0BAQF7ZL5indWRQQ/company-logo_100_100/company-logo_100_100/0/1631335337273?e=1781740800&v=beta&t=8ZNXPMTrJkjZVK3_3hmuS1DlKQcTyEpXJtqeZKt5Ivw",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        },
+        "description": "Analyse de la partie SEO",
+        "startDate": {
+          "month": "Sep",
+          "year": 2014,
+          "text": "Sep 2014"
+        },
+        "endDate": {
+          "month": "Sep",
+          "year": 2014,
+          "text": "Sep 2014"
+        },
+        "experienceGroupId": "urn:li:fsd_profilePositionGroup:(ACoAAAhU_0sBgOxg1S1sq2tRrreXT7OGu6F9fRo,d117417c3dc9bafc37612689931cf77c6abf2567)"
+      }
+    ]
+  },
+  {
+    "id": "ACoAAB-_jIMBpvfzTwAYsIC4mivNkI_oY4syY-8",
+    "publicIdentifier": "johnyvesferte",
+    "linkedinUrl": "https://www.linkedin.com/in/johnyvesferte",
+    "firstName": "John",
+    "lastName": "FERTE 🌟",
+    "headline": "Mentor - Entrepreneur - Businessman - Investor | Business • Finance • Relationship • Mindset • Retail • E-commerce • Management |",
+    "about": "Hello to you, welcome to my profile!  👏🏾\n\nI invite you to discover my universe, my passion, my mission and especially who I am....👉👉👉\n\nI am a father, a brother, a companion, a man above all and then I am a creator, a communicator, a counselor, a coach, an entrepreneur and a lover of life, I am unique just as you are, too.\n\nI like to talk to women, men and children, I like to surround myself with those who have ambition, who accept their difference, who want to evolve, to grow, who are not afraid to make things happen to improve their environment or to increase their Company, Employment, Business, Finance, Life, Health or Couple.\n\nI am a fan of motorsports, RC Models, Boating, personal development, soft medicine and very epicurean.\n\nAccording to others, I have talent for managing small and large teams, to guide souls, to succeed with humility, to fail with a smile because I learn, to see what has not yet come out of the ground, to believe that problem has an enemy that called solution, that I hate the word \"Try\" because it is the preferred word of losers and that I tend to fuel with organic green tea fair trade.\n\nNow, I invite you to achieve your big goals, imagine that you can increase your Finances, imagine that you can work by doing what you Love, imagine that you can create your Business, your dream Team or find your dreamed co-Founder or simply be in your ideal Couple once you allow me to walk by your side.\n\nRemember to follow me, click the “Connect” button and Say \"Hello\" by message! 😉\n\nJohn FERTE",
+    "followerCount": 1379,
+    "connectionsCount": 1198,
+    "currentPosition": [
+      {
+        "position": "CEO and Co-Founder @1080RCM",
+        "location": "Toulouse, Occitanie, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "1080RC - Design | Manufacturer | Technology | Innovation | Factory | Robotic | IA",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "1080RCM is all about designing and manufacturing High-Performance Unmanned Vehicles, Robots and Toys.. Our product are Tuned For Speed and are known for our Design Beauty, 100% Made in Europe 🇪🇺. \n\nCurious about me? You can also Follow Me on LinkedIn, Instagram, Listen my Youtube channel. If you think I could make it into your network, hit the “Connect” button and drop me a message! Looking forward to it! 👆\n\n #business #management #manufacturing#unmanned #robotic #racing#workhardplayhard #growth #creativity #precisioncnc #factory #toys #drone #tools",
+        "skills": [],
+        "startDate": {
+          "month": "Oct",
+          "year": 2024,
+          "text": "Oct 2024"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      }
+    ],
+    "experience": [
+      {
+        "position": "CEO and Co-Founder @1080RCM",
+        "location": "Toulouse, Occitanie, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "1080RC - Design | Manufacturer | Technology | Innovation | Factory | Robotic | IA",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "1080RCM is all about designing and manufacturing High-Performance Unmanned Vehicles, Robots and Toys.. Our product are Tuned For Speed and are known for our Design Beauty, 100% Made in Europe 🇪🇺. \n\nCurious about me? You can also Follow Me on LinkedIn, Instagram, Listen my Youtube channel. If you think I could make it into your network, hit the “Connect” button and drop me a message! Looking forward to it! 👆\n\n #business #management #manufacturing#unmanned #robotic #racing#workhardplayhard #growth #creativity #precisioncnc #factory #toys #drone #tools",
+        "skills": [],
+        "startDate": {
+          "month": "Oct",
+          "year": 2024,
+          "text": "Oct 2024"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "CEO of JYF GROUP",
+        "location": "France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "JYF GROUP - Retail | Real Estate | Ecommerce | Finance | Innovation",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "An Holding that create, built and invest into Retails, Business, Ecommerce, Real Estate, Technology, Innovation, Health and Personal Growth. \n\nOur aim is to gather a diversified portfolio of activities that are run by great employees who impact the life of millions of people and make sure that each of our decision is lead by our concern for the Earth and the Humanity.\n\nJust make it a Better Place to live and be at a Better Place to live.\n\n🧞‍♂️ People made Businesses and me I work on the People to make outstanding Businesses. 🧞‍♂️\n\nCurious about me? You can also Follow Me on LinkedIn, Instagram, Listen my Youtube channel. If you think I could make it into your network, hit the “Connect” button and drop me a message! Looking forward to it! 👆\n\n#business #management #retail #ecommerce #finance #investment #workhardplayhard #growth #creativity",
+        "skills": [],
+        "startDate": {
+          "month": "Jan",
+          "year": 2020,
+          "text": "Jan 2020"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Youtube/Podcast channel @Coming Soon/Lancement Bientôt",
+        "location": "Paris, Île-de-France, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "YouTube",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/youtube",
+        "companyId": "16140",
+        "companyUniversalName": "youtube",
+        "duration": null,
+        "description": "My goal is to gather a large community of Women and Men axed on professional and personal growth. Remember I will cover all my favorite topics because they are connected...(Read my info above) 🎧✨",
+        "skills": [],
+        "startDate": {
+          "month": "Dec",
+          "year": 2024,
+          "text": "Dec 2024"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_200_200/B4EZb.zwGgGQAI-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=uaDXfJ_hRQWvxIwOJDeuZkmH5pOWzpUacyI6Z9J_axY",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Coach & Inspirational Speaker - Business | Sales | Management | Finance | Relationship | Mindset 📣",
+        "location": "EU - USA - ASIA",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "JYF - Inspirational Speaker & Coach",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "My goal is to empower day by day a Woman or Man minds at a time.\n\nKEYNOTES, PUBLIC SPEAKING, COACHING AND IN-HOUSE COMPANY TRAINING 🌟\n\nI have started my Speaking journey in December 2009, first stage, in front of hundred of people and talking about Sales & Marketing to a Direct Selling company. From then, I have been invited to speak at small and large events, in front of 20 peoples up to 15000 peoples all over the world. Ever since my expertise has grown and I speak about Business, Marketing, Management, Finance, Mindset and Life.\n\nI can speak for hours, I love it, I like to interact with the audience and I'm a huge advocate of my US mentors such as Anthony Robins, Les Brown, Barrack Obama, Hillary Clinton, Brian Tracy, Eric Thomas, Bob Proctor, etc..\n\nA stage or a small room is equivalent for me because I believe that when a Speaker comes on stage it's always for One person to be touch deeply. So I believe in the power to deliver the same energy as for one person as for a thousand.\n\n⚠️ HOW I WORK FOR MY SPEAKING ENGAGEMENTS ⚠️\n\n➡️ Up to 6H Training\n➡️ Up to 2H Keynotes speaking\n➡️ Up to 3 days speaking engagements \n➡️ Up to 1H free speaking engagements to non-profit foundation and association.\n\n🎤 Spoke & Trained small groups, up to 15,000+ people in venues all over EU  🇪🇺 and US 🇺🇸\n\nWant to work with me? Connect with me and send me a message on Linkedin\n\nSpeaking in fluent French 🇫🇷 & English 🇺🇸, working on 🇪🇸. To book me for an event, please message me directly here on LinkedIn.\n\n👆Curious about my profile? If you think we should connect, hit the “Connect” button and drop me a message! Looking forward to it! 👆",
+        "skills": [],
+        "startDate": {
+          "month": "Dec",
+          "year": 2009,
+          "text": "Dec 2009"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "CEO of Agency Global Consulting - Expert in Business Strategy & Direct Marketing 🌟 ",
+        "location": "EU - USA - ASIA",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "AGC - Agence Global Consulting",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "An Agency built to make the Direct Selling industry safer and cleaner. Our aim to serve Network Marketing & Direct Selling companies mainly. An agency of experts who facilitated the EU expansion of many companies, helped them with their compliance, their sales and their marketing growth ⬇️\n\n🌟 Our mission also covered expertise in Retails, Influential Digital Marketing, Affiliate Programs and E-commerce🌟\n\nWHAT DID WE DID WITH OUR CLIENTS: \n\n➡️ We Implemented Referral, Affiliate, Direct Selling, MLM & E-commerce program | Compensation Plan Design | Review & Audit of existing program | Compliance | Influential Marketing\n\n➡️ We implemented Growth Hacking process ==> Leads generation with Digital and Social Media \" - Social Media strategy on Facebook, Google, Instagram, etc...\n\n➡️ We Created, Built and launched multiples E-courses, E-shops and E-commerce businesses\n\n👆Curious about my profil? If you think we should connect, hit the “Connect” button and drop me a message! Looking forward to it! 👆",
+        "skills": [],
+        "startDate": {
+          "month": "Oct",
+          "year": 2014,
+          "text": "Oct 2014"
+        },
+        "endDate": {
+          "month": "Feb",
+          "year": 2020,
+          "text": "Feb 2020"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Business Strategy and Management Consultant",
+        "location": "Londres, Angleterre, Royaume-Uni",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "FGC - Ferte Global Consulting Ltd",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "After a full year of Management and Sales & Marketing training, it was time for me to move onto a new challenge and sharpen my skills. And here I am with the opportunity to offer Business & Marketing and Management advices to Businesses within UK and France.\n\nAt first, I had to learn how to present, how to speak, how to recruit, how to train, how to lead and how to leverage my work. Then quickly I started to built a Team of 20+ consultants around me up to Hundreds all over Europe, then I organised events and training session to help new consultants learn faster and better. After a year into this new experience, I started my Keynote Speaking engagements and start to train more and more people in and out of the industry. The learning has been full and very challenging at the same time because It was taking more time and more place into my personal life and growth. For sure, those years have shaped my mind to the greatest and I have learnt so much that it helped me become just a better person, a better leader, a greater man for others.\n\n📝What I did :\n✔️Sell B2B services to Hundreds customers\n✔️Learn Recruiting skills, Training skills, Speaking skills and Leadership skills\n✔️Prospect over the phone, in the street, on internet, Generate cold Leads, Present, Lead and Manage my team.",
+        "skills": [],
+        "startDate": {
+          "month": "Dec",
+          "year": 2008,
+          "text": "Dec 2008"
+        },
+        "endDate": {
+          "month": "Sep",
+          "year": 2014,
+          "text": "Sep 2014"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Sales Manager Europe & Team Manager Europe @ Mugen Seiki Europe 🌟",
+        "location": "Gelserkirchen, Germany",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "MSE MUGEN SEIKI Europe Vertriebs GmbH",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/mse-mugen-seiki-europe-vertriebs-gmbh",
+        "companyId": "12819430",
+        "companyUniversalName": "mse-mugen-seiki-europe-vertriebs-gmbh",
+        "duration": null,
+        "description": "⬇️ My mission at Mugen Seiki Europe was to improve their Sales & Marketing. I have been hired to provide better operational and managerial input, to improve their Sales & Racing results. Then to built one of the most competitive racing team and to win at least European and/or World Championship Titles within a 4 years from the date of my contract ⬇️ \n\n🤩🤩 JOB done in 18 Months 🤩🤩 - \" People can lie but Numbers don't \"\n\nMugen Seiki is a leading and recognised brand for top quality Remote control gas & electric powered Racing Car. It's been 2 years of pure passion, dedication, joy and full of great results. I choose to plan ahead the mission in order to bring it to a successful conclusion and to make our EU presence great again. The brand became again one of the most attractive one to customers. Our sales and racing results sky rocket and speak for themselves. I am very proud that my team and I have carried out this mission with great success.\n\n🌟I've learnt that to change things you need to be resilliant, confident and focus. People fear changes and they follow you only once you show them the road and built trust 🌟\n\n🏁 What I did @Mugen Seiki 🏁\n\n➡️\tTo implement new Sales process and to built new Marketing channel (+2,7M€ Annual Revenue)\n\n➡️\tTo establish a Direct Sales and Omnicanal into ourFR, BE, UK, GER & Nordic B2B market (+600k€)\n\n➡️\tTo manage on a daily basis 12 EU Distributors and 97 Retail Shops\n \n➡️\tProduct Management (6 new products developed and launched over 24 months)\n\n➡️\tBuy/Negotiate Products Purchase & Inventory  (15000+ references / 6 different products line)\n\n➡️\tEU/US/ASIA brand representatives at Nuremberg Toy Fair show 2011-2012-2013\n\n➡️\tBuilt & Manage a Racing Team (40 Team Drivers all over EU) - Won :🏆 1x World Championship | 🏆 1x Indoor World Championship | 🏆 3x European Championship | 🥇6x Nationals Titles within EU | 🏅46x Race wins off 53 Race attended all over the world | 🏅Multiple Podiums \n\n➡️ Traveled the World 🛩🇪🇺🇺🇸🇨🇳🇯🇵",
+        "skills": [],
+        "startDate": {
+          "month": "Jan",
+          "year": 2011,
+          "text": "Jan 2011"
+        },
+        "endDate": {
+          "month": "Mar",
+          "year": 2013,
+          "text": "Mar 2013"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "🌟 Business Developer & Executive Assistant @ Kyosho Europe \"FDL\"",
+        "location": "Région de Paris, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Kyosho Europe",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/kyosho",
+        "companyId": "27080661",
+        "companyUniversalName": "kyosho",
+        "duration": null,
+        "description": "⬇️ Ask a University dropped out his goal? 🤑 Turn his passion into a living! My dream came true at Kyosho Europe where I've been hired to get a new market from 0 to 1 in 2 years time. We were two, a UK Sales Manager (Mike Craddock) and myself at the Headoffice in Paris coordinating everything with our Managing Director. ⬇️\n\n🤫🤫 JOB done in 12 Months 🤫🤫 - \" When a student meets a great mentor, the result follow\"\n\nKyosho wants to show the world the value of enjoying life through the hobby of Remote Control toys. I've spent 5 awesome years, it has been a great learning school, my MBA, with great ups and downs, some beautiful experiences and I have met so many inspiring peoples that I will always be thankful and grateful for the time at Kyosho. \n\n🌟I've learnt that whenever you stop to be a learner, you stop growing and living. A true leader is a great listener, and he will finally be surround by people who thrive to the goal. So whatever your carrer position, your role, just remain a great learner and be a dedicate good listener.🌟\n\n🏁 What I Did @ Kyosho 🏁\n\n➡️\tSales development of new market areas in Europe (From 1+ up to 2.5 Millions€ in Annual Revenue for GB/IRE)\n\n➡️\tKey Account Management - Prospecting, Negotiating, Selling, Following and providing Technical Support to 120+ shops in portofolio\n\n➡️\tEstablishment, development and management of new products and projects launch\n\n➡️\tOrganization and Animation of events, Professional show and Racing events\n\n➡️\tManagement and Analysis of purchases, inventories, clients orders and sales\n\n➡️\tFR/GB Sales Representatives & Executives Assistant at Nuremberg Toy Fair show from 2006 to 2010\n\n➡️ Traveled Europe and Caraibean 🛩🇪🇺\n\n👆Curious about my profile? If you think we should connect, hit the “Connect” button and drop me a message! Looking forward to it! 👆",
+        "skills": [],
+        "startDate": {
+          "month": "Oct",
+          "year": 2005,
+          "text": "Oct 2005"
+        },
+        "endDate": {
+          "month": "Dec",
+          "year": 2010,
+          "text": "Dec 2010"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Community Manager, Event Organizer & Webmaster",
+        "location": "Londres, Angleterre, Royaume-Uni",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "PetitRC.com",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "PETITRC.com was the first French and European leading blog/forum around the RC community and industry. Being a huge enthusiast of Remote Control car, I've joined their team in order to participate to their growth, manage the growing community, create the first European EP race and spreading the word of goodness they have always spread all over the world.\n\nPETITRC.com has gave birth to Redrc.net and the first European race organised by myself at Montbrison (42) has gave birth to the ETC/ETC series by Redrc.net.\n\n\" PETITRC is the creation of the PETIT's brothers, very well know Racers with multiple European titles to their belt. \"",
+        "skills": [],
+        "startDate": {
+          "month": "Dec",
+          "year": 2003,
+          "text": "Dec 2003"
+        },
+        "endDate": {
+          "month": "Dec",
+          "year": 2005,
+          "text": "Dec 2005"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Store Assistant Manager @ Starbucks ",
+        "location": "Royaume-Uni",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Starbucks Coffee Uk",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/starbucks",
+        "companyId": "2271",
+        "companyUniversalName": "starbucks",
+        "duration": null,
+        "description": "From the beginning, Starbucks set out to be a different kind of company. One that not only celebrated coffee and the rich tradition, but that also brought a feeling of connection. Their mission is to inspire and nurture the human spirit – one person, one cup, and one neighborhood at a time.\n\n•\tEstablishment, implementation and management of new coffee shops (2 shops opened)\n•\tSales Analysis, reporting, support and Team Management up to 15 Barista",
+        "skills": [],
+        "startDate": {
+          "month": "Jun",
+          "year": 2005,
+          "text": "Jun 2005"
+        },
+        "endDate": {
+          "month": "Sep",
+          "year": 2005,
+          "text": "Sep 2005"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C4D0BAQEQxk9y2rk7Hw/company-logo_400_400/company-logo_400_400/0/1631316692276?e=1781740800&v=beta&t=uM3HTApMv0YxtfN7U6WsNPAMY9RNU3pMTOytDdDPzbI",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Catering Manager & Store Supervisor @ Eurest",
+        "location": "Royaume-Uni ",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Eurest UK",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/eurest-uk",
+        "companyId": "2993895",
+        "companyUniversalName": "eurest-uk",
+        "duration": null,
+        "description": "Part of the global market-leading Compass Group, Eurest prides itself on creating contemporary foodservice solutions from the tea-room to the board room - and everything in between - for business and workplace industry clients. They bring exceptional culinary creativity and flair, style and hospitality to employee restaurants, cafes and executive dining rooms.\n\n•\tManagement and training of teams up to 15 employees of restoration, in health and safety management, team management, airport procedures.\n•\tSales Management and animation of 2 restaurants and 7 Fast-Food on the site of the airport",
+        "skills": [],
+        "startDate": {
+          "month": "Jun",
+          "year": 2004,
+          "text": "Jun 2004"
+        },
+        "endDate": {
+          "month": "May",
+          "year": 2005,
+          "text": "May 2005"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C4E0BAQELxea7oUq6xQ/company-logo_400_400/company-logo_400_400/0/1630652837664?e=1781740800&v=beta&t=acMwij6OLOTQ2SX5rqvlOi1D2QJuYQ7ZWZd0fywXFc8",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Barista & Store Supervisor @ Caffe Nero",
+        "location": "Londres, Angleterre, Royaume-Uni",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Caffè Nero",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/caffe-nero",
+        "companyId": "51512",
+        "companyUniversalName": "caffe-nero",
+        "duration": null,
+        "description": "Since 1997, Caffe Nero have grown one coffee, one customer and one store at a time – always trying to be the best at what they do. Now wavering 800 shops across Europe and a leading Coffee store power house in UK. They are multiple awards winning in the Coffee industry for making their own roasted coffee and for their high standard of customer service.\n\n\" I have been very bless to start my Management career and experience at Caffe Nero. Till today, I remain in their core value of offering the Highest standard of customer service and product \"\n\n•\tBeverage and Food servicing and Customer services of coffee shop\n•\tSales, Upsell recommandation, support and Team Supervisor up to 3 Baristas",
+        "skills": [],
+        "startDate": {
+          "month": "Oct",
+          "year": 2002,
+          "text": "Oct 2002"
+        },
+        "endDate": {
+          "month": "Jan",
+          "year": 2004,
+          "text": "Jan 2004"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C4E0BAQEmFYAoAdo6Hg/company-logo_400_400/company-logo_400_400/0/1630600862233/caffe_nero_logo?e=1781740800&v=beta&t=Q1zZFhyWsSGzhA0Tf7jl1aNGsMc7-ybmBeaQWKqpmyM",
+          "sizes": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "ACoAAA40AuwB4d4Z8vIunv6LqVzRXhKDIgHuZzo",
+    "publicIdentifier": "hugo-picard-12497767",
+    "linkedinUrl": "https://www.linkedin.com/in/hugo-picard-12497767",
+    "firstName": "Hugo",
+    "lastName": "Picard",
+    "headline": "Skipper",
+    "about": "2021 target: race and perform on the Mini 6.5 class, finishing with the Mini Transat, a single handed race across the Atlantic on 6.5 meters boats. Interested in following my project? Check out the race schedule on my website: https://thesailingfrenchman.com/ \nSmall boat, big challenge",
+    "followerCount": 690,
+    "connectionsCount": 660,
+    "currentPosition": [
+      {
+        "position": "First mate",
+        "location": "Gosport, Angleterre, Royaume-Uni",
+        "employmentType": "Freelance",
+        "workplaceType": null,
+        "companyName": "Clipper Round the World Yacht Race (Clipper Ventures plc)",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/clipper-ventures/",
+        "companyId": "137332",
+        "companyUniversalName": "clipper-ventures",
+        "duration": null,
+        "description": null,
+        "skills": [],
+        "startDate": {
+          "month": "Apr",
+          "year": 2019,
+          "text": "Apr 2019"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C4E0BAQEnpymlhtXR6w/company-logo_400_400/company-logo_400_400/0/1631364196565/clipper_ventures_logo?e=1781740800&v=beta&t=AfLqXm_Rgw7kxmj0sPaT_mB661TCoITEAsDEZFBHPO8",
+          "sizes": []
+        }
+      }
+    ],
+    "experience": [
+      {
+        "position": "First mate",
+        "location": "Gosport, Angleterre, Royaume-Uni",
+        "employmentType": "Freelance",
+        "workplaceType": null,
+        "companyName": "Clipper Round the World Yacht Race (Clipper Ventures plc)",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/clipper-ventures/",
+        "companyId": "137332",
+        "companyUniversalName": "clipper-ventures",
+        "duration": null,
+        "description": null,
+        "skills": [],
+        "startDate": {
+          "month": "Apr",
+          "year": 2019,
+          "text": "Apr 2019"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C4E0BAQEnpymlhtXR6w/company-logo_400_400/company-logo_400_400/0/1631364196565/clipper_ventures_logo?e=1781740800&v=beta&t=AfLqXm_Rgw7kxmj0sPaT_mB661TCoITEAsDEZFBHPO8",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Créateur de contenu Web",
+        "location": "Paris, Île-de-France, France",
+        "employmentType": "Freelance",
+        "workplaceType": null,
+        "companyName": "YouTube",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/youtube/",
+        "companyId": "16140",
+        "companyUniversalName": "youtube",
+        "duration": null,
+        "description": "I started a Youtube channel when I started refitting my boat to cross the Atlantic.\nMy channel has more than 95.000 subscriber to date : https://www.youtube.com/c/TheSailingFrenchman",
+        "skills": [],
+        "startDate": {
+          "month": "Jun",
+          "year": 2017,
+          "text": "Jun 2017"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_200_200/B4EZb.zwGgGQAI-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=uaDXfJ_hRQWvxIwOJDeuZkmH5pOWzpUacyI6Z9J_axY",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Consultant international",
+        "location": "Pakistan",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "UNDP",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/undp/",
+        "companyId": "1861",
+        "companyUniversalName": "undp",
+        "duration": null,
+        "description": "Inclusive market development.\nImplementation of the Suppliers Development Programme: support to SMEs through technical assistance and linkage to the market. \nQuetta & Peshawar",
+        "skills": [],
+        "startDate": {
+          "month": "Jan",
+          "year": 2016,
+          "text": "Jan 2016"
+        },
+        "endDate": {
+          "month": "Aug",
+          "year": 2017,
+          "text": "Aug 2017"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4D0BAQHXz6IjqSAuCA/company-logo_400_400/company-logo_400_400/0/1693541095620?e=1781740800&v=beta&t=dkNPDUqd103jG685QLkn8Clah_eBKoJaQyaUUgmqwy4",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Consultant",
+        "location": null,
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "UNDP",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/undp/",
+        "companyId": "1861",
+        "companyUniversalName": "undp",
+        "duration": null,
+        "description": "•\tMonitoring for Inclusive Economy projects\n•\tResources mobilization for the Unit\n•\tProject formulation linked with private sector and Inclusive market Development",
+        "skills": [],
+        "startDate": {
+          "month": "Jan",
+          "year": 2015,
+          "text": "Jan 2015"
+        },
+        "endDate": {
+          "month": "Nov",
+          "year": 2015,
+          "text": "Nov 2015"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4D0BAQHXz6IjqSAuCA/company-logo_400_400/company-logo_400_400/0/1693541095620?e=1781740800&v=beta&t=dkNPDUqd103jG685QLkn8Clah_eBKoJaQyaUUgmqwy4",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Coordinateur Communication et Evènementiel conférence Resilience 2014",
+        "location": "Région de Montpellier, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "CIRAD",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/cirad/",
+        "companyId": "23197",
+        "companyUniversalName": "cirad",
+        "duration": null,
+        "description": "Appuis à la préparation de la conférence \"Resilience 2014\" : http://www.resilience2014.org/ \nCoordination des \"Off site workshop\"\nValorisation et suivi ex-post de la conférence",
+        "skills": [],
+        "startDate": {
+          "month": "Jan",
+          "year": 2014,
+          "text": "Jan 2014"
+        },
+        "endDate": {
+          "month": "Jul",
+          "year": 2014,
+          "text": "Jul 2014"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFSRXFf-zeJkA/company-logo_400_400/company-logo_400_400/0/1630530042211/cirad_logo?e=1781740800&v=beta&t=b5ytNYF6D4eRa-dC9xsthlswNmSlr7vTfzoyVEVu7FA",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Responsable de Projet",
+        "location": "Port au Prince - Haiti",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Programme des Nations Unies pour le Developpement",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "•\tResponsable d’un budget de plus de 600.000$US pour le projet.\n•\tMise en place du Projet « Ann Ale » : appui à 1000 micro-entreprises des quartiers précaires de Port-au-Prince, \n•\tRecensement des micro-entreprises, élaboration stratégie d’amélioration de la visibilité, organisation de formations à la gestion d’entreprise\n•\tMise en place d’une équipe : recrutement et encadrement de 10 enquêteurs, 2 superviseurs, 1 informaticien, 5 consultants designers, une entreprise de formation\n•\tAppui régulier au Programme de Développement des Fournisseurs (création de marchés inclusifs), étude de chaines de valeur et traduction de la méthodologie.\n•\tElaboration de TdR et de Notes Conceptuelles pour le projet et l’Unité",
+        "skills": [],
+        "startDate": {
+          "month": "Aug",
+          "year": 2012,
+          "text": "Aug 2012"
+        },
+        "endDate": {
+          "month": "Jun",
+          "year": 2013,
+          "text": "Jun 2013"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Organisateur",
+        "location": "Aneres",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Festival d'Aneres",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "•\tOrganisation stratégique du festival en amont de l’évènement\n•\tCoordination logistique et allocation des moyens disponibles entre les différentes unités\n•\tAllocation, formation et management des bénévoles (plus de 80)\n•\tCréation, mise en place, programmation et gestion d’une salle de projection « Off ».",
+        "skills": [],
+        "startDate": {
+          "month": "May",
+          "year": 2009,
+          "text": "May 2009"
+        },
+        "endDate": {
+          "month": "May",
+          "year": 2011,
+          "text": "May 2011"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "ACoAAASYNTwBQ8etwUn-O3Ir9PcGpZeZJWdooys",
+    "publicIdentifier": "thomas-chauvin-93899421",
+    "linkedinUrl": "https://www.linkedin.com/in/thomas-chauvin-93899421",
+    "firstName": "Thomas",
+    "lastName": "CHAUVIN",
+    "headline": "Responsable SI / Architecture IT",
+    "about": "Ingénieur chimiste ENSCMu et titulaire d'un doctorat en chimie, avec plus de 4 ans d’expérience en recherche, je me suis reconverti dans le domaine de l'informatique en tant qu'ingénieur de production.\n\nAu cours de ma formation, j'ai eu l'occasion de faire des stages sur des sujets très différents dans des laboratoires industriels internationaux et académiques, ce qui m'a permis de développer un intérêt pour des sujets très variés et des capacités d'adaptation nécessaires pour être rapidement efficace sur des projets nouveaux. \nLe doctorat et mes différentes expériences professionnelles m'ont apporté une expertise en chimie mais aussi une expérience en gestion de projet et de laboratoire, en management (encadrement d'étudiants et de techniciens) et en présentation de résultats (écrits et oraux). \n\nMon profil un peu atypique, mon sens de l’analyse, mon dynamisme et mon autonomie me permettront de mener à bien les nouvelles missions qui me seront confiées à l'avenir.",
+    "followerCount": 831,
+    "connectionsCount": 784,
+    "currentPosition": [
+      {
+        "position": "Responsable Architecture & Engineering",
+        "location": "Cluses, Auvergne-Rhône-Alpes, France",
+        "employmentType": "Permanent",
+        "workplaceType": "Hybrid",
+        "companyName": "SOMFY Group",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/13173/",
+        "companyId": "13173",
+        "duration": "2 yrs",
+        "description": "En tant que responsable d'une équipe de 7 architectes techniques et ingénieurs, j'ai en charge de :\n\n- la définition et la mise en œuvre de la stratégie d’architecture et des feuilles de route infrastructure en alignement avec les priorités Digital/IT.\n\n- la supervision de la conception, la validation et le déploiement des plateformes d’infrastructure, garantissant fiabilité, performance et sécurité.\n\n- le pilotage des initiatives de transformation et de modernisation, y compris l’industrialisation des processus CI/CD et l’adoption des technologies Cloud au sein du groupe.\n\n- la coordination avec les différentes équipes de la DSI pour assurer la cohérence et l’intégration des infrastructures.\n\n- la transition des plateformes vers la production et le support, en lien avec les processus de gestion des incidents et des problèmes.",
+        "skills": null,
+        "experienceGroupId": "93e70bf92eaff767cf565243d5083bcad0dc5201",
+        "startDate": {
+          "month": "Jun",
+          "year": 2024,
+          "text": "Jun 2024"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C510BAQHZUwT13SVLxw/company-logo_400_400/company-logo_400_400/0/1631328646566?e=1781740800&v=beta&t=nMC4vXBZ9-04wEtxJyJhHrw6W7nvsmA4JVRoe7N53FQ",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C510BAQHZUwT13SVLxw/company-logo_400_400/company-logo_400_400/0/1631328646566?e=1781740800&v=beta&t=nMC4vXBZ9-04wEtxJyJhHrw6W7nvsmA4JVRoe7N53FQ",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C510BAQHZUwT13SVLxw/company-logo_200_200/company-logo_200_200/0/1631328646566?e=1781740800&v=beta&t=JD9-Sy1Y7LUM4mKiHm95Ca4MovlnzMZOkA0DqlY37hg",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C510BAQHZUwT13SVLxw/company-logo_100_100/company-logo_100_100/0/1631328646566?e=1781740800&v=beta&t=pRcPSoQEvUuZ2QOWK7vDtsgAWy5OlylOT-XXk-OFlzY",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      }
+    ],
+    "experience": [
+      {
+        "position": "Responsable Architecture & Engineering",
+        "location": "Cluses, Auvergne-Rhône-Alpes, France",
+        "employmentType": "Permanent",
+        "workplaceType": "Hybrid",
+        "companyName": "SOMFY Group",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/13173/",
+        "companyId": "13173",
+        "duration": "2 yrs",
+        "description": "En tant que responsable d'une équipe de 7 architectes techniques et ingénieurs, j'ai en charge de :\n\n- la définition et la mise en œuvre de la stratégie d’architecture et des feuilles de route infrastructure en alignement avec les priorités Digital/IT.\n\n- la supervision de la conception, la validation et le déploiement des plateformes d’infrastructure, garantissant fiabilité, performance et sécurité.\n\n- le pilotage des initiatives de transformation et de modernisation, y compris l’industrialisation des processus CI/CD et l’adoption des technologies Cloud au sein du groupe.\n\n- la coordination avec les différentes équipes de la DSI pour assurer la cohérence et l’intégration des infrastructures.\n\n- la transition des plateformes vers la production et le support, en lien avec les processus de gestion des incidents et des problèmes.",
+        "skills": null,
+        "experienceGroupId": "93e70bf92eaff767cf565243d5083bcad0dc5201",
+        "startDate": {
+          "month": "Jun",
+          "year": 2024,
+          "text": "Jun 2024"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C510BAQHZUwT13SVLxw/company-logo_400_400/company-logo_400_400/0/1631328646566?e=1781740800&v=beta&t=nMC4vXBZ9-04wEtxJyJhHrw6W7nvsmA4JVRoe7N53FQ",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C510BAQHZUwT13SVLxw/company-logo_400_400/company-logo_400_400/0/1631328646566?e=1781740800&v=beta&t=nMC4vXBZ9-04wEtxJyJhHrw6W7nvsmA4JVRoe7N53FQ",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C510BAQHZUwT13SVLxw/company-logo_200_200/company-logo_200_200/0/1631328646566?e=1781740800&v=beta&t=JD9-Sy1Y7LUM4mKiHm95Ca4MovlnzMZOkA0DqlY37hg",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C510BAQHZUwT13SVLxw/company-logo_100_100/company-logo_100_100/0/1631328646566?e=1781740800&v=beta&t=pRcPSoQEvUuZ2QOWK7vDtsgAWy5OlylOT-XXk-OFlzY",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Business Analyste Intégration",
+        "location": "Cluses, Auvergne-Rhône-Alpes, France",
+        "employmentType": "Permanent",
+        "workplaceType": "Hybrid",
+        "companyName": "SOMFY Group",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/13173/",
+        "companyId": "13173",
+        "duration": "2 yrs 5 mos",
+        "description": "Au sein de l'équipe Intégration, j'interviens en tant que business analyste sur les projets structurants du groupe :\n\n- référent sur les interfaces Talend touchant de proche ou de loin la plateforme d'e-commerce dans le cadre du projet de migration de l'ERP du groupe;\n\n- Magento B2B / B2C : implémentation des interfaces dans le cadre de la montée de version de la solution e-commerce choisie par le groupe;\n\n- référent fonctionnel sur l'outil de change data capture HVR afin de déverser essentiellement les données de différents applicatifs vers notre Datahub et ainsi permettre la mise en place de nombreux rapports opérationnels.\n\nTechnologies & outils : Talend, Magento, Adobe Commerce, Fivetran, HVR, AMQ, SQL Server, JIRA, Confluence",
+        "skills": null,
+        "experienceGroupId": "93e70bf92eaff767cf565243d5083bcad0dc5201",
+        "startDate": {
+          "month": "Jan",
+          "year": 2022,
+          "text": "Jan 2022"
+        },
+        "endDate": {
+          "month": "May",
+          "year": 2024,
+          "text": "May 2024"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C510BAQHZUwT13SVLxw/company-logo_400_400/company-logo_400_400/0/1631328646566?e=1781740800&v=beta&t=nMC4vXBZ9-04wEtxJyJhHrw6W7nvsmA4JVRoe7N53FQ",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C510BAQHZUwT13SVLxw/company-logo_400_400/company-logo_400_400/0/1631328646566?e=1781740800&v=beta&t=nMC4vXBZ9-04wEtxJyJhHrw6W7nvsmA4JVRoe7N53FQ",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C510BAQHZUwT13SVLxw/company-logo_200_200/company-logo_200_200/0/1631328646566?e=1781740800&v=beta&t=JD9-Sy1Y7LUM4mKiHm95Ca4MovlnzMZOkA0DqlY37hg",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C510BAQHZUwT13SVLxw/company-logo_100_100/company-logo_100_100/0/1631328646566?e=1781740800&v=beta&t=pRcPSoQEvUuZ2QOWK7vDtsgAWy5OlylOT-XXk-OFlzY",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Createur de contenu sur la domotique - 15000 abonnés",
+        "location": null,
+        "employmentType": "Self-employed",
+        "workplaceType": null,
+        "companyName": "YouTube",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/16140/",
+        "companyId": "16140",
+        "duration": "6 yrs 2 mos",
+        "description": "Création de contenu pour partager ma passion de la domotique et les technologies autour de la maison intelligente et plus particulièrement autour de Home Assistant, un système domotique open source qui permet de contrôler et d'automatiser sa maison.\n\nhttps://www.youtube.com/c/JournaldeThomas",
+        "skills": null,
+        "startDate": {
+          "month": "Apr",
+          "year": 2020,
+          "text": "Apr 2020"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_400_400/B4EZb.zwGgGQAY-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=0GGmXahZszpw-iFoi8WztN6obfPwfz70wd8a_Lx9lsk",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_400_400/B4EZb.zwGgGQAY-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=0GGmXahZszpw-iFoi8WztN6obfPwfz70wd8a_Lx9lsk",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_200_200/B4EZb.zwGgGQAI-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=uaDXfJ_hRQWvxIwOJDeuZkmH5pOWzpUacyI6Z9J_axY",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_100_100/B4EZb.zwGgGQAQ-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=XP4Q0taN_A0lbhFPvB8wuRnNbnUlkqXOH0xaBytjrMQ",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Chef de projet d’infrastructure",
+        "location": "Annecy, Rhône-Alpes, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Consort NT",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/46088/",
+        "companyId": "46088",
+        "duration": "2 yrs 3 mos",
+        "description": "En mission au sein de Crédit Agricole Group Infrastructure Platform\n\nDans l’équipe d’industrialisation, mise à dispositions des infrastructures et environnement techniques répondant aux besoins des métiers et des 40 caisses régionales : \n- Analyse des besoins clients et proposition de solutions répondant aux besoins\n- Planification des projets et coordination entre les différents acteurs\n- Suivi des projets et reporting régulier des statuts d’avancement au client\n- Intervention sur toutes les phases des projets jusqu’à la mise en production\n\nCommunication vers les différents interlocuteurs pour expliquer le rôle de l’équipe :\n- définition d’un processus d’industrialisation des servitudes techniques et mise en place de ce process à travers Xl-Release\n- établissement de SLA\n- reporting hebdomadaire auprès de la hiérarchie",
+        "skills": null,
+        "startDate": {
+          "month": "Oct",
+          "year": 2019,
+          "text": "Oct 2019"
+        },
+        "endDate": {
+          "month": "Dec",
+          "year": 2021,
+          "text": "Dec 2021"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHdAZc1pyccoA/company-logo_400_400/company-logo_400_400/0/1666162752324/consort_nt_logo?e=1781740800&v=beta&t=HzUGqN9CiPbSzMT_POYRjfA89kqH691q6Vc7YLOU2qY",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHdAZc1pyccoA/company-logo_400_400/company-logo_400_400/0/1666162752324/consort_nt_logo?e=1781740800&v=beta&t=HzUGqN9CiPbSzMT_POYRjfA89kqH691q6Vc7YLOU2qY",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHdAZc1pyccoA/company-logo_200_200/company-logo_200_200/0/1666162752324/consort_nt_logo?e=1781740800&v=beta&t=y5sb-yPsN9CS9331k1iOvrSGkZneowEde48tNPu-cnA",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHdAZc1pyccoA/company-logo_100_100/company-logo_100_100/0/1666162752324/consort_nt_logo?e=1781740800&v=beta&t=M9ypwwXaK2cv9HNk20hfYseIEexAuiVuBMJ4CbQdxvA",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Chef de projet d’infrastructure IT",
+        "location": "Région de Montreuil, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "BNP Paribas Partners for Innovation (BP²I)",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/14022014/",
+        "companyId": "14022014",
+        "duration": "8 mos",
+        "description": "Construction & déploiement des nouveaux socles d’hébergement applicatifs (SHA) Windows et RHEL pour le Cloud & le legacy BNP France / BNL / Fortis :\n\n- Co-construction de la stratégie SHA, définition de la roadmap annuelle groupe\n- Construction, pilotage du Delivery des SHA\n- Garant des dates engagées tout en devant coordonner plus de 30 contributeurs répartis dans plus de 15 équipes.",
+        "skills": null,
+        "experienceGroupId": "354d9653d9af1e619b9809cf889740ae5e6f3f28",
+        "startDate": {
+          "month": "Jan",
+          "year": 2019,
+          "text": "Jan 2019"
+        },
+        "endDate": {
+          "month": "Aug",
+          "year": 2019,
+          "text": "Aug 2019"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFYpmr3T_l6GQ/company-logo_400_400/company-logo_400_400/0/1630554738137/bnp_paribas_partners_for_innovation_logo?e=1781740800&v=beta&t=8UzQwI-U668Zw3Np0gzOUHuHAijjLrnubDeSjf4hYCU",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFYpmr3T_l6GQ/company-logo_400_400/company-logo_400_400/0/1630554738137/bnp_paribas_partners_for_innovation_logo?e=1781740800&v=beta&t=8UzQwI-U668Zw3Np0gzOUHuHAijjLrnubDeSjf4hYCU",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFYpmr3T_l6GQ/company-logo_200_200/company-logo_200_200/0/1630554738137/bnp_paribas_partners_for_innovation_logo?e=1781740800&v=beta&t=XJa6HJBFYh65-DQWA5tNrHu0gPOVTV4T71nKHAAv-OQ",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFYpmr3T_l6GQ/company-logo_100_100/company-logo_100_100/0/1630554738137/bnp_paribas_partners_for_innovation_logo?e=1781740800&v=beta&t=_a-msfEOPJesJA2RO9c56oHdDZG0RvWysY2xfYdlNdo",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Chef de projet",
+        "location": "Région de Montreuil, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "BNP Paribas Partners for Innovation (BP²I)",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/14022014/",
+        "companyId": "14022014",
+        "duration": "2 yrs 2 mos",
+        "description": "Gestion de projet\n- Prise de connaissance et analyse des besoins clients\n- Planification des projets et coordination entre les différents acteurs\n- Pilotage des réunions de suivi hebdomadaires avec les équipes multidisciplinaires afin de remonter et résoudre les points de blocage rencontrés à différents niveaux (techniques, stratégiques, ressources humaines ou matériels)\n- Suivi des projets et reporting régulier des statuts d’avancement au client\n\nCoordination technique des opérations multidisciplinaires\n- gestion de plusieurs projets de déploiement de machines virtuelles pour tous les métiers BNP France, ainsi que pour l'Italie et la Belgique\n- suivi et reporting journalier sur la gestion des points bloquants avec mise en relation entre les différentes équipes utiles à leur résolution\n- préparation et coordination des opérations\n- mise en place de communication hebdomadaire dans le cadre des opérations HNO\n\nRelai PCA de la division Open Cloud\n- garant de la mise en oeuvre de la politique Continuité d’Activité\n- maintient de la documentation (liste des acteurs, besoins et procédures fonctionnelles de chaque activité)\n- aide à l'organisation et à la réalisation des exercices\n- suivi des compte-rendu des exercices réalisés\n\nCe poste m'a permis d'appréhender la production d'un environnement de grande taille et dont la mutation (orchestration Cloud, conteneurisation, OS, infrastructures hyperconvergées, baremetal....) pour pouvoir répondre aux nouveaux enjeux business et réglementaires des métiers de la banque.",
+        "skills": null,
+        "experienceGroupId": "354d9653d9af1e619b9809cf889740ae5e6f3f28",
+        "startDate": {
+          "month": "Dec",
+          "year": 2016,
+          "text": "Dec 2016"
+        },
+        "endDate": {
+          "month": "Jan",
+          "year": 2019,
+          "text": "Jan 2019"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFYpmr3T_l6GQ/company-logo_400_400/company-logo_400_400/0/1630554738137/bnp_paribas_partners_for_innovation_logo?e=1781740800&v=beta&t=8UzQwI-U668Zw3Np0gzOUHuHAijjLrnubDeSjf4hYCU",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFYpmr3T_l6GQ/company-logo_400_400/company-logo_400_400/0/1630554738137/bnp_paribas_partners_for_innovation_logo?e=1781740800&v=beta&t=8UzQwI-U668Zw3Np0gzOUHuHAijjLrnubDeSjf4hYCU",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFYpmr3T_l6GQ/company-logo_200_200/company-logo_200_200/0/1630554738137/bnp_paribas_partners_for_innovation_logo?e=1781740800&v=beta&t=XJa6HJBFYh65-DQWA5tNrHu0gPOVTV4T71nKHAAv-OQ",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFYpmr3T_l6GQ/company-logo_100_100/company-logo_100_100/0/1630554738137/bnp_paribas_partners_for_innovation_logo?e=1781740800&v=beta&t=_a-msfEOPJesJA2RO9c56oHdDZG0RvWysY2xfYdlNdo",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Ingénieur de Production",
+        "location": "Région de Paris, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "AS International Group",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/1949873/",
+        "companyId": "1949873",
+        "duration": "2 yrs 2 mos",
+        "description": "En mission au sein d'AXA TECH\n\nDans l'équipe Projet IARD :\n- Référent technique de plusieurs application(s), en interface avec le support niveau 2 et les MOE\n- Validation et implémentation des applications AXA ainsi que des nouvelles versions\n- Livraison, mise en œuvre et optimisation de la planification des traitements\n- Garant du respect de toutes les procédures techniques et fonctionnelles\n- Support aux équipes run niveau 2\n- Amélioration et validation de Fiche Actions\n- Application des procédures d’exploitation\n- Force de proposition en terme fonctionnel et technique pour l'optimisation des traitements et l'amélioration continue des opérations\n\nEnvironnement : WINDOWS, LINUX, IIS, Apache, UDM, XFB, TWS, E-GEN, TSM, ORACLE, SQL SERVER, POWERSHELL, RELEASE MANAGEMENT, VISUAL STUDIO TEAM SYSTEM (VSTS), ADOBE CAMPAIGN NEOLANE",
+        "skills": null,
+        "startDate": {
+          "month": "Oct",
+          "year": 2014,
+          "text": "Oct 2014"
+        },
+        "endDate": {
+          "month": "Nov",
+          "year": 2016,
+          "text": "Nov 2016"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHt9QAqCX6HTw/company-logo_400_400/B4EZrZDEnqGUAc-/0/1764578053010/as_international_group_logo?e=1781740800&v=beta&t=_MvglH-TV1KgbmztoSP-eXIyijvm6_3eJPu6O4zqPYA",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHt9QAqCX6HTw/company-logo_400_400/B4EZrZDEnqGUAc-/0/1764578053010/as_international_group_logo?e=1781740800&v=beta&t=_MvglH-TV1KgbmztoSP-eXIyijvm6_3eJPu6O4zqPYA",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHt9QAqCX6HTw/company-logo_200_200/B4EZrZDEnqGUAM-/0/1764578053010/as_international_group_logo?e=1781740800&v=beta&t=07tzamETmZL5AvCdmtbUImoxBrlZ7b3L2tvX3OEkRMI",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHt9QAqCX6HTw/company-logo_100_100/B4EZrZDEnqGUAU-/0/1764578053010/as_international_group_logo?e=1781740800&v=beta&t=JW2oB0XN1KvQ1Nfb_nmC6PoVVGBDwAvvJmRGY2NRHm4",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Analyste d'Exploitation UNIX",
+        "location": "Région de Paris, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Hélice France",
+        "companyLinkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=H%C3%A9lice+France",
+        "duration": "1 yr 8 mos",
+        "description": "En mission au sein de BNP PARIBAS\n\nCoordination d’une équipe de quatre personnes :\n- Gestion de la charge de chaque intervenant\n- Formation des nouveaux collaborateurs\n- Mise en place de reporting automatiques internes\n- Suivi et reporting des incidents\n- Création et mise à jour de modes opératoires\n\nMise en œuvre applicative / Incidentologie :\n- Mise en production des livraisons de la MOE\n- Analyse et résolution d’incidents de niveau 3\n- Création et mise en production des chaines d’ordonnancement (jobsets, jobs, dépendances, triggers)\n- Gestion des espaces physiques et logiques (purge, agrandissement, migration en jfs2)\n- Analyse et reprise des jobs en erreur\n- Arrêt/Relance des applications Websphère\n- Analyse et reprise des transferts CFT\n- Interrogation et relance des instances Oracle et des listeners\n- Analyse de logs Websphère, Oracle, CFT\n- Support aux équipes de mise en œuvre sur les outils d'alerting\n- Astreintes\n\nGestion des incidents récurrents :\n- Rédaction de rapports et définition de plan d'actions\n- Gestion des incidents récurrents - identification et apport des corrections adéquates. Proposition d’améliorations\n- Préparation et animation des points hebdomadaires sur les problèmes\n- Développement et intégration d'un tableau de bord statistique.\n- Réductions / statistiques des incidents",
+        "skills": null,
+        "experienceGroupId": "9250ea07905e45c8fd0cff9f8c0a7991dfe70f84",
+        "startDate": {
+          "month": "Mar",
+          "year": 2013,
+          "text": "Mar 2013"
+        },
+        "endDate": {
+          "month": "Oct",
+          "year": 2014,
+          "text": "Oct 2014"
+        }
+      },
+      {
+        "position": "Analyste d'Exploitation UNIX",
+        "location": "Région de Paris, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Hélice France",
+        "companyLinkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=H%C3%A9lice+France",
+        "duration": "10 mos",
+        "description": "Prise en charge des incidents de niveau 2 : analyse et résolution des incidents système et applicatif sur Unix, Linux, Windows et Aix\n- relance des traitements batchs, modification des ordonnancements\n- gestion des espaces physiques et logiques sous Unix\n- traitement des incidents Oracle, Websphere, CFT, TSM\n\nPréparation et animation des points quotidiens sur les incidents avec le client : identification des incidents récurrents et mise en place de plans d'actions.\n\nEnvironnement : UNIX, WINDOWS, LINUX, CFT, TNG, AUTOSYS, TSM, ORACLE, WEBSPHERE, SHELL SCRIPT",
+        "skills": null,
+        "experienceGroupId": "9250ea07905e45c8fd0cff9f8c0a7991dfe70f84",
+        "startDate": {
+          "month": "Jun",
+          "year": 2012,
+          "text": "Jun 2012"
+        },
+        "endDate": {
+          "month": "Mar",
+          "year": 2013,
+          "text": "Mar 2013"
+        }
+      },
+      {
+        "position": "Spécialiste R&D",
+        "location": "Région de Aulnay-Sous-Bois, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Guerbet",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/26100/",
+        "companyId": "26100",
+        "duration": "8 mos",
+        "description": "Synthèse organique et analyses physico-chimiques de nouveaux produits de contraste pour le diagnostic et pour l’imagerie médicale de type petite molécule ou système nanoparticulaire (émulsion, liposome, nanoparticule de fer).",
+        "skills": null,
+        "startDate": {
+          "month": "Mar",
+          "year": 2011,
+          "text": "Mar 2011"
+        },
+        "endDate": {
+          "month": "Oct",
+          "year": 2011,
+          "text": "Oct 2011"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQEAa1j95qTc2w/company-logo_400_400/B4EZuS_1GPKUAY-/0/1767697765196/guerbet_logo?e=1781740800&v=beta&t=aatDcqA9T4M6imePEe0f3my9FLNeZd5zYRgB-8tS1LA",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQEAa1j95qTc2w/company-logo_400_400/B4EZuS_1GPKUAY-/0/1767697765196/guerbet_logo?e=1781740800&v=beta&t=aatDcqA9T4M6imePEe0f3my9FLNeZd5zYRgB-8tS1LA",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQEAa1j95qTc2w/company-logo_200_200/B4EZuS_1GPKUAI-/0/1767697765196/guerbet_logo?e=1781740800&v=beta&t=34iKqSuk0i5w59PKZEnl1k8FcL2P7o40EVzLHAkFOJY",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQEAa1j95qTc2w/company-logo_100_100/B4EZuS_1GPKUAQ-/0/1767697765196/guerbet_logo?e=1781740800&v=beta&t=EfAQAH8PixE2TpFdc9vzFPxOFqYoYB3pjgJWzAmWenI",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Ingénieur R&D - Doctorant",
+        "location": "Orléans",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "CNRS",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/327066/",
+        "companyId": "327066",
+        "duration": "3 yrs 7 mos",
+        "description": "Développement de nouveaux agents de contraste dits « intelligents » pour l’Imagerie par Résonance Magnétique. Synthèse organique d’agents de contraste enzymatiques. Ces agents de contraste sont activés par attaque d’une enzyme spécifique. Caractérisations physico-chimiques.",
+        "skills": null,
+        "startDate": {
+          "month": "Oct",
+          "year": 2006,
+          "text": "Oct 2006"
+        },
+        "endDate": {
+          "month": "Apr",
+          "year": 2010,
+          "text": "Apr 2010"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHWVkPoemGy9A/company-logo_400_400/company-logo_400_400/0/1697807244531/cnrs_logo?e=1781740800&v=beta&t=0_fMzoi5JuBKagoxhzHffSIeT8lBGXvja_Xr7htcogI",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHWVkPoemGy9A/company-logo_400_400/company-logo_400_400/0/1697807244531/cnrs_logo?e=1781740800&v=beta&t=0_fMzoi5JuBKagoxhzHffSIeT8lBGXvja_Xr7htcogI",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHWVkPoemGy9A/company-logo_200_200/company-logo_200_200/0/1697807244531/cnrs_logo?e=1781740800&v=beta&t=J5sh1UexFbCX1QAk4T2S4rU1DzejcnQrGJSi7U5tTho",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHWVkPoemGy9A/company-logo_100_100/company-logo_100_100/0/1697807244531/cnrs_logo?e=1781740800&v=beta&t=JeJgTxUjLvMuUfZ0XXyXw9SvKXtI1HbEKJ8FM3BPwxE",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Ingénieur R&D - Doctorant",
+        "location": "Delft, Pays-Bas",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "TU Delft",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/166529/",
+        "companyId": "166529",
+        "duration": "7 mos",
+        "description": "Synthèse organique d’agents de contraste à base de calixarènes pour l’Imagerie par Résonance Magnétique dans le laboratoire de bio-organique et catalyse. Optimisation de réactions et caractérisation des nouvelles molécules.",
+        "skills": null,
+        "startDate": {
+          "month": "Feb",
+          "year": 2008,
+          "text": "Feb 2008"
+        },
+        "endDate": {
+          "month": "Aug",
+          "year": 2008,
+          "text": "Aug 2008"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C4E0BAQFwaGpwaod9mQ/company-logo_400_400/company-logo_400_400/0/1670699852672?e=1781740800&v=beta&t=EI796A2_UV4G7soEBLoyHFiLBBNd1tfQEpUKaR6xlrk",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4E0BAQFwaGpwaod9mQ/company-logo_400_400/company-logo_400_400/0/1670699852672?e=1781740800&v=beta&t=EI796A2_UV4G7soEBLoyHFiLBBNd1tfQEpUKaR6xlrk",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4E0BAQFwaGpwaod9mQ/company-logo_200_200/company-logo_200_200/0/1670699852672?e=1781740800&v=beta&t=Ucrxoie1ExfW7GLrEPfgB9wJqRLi-dYiSsQO2cpDB48",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4E0BAQFwaGpwaod9mQ/company-logo_100_100/company-logo_100_100/0/1670699852672?e=1781740800&v=beta&t=H6t0st-NXB-hcGh8H_JkQNe_tdWFO09LsnBGPfBAKPk",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Ingénieur R&D - Année césure",
+        "location": "Drachten, Pays-Bas",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Philips",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/1090/",
+        "companyId": "1090",
+        "duration": "1 yr 1 mo",
+        "description": "Evaluation et compréhension des paramètres qui gouvernent la production de la mousse de lait. Etude des paramètres jouant un rôle dans la stabilité de la mousse. Caractérisation physico-chimiques : distribution de la taille des bulles, détermination de la viscosité et de l’élasticité de la mousse de lait.",
+        "skills": null,
+        "startDate": {
+          "month": "Aug",
+          "year": 2004,
+          "text": "Aug 2004"
+        },
+        "endDate": {
+          "month": "Aug",
+          "year": 2005,
+          "text": "Aug 2005"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFpB8fd3m9G0w/company-logo_400_400/company-logo_400_400/0/1737552865359/philips_logo?e=1781740800&v=beta&t=4y5u3khsSog0iZqePmFKPgMwuHA-7P6Hfmvinfnq5UI",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFpB8fd3m9G0w/company-logo_400_400/company-logo_400_400/0/1737552865359/philips_logo?e=1781740800&v=beta&t=4y5u3khsSog0iZqePmFKPgMwuHA-7P6Hfmvinfnq5UI",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFpB8fd3m9G0w/company-logo_200_200/company-logo_200_200/0/1737552865359/philips_logo?e=1781740800&v=beta&t=E1QPc_c5ubE-i_BIRkCIanFrdwH_kyi-WYcQ14hLW5Y",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFpB8fd3m9G0w/company-logo_100_100/company-logo_100_100/0/1737552865359/philips_logo?e=1781740800&v=beta&t=cKuymjfeI1tdsEDVbAMlKuIiVttHd4OvBuCKinCOUVU",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "ACoAAFuI1OMBF6fDs3vbxJi4f5boab_GCtl8HP4",
+    "publicIdentifier": "vincent-incorvaïa-a0337336a",
+    "linkedinUrl": "https://www.linkedin.com/in/vincent-incorvaïa-a0337336a",
+    "firstName": "Vincent",
+    "lastName": "Incorvaïa",
+    "headline": "Consultant en Organisation & Performance | Polymathe | Créateur de contenu (+500k vues) | Ancien sportif et E-sportif de haut niveau",
+    "about": "✨ Je suis passionné par l’idée d’aider chacun à révéler son plein potentiel.\nQu’il s’agisse d’un dirigeant, d’une équipe ou d’une entreprise, j’aime comprendre ce qui freine leur progression et les aider à avancer avec plus de clarté, d’efficacité et de sens.\n\n🧭 Mon parcours m’a conduit à évoluer dans des environnements variés : grande distribution, secteur public, management d’équipes, puis accompagnement stratégique d’entreprises locales.\nCette diversité m’a appris à allier rigueur, écoute et pragmatisme pour proposer des solutions simples, efficaces et adaptées à chaque contexte.\n\n🏆 Ancien compétiteur eSportif de niveau mondial, j’ai développé une forte culture de la performance, de la stratégie et du collectif, que j’applique aujourd’hui dans ma façon de travailler :\nclarifier les objectifs, structurer les actions et viser des résultats mesurables et durables.\n\n💼 Aujourd’hui, j’accompagne dirigeants, TPE, PME, artisans et indépendants à travers Yusolution, une activité de conseil centrée sur la stratégie, l’organisation et la performance.\n\n👉 En savoir plus sur mon approche : www.yusolution.fr",
+    "followerCount": 57,
+    "connectionsCount": 54,
+    "currentPosition": [
+      {
+        "position": "Consultant en stratégie & performance | Accompagnement PME, TPE & indépendants",
+        "location": "Pithiviers, Centre-Val de Loire, France",
+        "employmentType": "Self-employed",
+        "workplaceType": null,
+        "companyName": "Yusolution",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/109219782/",
+        "companyId": "109219782",
+        "duration": "1 yr 5 mos",
+        "description": "J’accompagne les dirigeants de PME, TPE, indépendants et associations dans l’amélioration de leur organisation, leur stratégie et leur performance.\n\nMon approche repose sur la compréhension du terrain et la mise en œuvre de solutions concrètes, adaptées à chaque structure :\n• Diagnostic d’organisation et optimisation des process internes\n• Structuration d’équipe et accompagnement managérial\n• Stratégie de développement et positionnement de marque\n• Création de sites internet vitrines et outils de communication professionnels\n• Formation et accompagnement individuel ou collectif\n\nMon objectif : aider chaque client à clarifier sa vision, fluidifier son fonctionnement et révéler son plein potentiel.",
+        "skills": [
+          "Stratégie d’entreprise",
+          "conseil en organisation",
+          "Lean management",
+          "Conduite du changement",
+          "Communication stratégique"
+        ],
+        "startDate": {
+          "year": 2025,
+          "text": "2025"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFtaPZzc6Uklg/company-logo_400_400/B4EZnealHzKwAY-/0/1760373134195?e=1781740800&v=beta&t=LC4YstTMxPxfjAOA2QUZgMU4aP6kfJ-uQ-5WKBT6cuo",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFtaPZzc6Uklg/company-logo_400_400/B4EZnealHzKwAY-/0/1760373134195?e=1781740800&v=beta&t=LC4YstTMxPxfjAOA2QUZgMU4aP6kfJ-uQ-5WKBT6cuo",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFtaPZzc6Uklg/company-logo_200_200/B4EZnealHzKwAI-/0/1760373134195?e=1781740800&v=beta&t=X3TcT3kMLmfJoS641WebRZSncxkO0bywpeZnGU7xBxg",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFtaPZzc6Uklg/company-logo_100_100/B4EZnealHzKwAQ-/0/1760373134195?e=1781740800&v=beta&t=8rvGERnr5npgdAgl29i4JyvJHwhyteOIup-_U6bHXK0",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      }
+    ],
+    "experience": [
+      {
+        "position": "Consultant en stratégie & performance | Accompagnement PME, TPE & indépendants",
+        "location": "Pithiviers, Centre-Val de Loire, France",
+        "employmentType": "Self-employed",
+        "workplaceType": null,
+        "companyName": "Yusolution",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/109219782/",
+        "companyId": "109219782",
+        "duration": "1 yr 5 mos",
+        "description": "J’accompagne les dirigeants de PME, TPE, indépendants et associations dans l’amélioration de leur organisation, leur stratégie et leur performance.\n\nMon approche repose sur la compréhension du terrain et la mise en œuvre de solutions concrètes, adaptées à chaque structure :\n• Diagnostic d’organisation et optimisation des process internes\n• Structuration d’équipe et accompagnement managérial\n• Stratégie de développement et positionnement de marque\n• Création de sites internet vitrines et outils de communication professionnels\n• Formation et accompagnement individuel ou collectif\n\nMon objectif : aider chaque client à clarifier sa vision, fluidifier son fonctionnement et révéler son plein potentiel.",
+        "skills": [
+          "Stratégie d’entreprise",
+          "conseil en organisation",
+          "Lean management",
+          "Conduite du changement",
+          "Communication stratégique"
+        ],
+        "startDate": {
+          "year": 2025,
+          "text": "2025"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFtaPZzc6Uklg/company-logo_400_400/B4EZnealHzKwAY-/0/1760373134195?e=1781740800&v=beta&t=LC4YstTMxPxfjAOA2QUZgMU4aP6kfJ-uQ-5WKBT6cuo",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFtaPZzc6Uklg/company-logo_400_400/B4EZnealHzKwAY-/0/1760373134195?e=1781740800&v=beta&t=LC4YstTMxPxfjAOA2QUZgMU4aP6kfJ-uQ-5WKBT6cuo",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFtaPZzc6Uklg/company-logo_200_200/B4EZnealHzKwAI-/0/1760373134195?e=1781740800&v=beta&t=X3TcT3kMLmfJoS641WebRZSncxkO0bywpeZnGU7xBxg",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFtaPZzc6Uklg/company-logo_100_100/B4EZnealHzKwAQ-/0/1760373134195?e=1781740800&v=beta&t=8rvGERnr5npgdAgl29i4JyvJHwhyteOIup-_U6bHXK0",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Vidéaste / Streamer",
+        "location": null,
+        "employmentType": "Self-employed",
+        "workplaceType": null,
+        "companyName": "YouTube",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/16140/",
+        "companyId": "16140",
+        "duration": "2 yrs",
+        "description": "Création de contenu vidéo :\n\n-Créer du contenu pédagogique et conseils autour du gaming ou d'autres thématique de la culture Pop.\n-Filmer des sessions de jeu, des discussions, des tutoriels, des critiques, des vlogs, etc.\n-Choisir des formats attractifs et adaptés à son audience.\n\nStreaming en direct :\n\n-Animer des lives.\n-Interagir avec la communauté en temps réel via le chat.\n-Créer un climat sain et bienveillant afin que l'audience passe un bon moment de distraction.\n\nDéveloppement de la communauté :\n\n-Créer une relation de proximité avec les abonnés.\n-Être présent sur les réseaux sociaux (Youtube, Instagram, TikTok, Discord…).\n-Organiser des événements spéciaux, des événements de rencontre IRL.\n\nGestion technique et visuelle :\n\n-Installer et configurer le matériel (caméra, micro, lumière, carte de capture, etc.).\n-Utiliser des logiciels de streaming (Streamlabs Desktop, Lumia…) et de montage.\n\nMonétisation de son activité :\n\n-Gagner de l'argent via les abonnements, les dons, les sponsors, la publicité ou la vente de produits dérivés.\n-Négocier avec des marques ou participer à des campagnes publicitaires.\n-Gérer son statut (auto-entrepreneur, société...) et sa comptabilité.",
+        "skills": null,
+        "startDate": {
+          "month": "Jun",
+          "year": 2024,
+          "text": "Jun 2024"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_400_400/B4EZb.zwGgGQAY-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=0GGmXahZszpw-iFoi8WztN6obfPwfz70wd8a_Lx9lsk",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_400_400/B4EZb.zwGgGQAY-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=0GGmXahZszpw-iFoi8WztN6obfPwfz70wd8a_Lx9lsk",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_200_200/B4EZb.zwGgGQAI-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=uaDXfJ_hRQWvxIwOJDeuZkmH5pOWzpUacyI6Z9J_axY",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_100_100/B4EZb.zwGgGQAQ-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=XP4Q0taN_A0lbhFPvB8wuRnNbnUlkqXOH0xaBytjrMQ",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Assistant familial",
+        "location": null,
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Aide Sociale A L'Enfance",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/97325326/",
+        "companyId": "97325326",
+        "duration": "3 yrs 9 mos",
+        "description": "Accueillir et accompagner l’enfant :\n\n-Offrir un cadre de vie stable, sécurisant et bienveillant.\n-Répondre à ses besoins fondamentaux (alimentation, hygiène, santé, scolarité, activités).\n-Favoriser son développement affectif, social et éducatif.\n-Aider l’enfant à construire ou maintenir un lien avec sa famille d’origine, si cela est possible.\n\nCollaboration avec les services sociaux :\n\n-Travailler en lien étroit avec les éducateurs spécialisés, psychologues, assistants sociaux...\n-Participer aux réunions de suivi du placement.\n-Fournir des comptes rendus réguliers sur le comportement et l’évolution de l’enfant.\n\nEncadrement et rôle éducatif :\n\n-Mettre en place des règles de vie adaptées à l’âge et à la situation de l’enfant.\n-Accompagner l’enfant dans ses apprentissages (éducation, autonomie, confiance en soi).\n-Soutenir l’enfant dans les moments difficiles (traumatismes, troubles du comportement...)",
+        "skills": null,
+        "startDate": {
+          "month": "Jan",
+          "year": 2020,
+          "text": "Jan 2020"
+        },
+        "endDate": {
+          "month": "Sep",
+          "year": 2023,
+          "text": "Sep 2023"
+        },
+        "companyLogo": null
+      },
+      {
+        "position": "Responsable de magasin",
+        "location": "Pithiviers, Centre-Val de Loire, France",
+        "employmentType": null,
+        "workplaceType": "On-site",
+        "companyName": "Action",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/623842/",
+        "companyId": "623842",
+        "duration": "2 yrs 1 mo",
+        "description": "Gestion commerciale :\n\n-Atteindre les objectifs de chiffre d’affaires et de rentabilité.\n-Mettre en place des actions pour dynamiser les ventes (animations, promotions, merchandising).\n-Suivre les indicateurs de performance (KPI).\n\nManagement d’équipe :\n\n-Recruter, former et encadrer le personnel (vendeurs, caissiers, etc.).\n-Motiver et animer l’équipe au quotidien.\n-Gérer les plannings et les congés.\n\nVeiller au bon climat de travail.\n\n-Gestion opérationnelle :\n-Superviser les flux de marchandises (réception, stockage, mise en rayon).\n-Gérer les stocks, les commandes et les inventaires.\n-S'assurer de la propreté, de l'agencement et de la bonne tenue du magasin.\n\nRelation client :\n\n-Accueillir et conseiller la clientèle si nécessaire.\n-Gérer les situations conflictuelles ou les réclamations.\n-Veiller à la qualité du service client.\n\nGestion administrative et financière :\n\n-Suivre le budget du magasin.\n-Gérer les encaissements, la caisse et les dépôts bancaires.\n-S'assurer du respect des normes légales (sécurité, hygiène, droit du travail...).",
+        "skills": null,
+        "startDate": {
+          "month": "Jan",
+          "year": 2018,
+          "text": "Jan 2018"
+        },
+        "endDate": {
+          "month": "Jan",
+          "year": 2020,
+          "text": "Jan 2020"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C560BAQHSiiXbERkEVw/company-logo_400_400/company-logo_400_400/0/1631370238443?e=1781740800&v=beta&t=vr20_zqEGKwAm2vCm9NOYKWQoqm8mHNGfnvkWblM-9o",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C560BAQHSiiXbERkEVw/company-logo_400_400/company-logo_400_400/0/1631370238443?e=1781740800&v=beta&t=vr20_zqEGKwAm2vCm9NOYKWQoqm8mHNGfnvkWblM-9o",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C560BAQHSiiXbERkEVw/company-logo_200_200/company-logo_200_200/0/1631370238443?e=1781740800&v=beta&t=MFZdkqvORPsjzQwKCI9E9vuP8As_8tBXH405QOzeayU",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C560BAQHSiiXbERkEVw/company-logo_100_100/company-logo_100_100/0/1631370238443?e=1781740800&v=beta&t=6G91ypvvhDKmwzr-BU1AsgmWmbGjUV8ZHhMYVm7xSDA",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Responsable adjoint",
+        "location": "Le Kremlin-Bicêtre, Île-de-France, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Toys\"R\"Us",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/4990/",
+        "companyId": "4990",
+        "duration": "1 yr",
+        "description": "Appui à la gestion du magasin :\n\n-Participer à l’organisation des opérations de vente.\n-Assurer l’ouverture et/ou la fermeture du magasin.\n-Veiller au bon approvisionnement des rayons et à la gestion des stocks.\n-Gérer les flux de marchandises (réception, mise en rayon, inventaires...).\n\nManagement de l’équipe :\n\n-Encadrer l’équipe en l’absence du responsable.\n-Participer à l’intégration et à la formation des nouveaux collaborateurs.\n-Aider à la gestion des plannings, des pauses, et de la répartition des tâches.\n-Motiver l’équipe pour atteindre les objectifs commerciaux.\n\nRelation client et animation commerciale :\n\n-Accueillir, conseiller et fidéliser les clients.\n-Gérer les réclamations ou litiges.\n-Mettre en place des actions commerciales (promotions, mise en avant produits…).\n-Assurer la bonne tenue du magasin (propreté, présentation, ambiance...).\n\nSuivi administratif et reporting :\n\n-Participer à la gestion des caisses (encaissement, fonds de caisse, clôture).\n-Suivre les indicateurs de performance (chiffre d’affaires, taux de transformation…).\n-Rendre compte au responsable de magasin ou à la direction.",
+        "skills": null,
+        "startDate": {
+          "month": "Jan",
+          "year": 2017,
+          "text": "Jan 2017"
+        },
+        "endDate": {
+          "month": "Dec",
+          "year": 2017,
+          "text": "Dec 2017"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE3Gg3EzKZ_Hw/company-logo_400_400/company-logo_400_400/0/1630602643762/toysrus1_logo?e=1781740800&v=beta&t=u5M2KjMYOdRpgCFZrc1CtceLI0imXdeD7zf_0GeiZAw",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE3Gg3EzKZ_Hw/company-logo_400_400/company-logo_400_400/0/1630602643762/toysrus1_logo?e=1781740800&v=beta&t=u5M2KjMYOdRpgCFZrc1CtceLI0imXdeD7zf_0GeiZAw",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE3Gg3EzKZ_Hw/company-logo_200_200/company-logo_200_200/0/1630602643762/toysrus1_logo?e=1781740800&v=beta&t=I7My6DoklCh6Tgn_n1MovCvADZFXePy3ICAf1raooa8",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4E0BAQE3Gg3EzKZ_Hw/company-logo_100_100/company-logo_100_100/0/1630602643762/toysrus1_logo?e=1781740800&v=beta&t=IzktQyEhuwPvEJdynkCF9nKkwqjfRdDw9y33gRm3BTs",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Agent de détention",
+        "location": "Fleury-Mérogis, Île-de-France, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Ministère de la Justice",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/222742/",
+        "companyId": "222742",
+        "duration": "2 yrs 1 mo",
+        "description": "Surveillance et sécurité intérieure :\n\n-Contrôler les entrées et sorties des détenus, des visiteurs et du personnel.\n-Effectuer des rondes régulières dans les cellules, couloirs, cours et autres zones.\n-Assurer la sécurité des personnes et des installations (prévention des évasions, violences, incendies…).\n-Procéder à des fouilles (personnes, cellules, colis).\n\nVeiller à l’application du règlement intérieur et au respect des consignes de sécurité :\n\n-Encadrement des détenus\n-Accompagner les détenus lors de leurs déplacements à l’intérieur de l’établissement (promenade, parloir, soins médicaux, ateliers...).\n-Organiser et surveiller les mouvements collectifs (repas, douches, activités...).\n-Encadrer les activités de réinsertion ou les temps de formation.\n-Intervenir en cas d'incident, de conflit ou de situation d’urgence.\n\nCommunication et écoute :\n\n-Maintenir un dialogue constant avec les personnes détenues tout en gardant une posture professionnelle.\n-Observer les comportements pour repérer les signes de détresse, de radicalisation ou de tensions.\n-Rédiger des rapports d’incident ou de signalement à la hiérarchie.\n\nTâches administratives :\n\n-Tenir à jour les registres de présence, mouvements, permissions, parloirs…\n-Participer aux procédures de transferts, d'écrou, de libération.\n\nCoopération avec les autres services :\n\n-Travailler en lien avec les services médicaux, les éducateurs, les psychologues, les travailleurs sociaux…\n-Coopérer avec les forces de l’ordre en cas d’opérations spéciales ou d’enquêtes.",
+        "skills": null,
+        "startDate": {
+          "month": "Jan",
+          "year": 2015,
+          "text": "Jan 2015"
+        },
+        "endDate": {
+          "month": "Jan",
+          "year": 2017,
+          "text": "Jan 2017"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQEetCDJJIPNMQ/company-logo_400_400/B4EZZ2CqSCHkAY-/0/1745737131557/ministere_de_la_justice_logo?e=1781740800&v=beta&t=2ni_PG7gvThEEE0Rl1kwnTrdqUCoVUyDZpUoA92-1dI",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQEetCDJJIPNMQ/company-logo_400_400/B4EZZ2CqSCHkAY-/0/1745737131557/ministere_de_la_justice_logo?e=1781740800&v=beta&t=2ni_PG7gvThEEE0Rl1kwnTrdqUCoVUyDZpUoA92-1dI",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQEetCDJJIPNMQ/company-logo_200_200/B4EZZ2CqSCHkAI-/0/1745737131557/ministere_de_la_justice_logo?e=1781740800&v=beta&t=neroTQbS0UKd_YEroIcdNfguMMFbsJjiG6LnU-EaHR0",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQEetCDJJIPNMQ/company-logo_100_100/B4EZZ2CqSCHkAQ-/0/1745737131557/ministere_de_la_justice_logo?e=1781740800&v=beta&t=Au4inTQiu0JRqlCvV5a3WB85yYWHdo_pQBZQu9I9FAw",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Éducateur (Assistant de Prévention et de Sécurité)",
+        "location": "Évry, Île-de-France, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Ministère de l'Éducation nationale",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/8059/",
+        "companyId": "8059",
+        "duration": "1 yr",
+        "description": "Prévention des conflits et médiation :\n\n-Surveiller les abords de l’établissement, les couloirs, la cour, la cantine, les entrées et sorties.\n-Repérer les situations à risque (tensions, harcèlement, violence verbale ou physique).\n-Jouer un rôle d’écoute, de dialogue et de médiation entre élèves ou entre élèves et adultes.\n-Contribuer à désamorcer les conflits par la parole, en lien avec l’équipe éducative.\n\nEncadrement et accompagnement des élèves :\n\n-Participer à l'encadrement des élèves pendant les temps hors classe (récréations, interclasses, permanences, sorties scolaires).\n-Être un référent adulte de confiance pour les jeunes en difficulté.\n-Contribuer à des actions de sensibilisation (violence, harcèlement, citoyenneté, règles de vie...).\n\nSoutien au climat scolaire :\n\n-Participer aux réunions de vie scolaire ou de cellule de veille (suivi des élèves à besoins spécifiques ou en difficulté comportementale).\n-Travailler en lien étroit avec les CPE (conseillers principaux d’éducation), les surveillants (AED), les enseignants, les infirmiers scolaires.\n-Aider à faire respecter le règlement intérieur de manière pédagogique.\n\nPrévention des intrusions et sécurité matérielle :\n\n-Veiller au contrôle d'accès à l’établissement.\n-Signaler toute anomalie ou comportement suspect aux responsables.\n-Appliquer les consignes de sécurité (évacuations, confinement...).",
+        "skills": null,
+        "experienceGroupId": "0435c79138b2cec130cdd92115be312b922fd597",
+        "startDate": {
+          "month": "Sep",
+          "year": 2013,
+          "text": "Sep 2013"
+        },
+        "endDate": {
+          "month": "Aug",
+          "year": 2014,
+          "text": "Aug 2014"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFDvnj6BCDn5g/company-logo_400_400/B4EZdts81wHYAY-/0/1749892190853?e=1781740800&v=beta&t=c3wpwyK_lUBXR_q0c0Wy197BeTrKdbRQhYvw9iu0XXA",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFDvnj6BCDn5g/company-logo_400_400/B4EZdts81wHYAY-/0/1749892190853?e=1781740800&v=beta&t=c3wpwyK_lUBXR_q0c0Wy197BeTrKdbRQhYvw9iu0XXA",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFDvnj6BCDn5g/company-logo_200_200/B4EZdts81wHYAI-/0/1749892190853?e=1781740800&v=beta&t=NajxkbpQ9Vz_YAA5x10LNgqnEdrVsbufyj6Ib4BT4HI",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFDvnj6BCDn5g/company-logo_100_100/B4EZdts81wHYAQ-/0/1749892190853?e=1781740800&v=beta&t=oJNAgSHCpv8nYjm8CbNpmPSmNJOC8_pgMcpp78EJcFQ",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Assistant direction des Marchés Publics de l'Etat",
+        "location": null,
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Ministère de l'Éducation nationale",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/8059/",
+        "companyId": "8059",
+        "duration": "2 yrs 8 mos",
+        "description": "Gestion administrative :\n\n-Gérer les courriers, courriels et appels téléphoniques.\n-Rédiger, mettre en forme et archiver des documents (rapports, notes, comptes rendus de réunion…).\n-Préparer et suivre les dossiers administratifs.\n-Assurer le classement et l’organisation documentaire.\n\nGestion d’agenda et organisation :\n\n-Planifier les rendez-vous, réunions, déplacements et événements du ou des dirigeants.\n-Organiser des réunions (convocations, réservation de salle, préparation de supports…).\n-Gérer les déplacements professionnels (réservations, notes de frais, etc.).\n\nCommunication interne et externe :\n\n-Être l’interface entre la direction et les interlocuteurs internes (collaborateurs, services) ou externes (clients, partenaires, institutions).\n-Transmettre les décisions, informations ou consignes de la direction.\n-Préparer des présentations, courriers stratégiques ou éléments de communication.\n\nAppui opérationnel :\n\n-Suivre certains projets ou tâches spécifiques délégués par la direction.\n-Préparer des éléments de reporting ou de tableaux de bord.\n-Participer à la coordination de l’équipe ou du service si besoin.",
+        "skills": null,
+        "experienceGroupId": "0435c79138b2cec130cdd92115be312b922fd597",
+        "startDate": {
+          "month": "Jan",
+          "year": 2011,
+          "text": "Jan 2011"
+        },
+        "endDate": {
+          "month": "Aug",
+          "year": 2013,
+          "text": "Aug 2013"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFDvnj6BCDn5g/company-logo_400_400/B4EZdts81wHYAY-/0/1749892190853?e=1781740800&v=beta&t=c3wpwyK_lUBXR_q0c0Wy197BeTrKdbRQhYvw9iu0XXA",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFDvnj6BCDn5g/company-logo_400_400/B4EZdts81wHYAY-/0/1749892190853?e=1781740800&v=beta&t=c3wpwyK_lUBXR_q0c0Wy197BeTrKdbRQhYvw9iu0XXA",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFDvnj6BCDn5g/company-logo_200_200/B4EZdts81wHYAI-/0/1749892190853?e=1781740800&v=beta&t=NajxkbpQ9Vz_YAA5x10LNgqnEdrVsbufyj6Ib4BT4HI",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFDvnj6BCDn5g/company-logo_100_100/B4EZdts81wHYAQ-/0/1749892190853?e=1781740800&v=beta&t=oJNAgSHCpv8nYjm8CbNpmPSmNJOC8_pgMcpp78EJcFQ",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Gestionnaire Crédit Impot Recherche",
+        "location": null,
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Ministère de l’Économie, des Finances et de la Souveraineté industrielle et numérique",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/741350/",
+        "companyId": "741350",
+        "duration": "1 yr",
+        "description": "Identification et qualification des projets éligibles :\n\n-Analyser les projets de R&D en cours ou passés au sein de l’entreprise.\n-Évaluer leur éligibilité au regard des critères du Code Général des Impôts (CGI) et des définitions du Ministère de la Recherche.\n-Échanger avec les équipes R&D, DAF, fiscalité, comptabilité et juridiques.\n\nConstitution du dossier technique et financier :\n\n-Rédiger ou structurer le dossier justificatif scientifique (description des travaux, objectifs, verrous technologiques…).\n-Collecter et structurer les données financières (temps passé, salaires, amortissements, dépenses sous-traitées…).\n-Appliquer les règles de calcul du CIR et vérifier la cohérence des déclarations.\n\nDéclaration et suivi fiscal :\n\n-Préparer les documents pour la déclaration fiscale (formulaire 2069-A-SD).\n-Assurer le suivi en cas de contrôle fiscal ou demande d’informations complémentaires de l’administration.\n-Échanger avec le service des impôts et/ou le Ministère de l’Enseignement Supérieur et de la Recherche (MESR).\n\nVeille réglementaire et sécurisation :\n\n-Assurer une veille sur les évolutions fiscales, légales ou jurisprudentielles concernant le CIR ou le CII (Crédit Impôt Innovation).\n-Mettre en place des processus internes de traçabilité et de justification.\n-Former les équipes internes à la logique du CIR.",
+        "skills": null,
+        "startDate": {
+          "month": "Jan",
+          "year": 2012,
+          "text": "Jan 2012"
+        },
+        "endDate": {
+          "month": "Dec",
+          "year": 2012,
+          "text": "Dec 2012"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQH3E5E3ovAILg/img-crop_100/B4EZZzTe2jH0AM-/0/1745691209988?e=1781740800&v=beta&t=S9bK8D0xa8XqWN-9iRHYq4UkqN_rt0tgh_hCpQlQTSo",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQH3E5E3ovAILg/img-crop_100/B4EZZzTe2jH0AM-/0/1745691209988?e=1781740800&v=beta&t=S9bK8D0xa8XqWN-9iRHYq4UkqN_rt0tgh_hCpQlQTSo",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Equipier Polyvalent / Chef d'équipe / Manager",
+        "location": "Paris, Île-de-France, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "McDonald's",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/2677/",
+        "companyId": "2677",
+        "duration": "5 yrs 5 mos",
+        "description": "Gestion opérationnelle du restaurant :\n\n-Superviser les différentes zones : caisse, cuisine, salle, drive, comptoir.\n-Garantir la fluidité du service pendant les \"rush\" (heures de pointe).\n-Appliquer et faire respecter les procédures de travail McDonald’s (hygiène, qualité, sécurité alimentaire…).\n-Gérer l’approvisionnement, les commandes et les stocks.\n\nManagement d’équipe :\n\n-Encadrer, motiver et former les équipiers pendant les shifts.\n-Répartir les rôles et adapter les plannings en fonction de l'activité.\n-Évaluer les performances individuelles.\n-Être un relais entre la direction et l’équipe sur le terrain.\n\nRelation client :\n\n-Garantir un excellent service client.\n-Gérer les réclamations ou les situations de tension avec calme et professionnalisme.\n-S'assurer de la satisfaction des clients pendant tout le service.\n\nSuivi des indicateurs de performance :\n\n-Suivre les objectifs de chiffre d’affaires, de productivité, de temps de service.\n-Remonter les anomalies ou proposer des actions correctives.\n-Participer à l’optimisation des coûts (gestion des pertes, contrôle des déchets…).",
+        "skills": null,
+        "startDate": {
+          "month": "Sep",
+          "year": 2006,
+          "text": "Sep 2006"
+        },
+        "endDate": {
+          "month": "Jan",
+          "year": 2012,
+          "text": "Jan 2012"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C4E0BAQHWxquJ9PJxvw/company-logo_400_400/company-logo_400_400/0/1630594652024/mcdonalds_corporation_logo?e=1781740800&v=beta&t=e7cIu6CPQ4fpFxRw3dkDij5ONO4QITZA_TS2RxOUEis",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4E0BAQHWxquJ9PJxvw/company-logo_400_400/company-logo_400_400/0/1630594652024/mcdonalds_corporation_logo?e=1781740800&v=beta&t=e7cIu6CPQ4fpFxRw3dkDij5ONO4QITZA_TS2RxOUEis",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4E0BAQHWxquJ9PJxvw/company-logo_200_200/company-logo_200_200/0/1630594652024/mcdonalds_corporation_logo?e=1781740800&v=beta&t=JvnkQEdvp64F91M10M-lkI6_9eqOlDQkv2I7A6MkDCY",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4E0BAQHWxquJ9PJxvw/company-logo_100_100/company-logo_100_100/0/1630594652024/mcdonalds_corporation_logo?e=1781740800&v=beta&t=9tw9Q0uvB99kDD2w3EUTxmXLqF-9KKXMVLxIrQhlWwY",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "ACoAAAOPccEBdsh5HPms-UtVpciJLpLjvYg4aKo",
+    "publicIdentifier": "jonathanparker1",
+    "linkedinUrl": "https://www.linkedin.com/in/jonathanparker1",
+    "firstName": "Jonathan",
+    "lastName": "Parker",
+    "headline": "Business Developer Senior at DIGITIM Corporate Business Unit",
+    "about": "12 years of IT Experience in various position, I administered what I sell today, technology professional with a diverse background and a strong ability to work in diverse types of organization (start-up, SMB, multinational).\nEnjoy user experience, entrepreneurship and challenging environment.\n\nToday @DIGITIM is a digital services company specialized in tailor-made mobility solutions\nto customize, deploy, and manage the lifecycle of mobile devices and connected objects.",
+    "followerCount": 1555,
+    "connectionsCount": 1564,
+    "currentPosition": [
+      {
+        "position": "Associé & Responsable développement",
+        "location": "Aix-en-Provence, Provence-Alpes-Côte d'Azur, France",
+        "employmentType": "Self-employed",
+        "workplaceType": "On-site",
+        "companyName": "Planète Eau Piscines",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/99924775/",
+        "companyId": "99924775",
+        "duration": "3 yrs 2 mos",
+        "description": "\"Planète Eau Piscines is a swimming pool construction and renovation company in the Aix-en-Provence region, located in Venelles for over 20 years, we guarantee great expertise in the construction and renovation of swimming pools.\"",
+        "skills": [
+          "Real Property",
+          "Construction Management",
+          "Swimming",
+          "pool construction"
+        ],
+        "startDate": {
+          "month": "Apr",
+          "year": 2023,
+          "text": "Apr 2023"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4D0BAQEgf3O5qCRVew/company-logo_400_400/company-logo_400_400/0/1693475240180?e=1781740800&v=beta&t=OwigFLXeIjIUJUGV-4L_3TFeDIL8kLQN7Ag9pD2G468",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4D0BAQEgf3O5qCRVew/company-logo_400_400/company-logo_400_400/0/1693475240180?e=1781740800&v=beta&t=OwigFLXeIjIUJUGV-4L_3TFeDIL8kLQN7Ag9pD2G468",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4D0BAQEgf3O5qCRVew/company-logo_200_200/company-logo_200_200/0/1693475240180?e=1781740800&v=beta&t=OsyHm7kQuxVYjgOBmYwowxErW4synkCfEOdtRrRIDfo",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4D0BAQEgf3O5qCRVew/company-logo_100_100/company-logo_100_100/0/1693475240180?e=1781740800&v=beta&t=Tt6reU7VacGIU4QfW05gfY9bZiypL4qZGIzJIImLalU",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      }
+    ],
+    "experience": [
+      {
+        "position": "Associé & Responsable développement",
+        "location": "Aix-en-Provence, Provence-Alpes-Côte d'Azur, France",
+        "employmentType": "Self-employed",
+        "workplaceType": "On-site",
+        "companyName": "Planète Eau Piscines",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/99924775/",
+        "companyId": "99924775",
+        "duration": "3 yrs 2 mos",
+        "description": "\"Planète Eau Piscines is a swimming pool construction and renovation company in the Aix-en-Provence region, located in Venelles for over 20 years, we guarantee great expertise in the construction and renovation of swimming pools.\"",
+        "skills": [
+          "Real Property",
+          "Construction Management",
+          "Swimming",
+          "pool construction"
+        ],
+        "startDate": {
+          "month": "Apr",
+          "year": 2023,
+          "text": "Apr 2023"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4D0BAQEgf3O5qCRVew/company-logo_400_400/company-logo_400_400/0/1693475240180?e=1781740800&v=beta&t=OwigFLXeIjIUJUGV-4L_3TFeDIL8kLQN7Ag9pD2G468",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4D0BAQEgf3O5qCRVew/company-logo_400_400/company-logo_400_400/0/1693475240180?e=1781740800&v=beta&t=OwigFLXeIjIUJUGV-4L_3TFeDIL8kLQN7Ag9pD2G468",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4D0BAQEgf3O5qCRVew/company-logo_200_200/company-logo_200_200/0/1693475240180?e=1781740800&v=beta&t=OsyHm7kQuxVYjgOBmYwowxErW4synkCfEOdtRrRIDfo",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4D0BAQEgf3O5qCRVew/company-logo_100_100/company-logo_100_100/0/1693475240180?e=1781740800&v=beta&t=Tt6reU7VacGIU4QfW05gfY9bZiypL4qZGIzJIImLalU",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Createur Chaine Youtube « Maison Digitale »",
+        "location": "Aix-en-Provence, Provence-Alpes-Côte d'Azur, France",
+        "employmentType": "Self-employed",
+        "workplaceType": "Remote",
+        "companyName": "YouTube",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/16140/",
+        "companyId": "16140",
+        "duration": "3 yrs 7 mos",
+        "description": "“Explore ‘Maison Digitale’ on YouTube - your go-to for innovative tech ideas for the home. Follow for practical tips and digital tricks!”\n\n“Passionné par l’intégration de la technologie dans la vie quotidienne, j’ai créée la chaîne YouTube ‘Maison Digitale’, un espace dédié à partager des astuces et des solutions technologiques pour la maison. Cette chaîne propose une perspective unique sur l’utilisation de la technologie dans l’environnement domestique, en mettant l’accent sur des moyens pratiques et innovants pour améliorer le quotidien. Rejoignez-moi dans cette aventure pour explorer les dernières tendances technologiques et transformer votre maison en un havre de confort et de connectivité.”",
+        "skills": null,
+        "startDate": {
+          "month": "Nov",
+          "year": 2022,
+          "text": "Nov 2022"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_400_400/B4EZb.zwGgGQAY-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=0GGmXahZszpw-iFoi8WztN6obfPwfz70wd8a_Lx9lsk",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_400_400/B4EZb.zwGgGQAY-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=0GGmXahZszpw-iFoi8WztN6obfPwfz70wd8a_Lx9lsk",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_200_200/B4EZb.zwGgGQAI-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=uaDXfJ_hRQWvxIwOJDeuZkmH5pOWzpUacyI6Z9J_axY",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_100_100/B4EZb.zwGgGQAQ-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=XP4Q0taN_A0lbhFPvB8wuRnNbnUlkqXOH0xaBytjrMQ",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Co-fondateur Le Studio Aix-en-Provence",
+        "location": "Aix-en-Provence, Provence-Alpes-Côte d'Azur, France",
+        "employmentType": "Self-employed",
+        "workplaceType": "Hybrid",
+        "companyName": "Le Studio Aix-en-Provence",
+        "companyLinkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Le+Studio+Aix-en-Provence",
+        "duration": "4 yrs 2 mos",
+        "description": "Un lieu unique au cœur d’Aix-en-Provence : confort haut de gamme et cadre inspirant, pensé aussi bien pour séjourner que pour réaliser vos shootings.",
+        "skills": null,
+        "startDate": {
+          "month": "Apr",
+          "year": 2022,
+          "text": "Apr 2022"
+        },
+        "endDate": {
+          "text": "Present"
+        }
+      },
+      {
+        "position": "Senior Business Developer",
+        "location": "Greater Paris Metropolitan Region",
+        "employmentType": "Permanent",
+        "workplaceType": "Remote",
+        "companyName": "DIGITIM",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/10412247/",
+        "companyId": "10412247",
+        "duration": "5 yrs 3 mos",
+        "description": "Sales Teams Partner\n• Business Developer for mobility and telecom solution projects on targeted markets Luxury, retail, Pharma, corporate.\n• Sales developer PNL analyzer \n• Sale engineer and strategy advisor on MDM environment (Jamf, VMware, INTUNE, Soti...)\n• BNP 3 STEP IT referent and leasing advisor \n• Key contact and client relationship confidant\n• Power Bi / Microsoft Dynamics CRM expert user \n• Following internal studies and internal Road Map to make sure futur of mobility fits client needs in his  environment.\n• Develop and manage channel partner.\n• Microsoft, Apple & Android Expert \n• Industry news Awareness: in a fully digital and daily changing business being proactive to be first in line is crucial.",
+        "skills": null,
+        "startDate": {
+          "month": "Jan",
+          "year": 2018,
+          "text": "Jan 2018"
+        },
+        "endDate": {
+          "month": "Mar",
+          "year": 2023,
+          "text": "Mar 2023"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHevNbdqkkovg/company-logo_400_400/B4EZ05.2yQJcAY-/0/1774794273379/digitim_logo?e=1781740800&v=beta&t=8XdJmDXPNkkNPhoZM8xA6HsZAIdRHg3uL8K0sT3I1o4",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHevNbdqkkovg/company-logo_400_400/B4EZ05.2yQJcAY-/0/1774794273379/digitim_logo?e=1781740800&v=beta&t=8XdJmDXPNkkNPhoZM8xA6HsZAIdRHg3uL8K0sT3I1o4",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHevNbdqkkovg/company-logo_200_200/B4EZ05.2yQJcAI-/0/1774794273379/digitim_logo?e=1781740800&v=beta&t=viAwubhuLunUsD1IWN8eM2HyZwpE7PKR0ZBQZSTSP_I",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHevNbdqkkovg/company-logo_100_100/B4EZ05.2yQJcAQ-/0/1774794273379/digitim_logo?e=1781740800&v=beta&t=EGCYGC7n1SCSV1l0ydxfCWOPrv_Q56l4HCoViJ9jGOM",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "IT Project Manager",
+        "location": "Paris",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Christian Dior Couture",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/17577/",
+        "companyId": "17577",
+        "duration": "3 yrs 5 mos",
+        "description": "• IT Project Manager (Airwatch, JAMF PRO, Win 10 turn , O365, ADOBE CC, OSX management solution implementation)\n• Steering committee Support « day to day »\n• Apple, Airwatch, Jamf SPOC.\n• Implementing new technologies for co-workers, and making office more efficient.\n• Service Delivery Manager for 10 co workers (Hotline and Onsite support) \n• IOS and service Now expert\n• One to One and training Session planner.\n• Stering Comitee new board room project manager\n• Secure Printing service implemented.\n\n• Procurement Manager (hardware/software) • Supplier relationship\n• End of life recycle care for hardware\n• Checking latestTech (NTIC)\n• Request for Proposal Hardware for Group LVMH. \n• Budget of 1,5 M€ for Capex and OPEX",
+        "skills": null,
+        "experienceGroupId": "da18fc89fa99b98862f4f4b7a634fe7806f2b6d9",
+        "startDate": {
+          "month": "Sep",
+          "year": 2014,
+          "text": "Sep 2014"
+        },
+        "endDate": {
+          "month": "Jan",
+          "year": 2018,
+          "text": "Jan 2018"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFf1jQWl-iyPw/company-logo_400_400/company-logo_400_400/0/1630535198645/christian_dior_couture_logo?e=1781740800&v=beta&t=CT5pV7BgXrE4j_LESuybQ-ZQHj0nz_2ttY8uFhmG_Wo",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFf1jQWl-iyPw/company-logo_400_400/company-logo_400_400/0/1630535198645/christian_dior_couture_logo?e=1781740800&v=beta&t=CT5pV7BgXrE4j_LESuybQ-ZQHj0nz_2ttY8uFhmG_Wo",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFf1jQWl-iyPw/company-logo_200_200/company-logo_200_200/0/1630535198644/christian_dior_couture_logo?e=1781740800&v=beta&t=lOLSb7AY2zM6WlPkH4uSpGh4H3J0inovQp2AooPPeM8",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFf1jQWl-iyPw/company-logo_100_100/company-logo_100_100/0/1630535198645/christian_dior_couture_logo?e=1781740800&v=beta&t=h0YEH13zHV_CnH7r7yM8Pzp3nZAMwCM-E0BNb1Gw3AY",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Purchasing and IT Project Manager",
+        "location": "Greater Paris Metropolitan Region",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Christian Dior Couture",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/17577/",
+        "companyId": "17577",
+        "duration": "1 yr 8 mos",
+        "description": "•Project manager (Mobility iPhone, BI iPad, migration to windows 7, Airwatch internal Program, Update to Maverick)\n•Apple Administrator \n•VIP Support Service « day to day »\n•Techological development (NTIC)\n•Airwatch Administrator\n\n•Procurement Manager\n•Improvement request management.\n•Supplier relationship buyer\n•Procurrement superviser (licences, hardware, and support) \n•Elaboration of budgets",
+        "skills": null,
+        "experienceGroupId": "da18fc89fa99b98862f4f4b7a634fe7806f2b6d9",
+        "startDate": {
+          "month": "Feb",
+          "year": 2013,
+          "text": "Feb 2013"
+        },
+        "endDate": {
+          "month": "Sep",
+          "year": 2014,
+          "text": "Sep 2014"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFf1jQWl-iyPw/company-logo_400_400/company-logo_400_400/0/1630535198645/christian_dior_couture_logo?e=1781740800&v=beta&t=CT5pV7BgXrE4j_LESuybQ-ZQHj0nz_2ttY8uFhmG_Wo",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFf1jQWl-iyPw/company-logo_400_400/company-logo_400_400/0/1630535198645/christian_dior_couture_logo?e=1781740800&v=beta&t=CT5pV7BgXrE4j_LESuybQ-ZQHj0nz_2ttY8uFhmG_Wo",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFf1jQWl-iyPw/company-logo_200_200/company-logo_200_200/0/1630535198644/christian_dior_couture_logo?e=1781740800&v=beta&t=lOLSb7AY2zM6WlPkH4uSpGh4H3J0inovQp2AooPPeM8",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFf1jQWl-iyPw/company-logo_100_100/company-logo_100_100/0/1630535198645/christian_dior_couture_logo?e=1781740800&v=beta&t=h0YEH13zHV_CnH7r7yM8Pzp3nZAMwCM-E0BNb1Gw3AY",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "IT support Manager",
+        "location": "Greater Paris Metropolitan Region",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Christian Dior Couture",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/17577/",
+        "companyId": "17577",
+        "duration": "1 yr 4 mos",
+        "description": "•\tIT Support Level1 and Level2\n•\tIT Team Leader 8co-workers\n•\tComputer equipment manager\n•\tDomain administrator\n•\tApple Expert\n•\tBlackBerry Server administrator\n•\tActive directory manager\n•\tCitrix Web App admin\n•\tStore Oppening coordinator",
+        "skills": null,
+        "experienceGroupId": "da18fc89fa99b98862f4f4b7a634fe7806f2b6d9",
+        "startDate": {
+          "month": "Nov",
+          "year": 2011,
+          "text": "Nov 2011"
+        },
+        "endDate": {
+          "month": "Feb",
+          "year": 2013,
+          "text": "Feb 2013"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFf1jQWl-iyPw/company-logo_400_400/company-logo_400_400/0/1630535198645/christian_dior_couture_logo?e=1781740800&v=beta&t=CT5pV7BgXrE4j_LESuybQ-ZQHj0nz_2ttY8uFhmG_Wo",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFf1jQWl-iyPw/company-logo_400_400/company-logo_400_400/0/1630535198645/christian_dior_couture_logo?e=1781740800&v=beta&t=CT5pV7BgXrE4j_LESuybQ-ZQHj0nz_2ttY8uFhmG_Wo",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFf1jQWl-iyPw/company-logo_200_200/company-logo_200_200/0/1630535198644/christian_dior_couture_logo?e=1781740800&v=beta&t=lOLSb7AY2zM6WlPkH4uSpGh4H3J0inovQp2AooPPeM8",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C4D0BAQFf1jQWl-iyPw/company-logo_100_100/company-logo_100_100/0/1630535198645/christian_dior_couture_logo?e=1781740800&v=beta&t=h0YEH13zHV_CnH7r7yM8Pzp3nZAMwCM-E0BNb1Gw3AY",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Product specialist & visual merchandising",
+        "location": "Greater Paris Metropolitan Region",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Apple Retail",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/162479/",
+        "companyId": "162479",
+        "duration": "1 yr 6 mos",
+        "description": "•\tDecision-making between client and product\n•\tVisual Merchandising referent\n•\tSales Customers advisor \n•\tBusiness Audit \n•\tDevelopment of sales techniques\n•\tCustomers and business training to Apple products \n•\tPersonal Shopping",
+        "skills": null,
+        "startDate": {
+          "month": "Jun",
+          "year": 2010,
+          "text": "Jun 2010"
+        },
+        "endDate": {
+          "month": "Nov",
+          "year": 2011,
+          "text": "Nov 2011"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C560BAQHdAaarsO-eyA/company-logo_400_400/company-logo_400_400/0/1630637844948/apple_logo?e=1781740800&v=beta&t=-Hv01ZvKhezNjbALHaxRONK00Rh5SG1fTbt4R2sHL2k",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C560BAQHdAaarsO-eyA/company-logo_400_400/company-logo_400_400/0/1630637844948/apple_logo?e=1781740800&v=beta&t=-Hv01ZvKhezNjbALHaxRONK00Rh5SG1fTbt4R2sHL2k",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C560BAQHdAaarsO-eyA/company-logo_200_200/company-logo_200_200/0/1630637844948/apple_logo?e=1781740800&v=beta&t=BBe3cOKCdCVI5yZd2VYqg-isfwf2690DaClkySl_80s",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/C560BAQHdAaarsO-eyA/company-logo_100_100/company-logo_100_100/0/1630637844948/apple_logo?e=1781740800&v=beta&t=tdvUjF5nWmU_kkZ1VM1rOHJs4crJayMEvsyU6T9Xfhw",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Real estate Agency Terrasses-en-vue.com (Paris)- IT consultant",
+        "location": null,
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Terrasses-en-vue.com",
+        "companyLinkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Terrasses-en-vue%2Ecom",
+        "duration": "4 yrs 4 mos",
+        "description": "•\tIT Support Level1 (day to day)\n•\tBranding TEV.COM\n•\tWebsite update\n•\tBrainstorming for new concepts \n•\tHelpdesk and User Formation",
+        "skills": null,
+        "startDate": {
+          "month": "Aug",
+          "year": 2007,
+          "text": "Aug 2007"
+        },
+        "endDate": {
+          "month": "Nov",
+          "year": 2011,
+          "text": "Nov 2011"
+        }
+      },
+      {
+        "position": "Advisor Apple (Boulogne Billancourt)",
+        "location": null,
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Perccia Apple Premium Dealer",
+        "companyLinkedinUrl": "https://www.linkedin.com/search/results/all/?keywords=Perccia+Apple+Premium+Dealer",
+        "duration": "5 mos",
+        "description": "•\tCustomers advisor \n•\tRepair and logistics Management \n•\tOrder process\n•\tWebsite maintenance",
+        "skills": null,
+        "startDate": {
+          "month": "Jul",
+          "year": 2009,
+          "text": "Jul 2009"
+        },
+        "endDate": {
+          "month": "Nov",
+          "year": 2009,
+          "text": "Nov 2009"
+        }
+      },
+      {
+        "position": "Assistant",
+        "location": null,
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "dream-on Agency",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/231379/",
+        "companyId": "231379",
+        "duration": "3 mos",
+        "description": "•\tTeam co-working arround new project and design brand development \n•\tBrainstorming on Renault and brands \n•\tFollowing designers.",
+        "skills": null,
+        "startDate": {
+          "month": "Feb",
+          "year": 2008,
+          "text": "Feb 2008"
+        },
+        "endDate": {
+          "month": "Apr",
+          "year": 2008,
+          "text": "Apr 2008"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFFPo1yF1nshw/company-logo_400_400/company-logo_400_400/0/1713860254066/dream_on_agency_logo?e=1781740800&v=beta&t=fr6UWvLTZhgYqCfXBwqlOZ3q8mlDYdGrHUjdCy_hX6s",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFFPo1yF1nshw/company-logo_400_400/company-logo_400_400/0/1713860254066/dream_on_agency_logo?e=1781740800&v=beta&t=fr6UWvLTZhgYqCfXBwqlOZ3q8mlDYdGrHUjdCy_hX6s",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFFPo1yF1nshw/company-logo_200_200/company-logo_200_200/0/1713860254066/dream_on_agency_logo?e=1781740800&v=beta&t=WzLjuHeJjpUCHPOog8gSnkEQM61M6Cuv57NNSuycxlA",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFFPo1yF1nshw/company-logo_100_100/company-logo_100_100/0/1713860254066/dream_on_agency_logo?e=1781740800&v=beta&t=Jnrq5r4MpKp4d8AvykwDRbL1QmjSFaz-Y7sU5uTHlw8",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      },
+      {
+        "position": "Research Laboratory Maintenance and support",
+        "location": "clichy",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "L'Oreal S.A.",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/1662/",
+        "companyId": "1662",
+        "duration": "3 mos",
+        "description": "•\tMaintenance of laboratory\n•\tMaintenance of research equipment\n•\tChecklist equipment\n•\tProducts inventory",
+        "skills": null,
+        "startDate": {
+          "month": "May",
+          "year": 2006,
+          "text": "May 2006"
+        },
+        "endDate": {
+          "month": "Jul",
+          "year": 2006,
+          "text": "Jul 2006"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFEB_g-FWxSrQ/company-logo_400_400/company-logo_400_400/0/1688397792617/loral_logo?e=1781740800&v=beta&t=nofMYTTvdZY_lxNwHVbbMWnF-Cu5SPKUrvL3svwowNg",
+          "sizes": [
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFEB_g-FWxSrQ/company-logo_400_400/company-logo_400_400/0/1688397792617/loral_logo?e=1781740800&v=beta&t=nofMYTTvdZY_lxNwHVbbMWnF-Cu5SPKUrvL3svwowNg",
+              "width": 400,
+              "height": 400
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFEB_g-FWxSrQ/company-logo_200_200/company-logo_200_200/0/1688397792617/loral_logo?e=1781740800&v=beta&t=nZgwCiOxDXhHVqULplC6n2a7rr_qyOL5-GaGTOTU_TE",
+              "width": 200,
+              "height": 200
+            },
+            {
+              "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFEB_g-FWxSrQ/company-logo_100_100/company-logo_100_100/0/1688397792617/loral_logo?e=1781740800&v=beta&t=2j_nRokq6pVizXsuaALQLCckQAAS7yQVmqtMQID3gnw",
+              "width": 100,
+              "height": 100
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "ACoAACd42lcB3Op_YghGQ0s7D42F7RbeOuZN7OE",
+    "publicIdentifier": "pascalmansuyclassexcel",
+    "linkedinUrl": "https://www.linkedin.com/in/pascalmansuyclassexcel",
+    "firstName": "Pascal",
+    "lastName": "MANSUY 📊",
+    "headline": "Youtubeur Chaîne CLASSEXCEL - Contenus sous-titrés accessibles aux sourds et malentendants 🚀 teaching Excel in English & French at ESMOD PARIS ✚ ESMOD LYON ✚ ESP ✚ EAC ✚ ISO LYON",
+    "about": "Mon parcours éclectique reflète ma curiosité instinctive : cuisine, pâtisserie, environnement, musique, informatique, bien-être, partage et bienveillance. \nGandhi nous dit <<Sois le changement que tu veux voir dans le monde >>. \nArtisan dans l'âme et passionné, je m'active à y contribuer.",
+    "followerCount": 18286,
+    "connectionsCount": 18253,
+    "currentPosition": [
+      {
+        "companyId": "15114757",
+        "companyLinkedinUrl": "https://www.linkedin.com/school/esmod-international/",
+        "companyName": "ESMOD International"
+      }
+    ],
+    "experience": [
+      {
+        "position": "Formateur tableur Excel",
+        "location": "Lyon & Paris",
+        "employmentType": "Self-employed",
+        "workplaceType": null,
+        "companyName": "ESMOD International",
+        "companyLinkedinUrl": "https://www.linkedin.com/school/esmod-international/",
+        "companyId": "15114757",
+        "companyUniversalName": "esmod-international",
+        "duration": null,
+        "description": "𝗘𝗦𝗠𝟬𝗗 𝗟𝗬𝟬𝗡 𝗲𝗻 𝟮𝟬𝟏𝟵 𝗽𝘂𝗶𝘀 𝗘𝗦𝗠𝟬𝗗 𝗣𝗔𝗥𝐢𝗦 𝗲𝗻 𝟮𝟬𝟮𝟮 me confient leurs étudiants Bachelors & Masters en Business Mode, pour une formation d'initiation et de perfectionnement à l'usage du Tableur Excel.\n\nMes ateliers de formation s'appuient sur des exemples de tableurs en lien avec les métiers de la mode.\n\nJe mets au service des étudiants mon expérience passée dans la gestion de projet sur Excel, en tant que chef d'entreprise. J'interviens à la fois en français et en anglais, certaines classes étant internationales.\n\nJe suis vigilant sur la présentation des documents produits : concis, efficaces et élégants.",
+        "skills": [],
+        "startDate": {
+          "month": "Sep",
+          "year": 2019,
+          "text": "Sep 2019"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFlTOO2BAqFdw/company-logo_400_400/company-logo_400_400/0/1738079467469/esmod_international_logo?e=1781740800&v=beta&t=b5dobgF6WTtOcBxVch5qtlNPaRm-dHw2A_Okyw_NRW8",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Formateur tableur Excel",
+        "location": "Lyon, Auvergne-Rhône-Alpes, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "ESP Ecole Supérieure de Publicité, Communication et Marketing",
+        "companyLinkedinUrl": "https://www.linkedin.com/school/esp-ecole-sup%C3%A9rieure-de-publicit%C3%A9-communication-et-marketing/",
+        "companyId": "15099299",
+        "companyUniversalName": "esp-ecole-supérieure-de-publicité-communication-et-marketing",
+        "duration": null,
+        "description": null,
+        "skills": [],
+        "startDate": {
+          "month": "Sep",
+          "year": 2021,
+          "text": "Sep 2021"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C560BAQFEg6JczECCGw/company-logo_400_400/company-logo_400_400/0/1630583462894/esp_ecole_suprieure_de_publicit_communication_et_marketing_logo?e=1781740800&v=beta&t=qxp21J671n2IOySh5EdRim0hFZdWVVtUPfg2rYCW6tc",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Créateur de la Chaîne YouTube CLASSEXCEL",
+        "location": "Lyon, Auvergne-Rhône-Alpes, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "YouTube",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/youtube/",
+        "companyId": "16140",
+        "companyUniversalName": "youtube",
+        "duration": null,
+        "description": null,
+        "skills": [],
+        "startDate": {
+          "month": "Jul",
+          "year": 2021,
+          "text": "Jul 2021"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_400_400/B4EZb.zwGgGQAY-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=0GGmXahZszpw-iFoi8WztN6obfPwfz70wd8a_Lx9lsk",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Formateur Tableur Excel",
+        "location": "Lyon",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Ecole EAC",
+        "companyLinkedinUrl": "https://www.linkedin.com/school/ecoleeac/",
+        "companyId": "27154923",
+        "companyUniversalName": "ecoleeac",
+        "duration": null,
+        "description": "Depuis 2017, L'EAC me confie ses étudiants Bachelor en Médiation Culturelle, pour une formation d'initiation et de perfectionnement à l'usage du Tableur Excel.\n\nMon module de formation s'appuie sur des exemples de tableurs en lien direct avec les métiers de la médiation culturelle. \n\nJe mets au service des étudiants mon expérience passée dans la gestion culturelle, associée à un usage intense du tableur Excel, en tant que chef d'entreprise.\n\nJe m'efforce de transmettre mon expérience de terrain, loin de la théorie. Je mets l'accent sur la présentation des tableaux et des graphiques : concis, efficaces et élégants. \n\nDepuis 2018 L'INSTITUT NATIONAL DE GEMMOLOGIE, lié à l’EAC me confie lui aussi ses étudiants.",
+        "skills": [],
+        "startDate": {
+          "month": "Sep",
+          "year": 2017,
+          "text": "Sep 2017"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQFfTKZCPcDhjw/company-logo_400_400/company-logo_400_400/0/1707753951179/ecoleeac_logo?e=1781740800&v=beta&t=-nnI-4ybXf4pvJGw3tPUg4fdKvPBohvutXX7qNtFQaA",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Consultant Formateur en développement durable",
+        "location": "Lyon et toute la France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "RESSOURCES GASTRONOMIE DURABLE",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "Vous êtes un acteur/une actrice de la gastronomie ? \n\nLa raison d'être de mon activité : vous aider à développer la vôtre durablement, tout en réduisant son impact environnemental. \n\nAinsi vous augmenterez votre rentabilité, tout en en ayant une démarche environnementale remarquable ! Un cercle vertueux que vos clients apprécieront !\n\nDécouvrez grâce à ma formation professionnelle personnalisée comment économiser davantage :\n-\tvos énergies (électricité, gaz, …)\n-\tvos aliments et matières premières\n-\tvos consommables de salle et de bureau\n-\tvos produits d’entretien\n-\tvotre consommation d’eau\n\nProfitez de mon expertise métier, fondée sur plus de 15 années d’expérimentations concrètes. Des solutions validées par une pratique assidue au sein de ma propre entreprise de la restauration (BRIN d’SOUPE). \n\nBénéficiez de solutions concrètes, simples à mettre en place, rapide et efficaces, sans apport de matériel. \n\nVous aurez un interlocuteur passionné qui parle le même langage que vous et partage les mêmes préoccupations. A votre service, mon expérience du métier me permet d’aller rapidement à l’essentiel.",
+        "skills": [],
+        "startDate": {
+          "month": "Jun",
+          "year": 2017,
+          "text": "Jun 2017"
+        },
+        "endDate": {
+          "month": null,
+          "year": 2021,
+          "text": "2021"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Porteur de projet entrepreuneurial",
+        "location": "Lisbonne, Portugal",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "MARAVILHOOS",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "Après avoir revendu mon entreprise BRIN D’SOUPE, j’ai élaboré un projet d’établissement gourmand à Lisbonne. \n\nJe désirais tenter l'aventure et vivre une expérience d’expatriation, comme un bol d’air frais stimulant, le plaisir du challenge intellectuel, une ouverture sur le monde et les autres. \nJe me suis inscrit à l'ILCP de Lyon (Institut de Langue et Culture Portugaise) pour apprendre les bases du portugais et suivi des cours durant 1 an.\n\nDurant mes années « Brin d’Soupe » à Lyon, j’avais créé et expérimenté de nombreuses salades composées. Je disposais d’une quinzaine de recettes originales, plébiscitées par mes clients. Ce savoir-faire cuisinier constituait un patrimoine que je comptais proposer et mettre à profit à Lisbonne.\n\nPar ailleurs, je me passionne pour les spéculoos. J’ai appris à en maîtriser la recette avec mon propre mélange d’épices. J’ai constaté leur succès auprès de ma clientèle à Lyon. Je souhaitais faire découvrir aux lisboètes ce biscuit riche en cannelle, une épice qu’ils apprécient particulièrement. Associée à cette commercialisation, je souhaitais développer un concept ludique et gourmand de « Spéculoos-Portrait ».",
+        "skills": [],
+        "startDate": {
+          "month": "Mar",
+          "year": 2016,
+          "text": "Mar 2016"
+        },
+        "endDate": {
+          "month": "Dec",
+          "year": 2016,
+          "text": "Dec 2016"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Assistant bénévole de Professeurs de Taïchi et Qigong",
+        "location": "Lyon",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Dojo Lyon Masséna - Europe Lyon Aïkido",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "En 2007, je rejoins ce club sportif pour m’initier au TaïChiChuan et au Qi-Gong. \n\nAprès plusieurs années de pratique assidue, j’intègre l’équipe d’assistants bénévoles des professeurs. Avec mes collègues assistants, nous bénéficions d’un enseignement complémentaire approfondi et passionnant. \n\nJ’ai eu l’occasion d’animer quelques séances d’échauffements préalables aux cours, dans l’enceinte du dojo, sous la supervision de mes professeurs. \nJ’ai également animé des rencontres et des séances informelles de Taïchi et Qigong au Parc de la Tête d’Or de Lyon, durant deux saisons de congés d’été.\n\nMes nouvelles fonctions de formateur m’encouragent à conserver une pratique régulière, mais autonome, du Qigong et du Taïchichuan, toujours d’actualité.",
+        "skills": [],
+        "startDate": {
+          "month": "Sep",
+          "year": 2013,
+          "text": "Sep 2013"
+        },
+        "endDate": {
+          "month": "Jun",
+          "year": 2016,
+          "text": "Jun 2016"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Directeur-fondateur",
+        "location": "Lyon 6",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "BRIN D'SOUPE - Traiteur",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "Fin 1999 je crée la maison traiteur BRIN D'SOUPE à Lyon. En quinze ans, j'ai formé 7 apprentis cuisiniers. \n\nMa collaboration antérieure avec M. PIERRE GAGNAIRE a encouragé mon goût pour un travail raffiné, empreint d'imagination.\n\nMa passion : Bienfaits nutritionnels, gastronomie et bien-être !\n\nLes fruits et légumes étaient privilégiés afin de permettre d'atteindre avec facilité et gourmandise les objectifs du Programme Nutrition Santé (consommer au moins 5 fruits et légumes par jour).\n\nJ'avais plaisir à associer le bon sens des cuisines de terroir (comme les soupes) à la recherche des meilleures combinaisons aromatiques et diététiques. Je réduisais au maximum l'usage des corps gras pour préserver toutes les qualités nutritionnelles et gustatives de mes préparations gourmandes.\n\nMa clientèle était essentiellement constituée de personnes actives, soucieuses d’optimiser leur temps de repas, tout en veillant à leur équilibre alimentaire.",
+        "skills": [],
+        "startDate": {
+          "month": "Dec",
+          "year": 1999,
+          "text": "Dec 1999"
+        },
+        "endDate": {
+          "month": "Feb",
+          "year": 2016,
+          "text": "Feb 2016"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Secrétaire de direction",
+        "location": "Région de Lyon, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Association ENTR'AIDS",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "Fin des année 80.  Dans mon entourage, plusieurs personnes sont frappées par le SIDA. Je me mobilise activement comme bénévole pour appuyer leur combat et la reconnaissance de leurs droits. \n\nJe rejoins Entr’Aids pour accomplir des tâches de secrétariat et d'accueil téléphonique, une motivation chevillée au corps. Rapidement, les co-fondateurs de l’association (le Dr Thierry Saint Marc et l’infirmière Perrine Périllat) me confient davantage de responsabilités. \n\nJe participe à l’organisation de la 1ère « Conférence Internationale sur la Prise en Charge Extra Hospitalière des personnes atteintes de SIDA\" : le CONGRES LYON HIV93. \n\nL’activité de l’association (coordination de soins à domicile pour les personnes atteintes de SIDA) répondait à un besoin urgent et croissant. Les traitements actuels n’existaient pas à cette époque et les ravages terribles. \n\nDans cette dynamique, nous sommes parvenus à mobiliser des fonds pour accroître les services de l'association, au profit des personnes atteintes par le VIH-SIDA. L'ampleur du travail était telle qu'un encadrement professionnel pérenne et à temps plein devenait nécessaire ; Les cofondateurs d'Entr'Aids m’ont proposé un emploi de Secrétaire de Direction, que j’ai accepté. \n\nMes attributions de poste m’ont permis d’expérimenter l’autonomie, la prise de décisions et la responsabilité. Mon poste consistait à  accueillir les visiteurs, assurer le standard téléphonique, le secrétariat de direction, la saisie de la comptabilité courante, la co-animation des réunions de bénévoles, monter des dossiers de demandes de subvention et co-organiser des conférences médicales internationales.",
+        "skills": [],
+        "startDate": {
+          "month": "Sep",
+          "year": 1991,
+          "text": "Sep 1991"
+        },
+        "endDate": {
+          "month": "Feb",
+          "year": 1999,
+          "text": "Feb 1999"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Dirigeant Co-fondateur",
+        "location": "Région de Lyon, France",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Association LES VIOLONCELLES EN FOLIE",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "En 1987, je fais la connaissance d’un jeune violoncelliste, M. Philippe LENOIR, 1er Prix du Conservatoire National de Musique de Paris. Il vient d’être recruté par l’Opéra de Lyon au poste de 2ème Violoncelle Solo de l’Orchestre.\n\nAvec des amis, nous créons l’Association VIOLONCELLES EN FOLIE, destinée à promouvoir les arts du violoncelle :\n- recherche de partitions dans les fonds anciens de bibliothèques\n- organisation de concerts \n- secrétariat d’artiste \n- attaché de presse\n\nEn 1990, Philippe Lenoir découvre à la Bibliothèque Nationale de France (Paris) des partitions de Sonates pour Violoncelle, oubliées depuis des lustres. Oeuvres du compositeur Joseph Bodin de Boismortier, Philippe Lenoir décide de les donner en concert, puis de les graver sur disque. Il s’agira du premier enregistrement mondial de ces œuvres du patrimoine musical français. \n\nMon travail, d'abord bénévole, deviendra rémunéré en 1993 et consistera alors à :\n- promouvoir lesdits concerts et en assurer la logistique\n- monter plusieurs dossiers de cofinancement et demandes de subventions \n- rassembler une équipe technique (preneur de son, photographe portraitiste, graphiste, monteur numérique, éditeur, diffuseur)\n- planifier, organiser et assurer la maintenance lors des séances d’enregistrement \n- assurer les relations avec la presse spécialisée (promotion)\n- assurer le suivi commercial de la mise en vente de ce disque\n- assurer la gestion des stocks\n- tenir la comptabilité de l’association\n\nLe disque de Philippe Lenoir est commercialisé en 1992, il est salué par la critique et reçoit plusieurs distinctions.",
+        "skills": [],
+        "startDate": {
+          "month": "May",
+          "year": 1989,
+          "text": "May 1989"
+        },
+        "endDate": {
+          "month": "Oct",
+          "year": 1994,
+          "text": "Oct 1994"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Chef pâtissier",
+        "location": "Saint Etienne - Rue G.Tessier",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Restaurant PIERRE GAGNAIRE",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "Le Chef Pierre Gagnaire me recrute pour le poste de Pâtissier en chef dans son premier restaurant, situé à Saint Etienne (42).\n\nSous sa direction, mais de façon autonome, je serai responsable de la fabrication des desserts, entremets, glaces et autres pâtisseries. \n\nJe garde un souvenir précieux de notre collaboration. Un parcours interrompu par mon « appel sous les drapeaux » en août 84. \nEntre temps et malgré mon admiration pour Monsieur Gagnaire, je lui signifierai mon intention de ne pas revenir dans son établissement où il me proposait pourtant de reprendre mon poste, à l’issue de mon service militaire. \n\nÀ 22 ans, bien que passionné par les arts culinaires, je ressens au plus profond de moi que ma vie peut s’enrichir d’expériences professionnelles multiples et complémentaires. Une curiosité qui me poursuivra jusqu’à aujourd’hui, mêlant le refus de la routine à une envie d’explorer le monde et sa diversité.",
+        "skills": [],
+        "startDate": {
+          "month": "Nov",
+          "year": 1983,
+          "text": "Nov 1983"
+        },
+        "endDate": {
+          "month": "Aug",
+          "year": 1984,
+          "text": "Aug 1984"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "ACoAACR4Wx4BPN9HopV0xMZgZ5gp7h6aOToLqbw",
+    "publicIdentifier": "antoine-verhaeghe",
+    "linkedinUrl": "https://www.linkedin.com/in/antoine-verhaeghe",
+    "firstName": "Antoine",
+    "lastName": "Verhaeghe",
+    "headline": "Membre du Global Information Network | Créateur de contenu audiovisuel | Amateur d’alimentation et de santé | Autisme",
+    "about": "Intéressé par la création de contenu, la nutrition et l'étiquette, je suis un créateur de contenu audiovisuel. Fort de plusieurs années d'expérience sur YouTube où je partageais (et partage toujours) ma vie de personne avec de l'autisme via mes vidéos et diffusions en direct, je m'efforce d'offrir un contenu authentique, instructif et divertissant à ma communauté et mon audience, en mettant en avant des perspectives uniques (et parfois controversées) !",
+    "followerCount": 43,
+    "connectionsCount": 41,
+    "currentPosition": [
+      {
+        "companyId": "16140",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/youtube/",
+        "companyName": "YouTube"
+      }
+    ],
+    "experience": [
+      {
+        "position": "Youtubeur",
+        "location": "Ille-et-Vilaine, Bretagne, France",
+        "employmentType": "Self-employed",
+        "workplaceType": null,
+        "companyName": "YouTube",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/youtube/",
+        "companyId": "16140",
+        "companyUniversalName": "youtube",
+        "duration": null,
+        "description": null,
+        "skills": [],
+        "startDate": {
+          "month": "Jun",
+          "year": 2020,
+          "text": "Jun 2020"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_400_400/B4EZb.zwGgGQAY-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=0GGmXahZszpw-iFoi8WztN6obfPwfz70wd8a_Lx9lsk",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Streamer",
+        "location": "Ille-et-Vilaine, Bretagne, France",
+        "employmentType": "Self-employed",
+        "workplaceType": null,
+        "companyName": "YouTube",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/youtube/",
+        "companyId": "16140",
+        "companyUniversalName": "youtube",
+        "duration": null,
+        "description": null,
+        "skills": [],
+        "startDate": {
+          "month": "Jan",
+          "year": 2022,
+          "text": "Jan 2022"
+        },
+        "endDate": {
+          "month": "Jul",
+          "year": 2024,
+          "text": "Jul 2024"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_400_400/B4EZb.zwGgGQAY-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=0GGmXahZszpw-iFoi8WztN6obfPwfz70wd8a_Lx9lsk",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Animateur de podcast",
+        "location": "Ille-et-Vilaine, Bretagne, France",
+        "employmentType": "Freelance",
+        "workplaceType": null,
+        "companyName": "l'Étiquette au quotidien",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/monsieur-stephane-laurent/",
+        "companyId": "104905148",
+        "companyUniversalName": "monsieur-stephane-laurent",
+        "duration": null,
+        "description": null,
+        "skills": [],
+        "startDate": {
+          "month": "Aug",
+          "year": 2024,
+          "text": "Aug 2024"
+        },
+        "endDate": {
+          "month": "Jun",
+          "year": 2025,
+          "text": "Jun 2025"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGWiUNlRG8m_A/company-logo_400_400/company-logo_400_400/0/1733325452091/ltiquette_au_quotidien_logo?e=1781740800&v=beta&t=5iTY4MvFco4Qd8qvv8ovMAzzDeTVkpD8MeqOS7TP0JE",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Stagiaire",
+        "location": "Gévezé, Bretagne, France",
+        "employmentType": "Internship",
+        "workplaceType": null,
+        "companyName": "La Menuiserie Brétillienne",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "Stage de 2-3 jours dans le secteur du travail du bois, incluant des déplacements pour observer diverses interventions. Bien que ce stage ait mis en lumière certaines lacunes dans la compréhension des instructions, il m'a permis de découvrir un domaine inhabituel et d'affiner ma vision professionnelle.",
+        "skills": [],
+        "startDate": {
+          "month": "Sep",
+          "year": 2019,
+          "text": "Sep 2019"
+        },
+        "endDate": {
+          "month": "Sep",
+          "year": 2019,
+          "text": "Sep 2019"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Stagiaire",
+        "location": "Tinténiac, Bretagne, France",
+        "employmentType": "Internship",
+        "workplaceType": null,
+        "companyName": "Le Fournil de Féwen",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/le-fournil-de-fewen/",
+        "companyId": "75310367",
+        "companyUniversalName": "le-fournil-de-fewen",
+        "duration": null,
+        "description": "Stage de 5 jours au Fournil de Féwen dans le but de découvrir le métier de boulanger-pâtissier. J'ai découvert les techniques de préparation et de cuisson, tout en participant à la production quotidienne. Cette expérience m'a permis de mieux comprendre mes intérêts professionnels et d'affiner mon orientation dans la vie.",
+        "skills": [],
+        "startDate": {
+          "month": "Jun",
+          "year": 2019,
+          "text": "Jun 2019"
+        },
+        "endDate": {
+          "month": "Jun",
+          "year": 2019,
+          "text": "Jun 2019"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQEfINMeFg642w/img-crop_100/B4EZv0Smk6H8AM-/0/1769330076795?e=1781740800&v=beta&t=TUka7-c74L3mTnHz21agk0N6_xS_Im3Hxu9kaCwO_e4",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Éditeur vidéo",
+        "location": "Ille-et-Vilaine, Bretagne, France",
+        "employmentType": "Freelance",
+        "workplaceType": null,
+        "companyName": "YouTube",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/youtube/",
+        "companyId": "16140",
+        "companyUniversalName": "youtube",
+        "duration": null,
+        "description": null,
+        "skills": [],
+        "startDate": {
+          "month": "Aug",
+          "year": 2017,
+          "text": "Aug 2017"
+        },
+        "endDate": {
+          "month": "Nov",
+          "year": 2018,
+          "text": "Nov 2018"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_400_400/B4EZb.zwGgGQAY-/0/1748031701722/youtube_logo?e=1781740800&v=beta&t=0GGmXahZszpw-iFoi8WztN6obfPwfz70wd8a_Lx9lsk",
+          "sizes": []
+        }
+      }
+    ]
+  },
+  {
+    "id": "ACoAAAyOs2kB8EkERgpXxFAex2d4DrjZ6fEwKQ8",
+    "publicIdentifier": "jjneder",
+    "linkedinUrl": "https://www.linkedin.com/in/jjneder",
+    "firstName": "Jenn",
+    "lastName": "Jacome🤳",
+    "headline": "Créateur de contenu [ J'apprends, je teste et je te raconte]",
+    "about": "Je me considère testeur dans la création de contenu, notamment sur YouTube \nJ'apprends le fonctionnement de cette plate-forme. \nJ'analyse les données et je teste de différentes stratégies. \nAprès,  je te raconte tout ici.😉",
+    "followerCount": 133,
+    "connectionsCount": 106,
+    "currentPosition": [
+      {
+        "position": "Youtuber",
+        "location": null,
+        "employmentType": "Self-employed",
+        "workplaceType": null,
+        "companyName": "Youtube ",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "Dans la vie il faut partager ses passions et hobbies. En me lançant dans la création de contenu j'ai découvert que partager ce que tu aimes t'apporte beaucoup dans la vie. Donc voilà ! Si t'es fan de Marvel dans ton temps libre, et tu veux passer un bon moment apres ton travail, n'hésite pas à visiter ma chaîne YouTube 😉",
+        "skills": [],
+        "startDate": {
+          "month": "Jun",
+          "year": 2023,
+          "text": "Jun 2023"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      }
+    ],
+    "experience": [
+      {
+        "position": "Youtuber",
+        "location": null,
+        "employmentType": "Self-employed",
+        "workplaceType": null,
+        "companyName": "Youtube ",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "Dans la vie il faut partager ses passions et hobbies. En me lançant dans la création de contenu j'ai découvert que partager ce que tu aimes t'apporte beaucoup dans la vie. Donc voilà ! Si t'es fan de Marvel dans ton temps libre, et tu veux passer un bon moment apres ton travail, n'hésite pas à visiter ma chaîne YouTube 😉",
+        "skills": [],
+        "startDate": {
+          "month": "Jun",
+          "year": 2023,
+          "text": "Jun 2023"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Podcaster",
+        "location": "Hérault, Occitanie, France",
+        "employmentType": "Self-employed",
+        "workplaceType": null,
+        "companyName": "Spotify for Podcasters",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/spotify-for-creators/",
+        "companyId": "93806488",
+        "companyUniversalName": "spotify-for-creators",
+        "duration": null,
+        "description": "\"Connexion Hispana\", le podcast qui vous aidera à améliorer votre espagnol tout en vous faisant découvrir la culture et la vie des pays hispanophones.",
+        "skills": [],
+        "startDate": {
+          "month": "Apr",
+          "year": 2023,
+          "text": "Apr 2023"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/D4E0BAQHMfZxPT4mfqA/company-logo_400_400/company-logo_400_400/0/1681142900410?e=1781740800&v=beta&t=rxEzNBxJSM7eI-Rtkh3mHxDJMppDaYZ4QvG9S4WeGb8",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Responsable planification",
+        "location": "Lunel, Occitanie, France",
+        "employmentType": "Permanent",
+        "workplaceType": null,
+        "companyName": "Hygiène Partenaire",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": null,
+        "skills": [],
+        "startDate": {
+          "month": "Dec",
+          "year": 2020,
+          "text": "Dec 2020"
+        },
+        "endDate": {
+          "text": "Present"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Technicien de propreté",
+        "location": "Montpellier, Occitanie, France",
+        "employmentType": "Permanent",
+        "workplaceType": null,
+        "companyName": "Apropo",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": null,
+        "skills": [],
+        "startDate": {
+          "month": "Oct",
+          "year": 2013,
+          "text": "Oct 2013"
+        },
+        "endDate": {
+          "month": "Mar",
+          "year": 2022,
+          "text": "Mar 2022"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Auxiliar Administrativo",
+        "location": "Santa Coloma de Gramenet",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Asesoría Nápoles",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "Apoyo en los departamento de recursos humanos y contabilidad, archivacion, codificación en cuantas contables y cobro a clientes y proveedores.",
+        "skills": [],
+        "startDate": {
+          "month": "Feb",
+          "year": 2012,
+          "text": "Feb 2012"
+        },
+        "endDate": {
+          "month": "May",
+          "year": 2012,
+          "text": "May 2012"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Dependiente/mozo de almacén/ vendedor",
+        "location": "Sant Adrià del Besós",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Alcampo S.A.",
+        "companyLinkedinUrl": "https://www.linkedin.com/company/auchan/",
+        "companyId": "6533",
+        "companyUniversalName": "auchan",
+        "duration": null,
+        "description": "Organización del almacén, control de stock, atención al cliente y venta.",
+        "skills": [],
+        "startDate": {
+          "month": "Aug",
+          "year": 2011,
+          "text": "Aug 2011"
+        },
+        "endDate": {
+          "month": "Jan",
+          "year": 2012,
+          "text": "Jan 2012"
+        },
+        "companyLogo": {
+          "url": "https://media.licdn.com/dms/image/v2/C4E0BAQFXmI6LYRtTmw/company-logo_400_400/company-logo_400_400/0/1631331748410?e=1781740800&v=beta&t=Glx_eay7zmPTbUHtoeH5AZ-Q0yxpd_Aj7mtwSsmAd3Q",
+          "sizes": []
+        }
+      },
+      {
+        "position": "Transportista",
+        "location": "Zona Franca",
+        "employmentType": null,
+        "workplaceType": null,
+        "companyName": "Redur",
+        "companyLinkedinUrl": null,
+        "companyId": null,
+        "companyUniversalName": null,
+        "duration": null,
+        "description": "Repartir recambio de coches a concesionarios y otros materiales a grandes superficies; también recogida de mercancía.",
+        "skills": [],
+        "startDate": {
+          "month": "Nov",
+          "year": 2010,
+          "text": "Nov 2010"
+        },
+        "endDate": {
+          "month": "Aug",
+          "year": 2011,
+          "text": "Aug 2011"
+        },
+        "companyLogo": {
+          "url": "",
+          "sizes": []
+        }
+      }
+    ]
+  }
+]
