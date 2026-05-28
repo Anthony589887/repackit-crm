@@ -32,17 +32,16 @@ test('every mapped profile has a non-empty linkedinUrl, about and headline', () 
   }
 });
 
-test('Jonathan Parker keeps his "Maison Digitale" YouTube experience', () => {
-  const jonathan = byName('Jonathan');
-  const yt = jonathan.experiences.find(
-    (e) =>
-      e.companyName === 'YouTube' && /Maison Digitale/.test(e.position ?? ''),
+test('Camille Roy keeps her "TECHNOVA" YouTube experience', () => {
+  const camille = byName('Camille');
+  const yt = camille.experiences.find(
+    (e) => e.companyName === 'YouTube' && /TECHNOVA/.test(e.position ?? ''),
   );
-  assert.ok(yt, 'expected a YouTube / Maison Digitale experience');
+  assert.ok(yt, 'expected a YouTube / TECHNOVA experience');
 });
 
 test('experience objects expose only position/companyName/description', () => {
-  const exp = byName('Jonathan').experiences[0];
+  const exp = byName('Camille').experiences[0];
   assert.deepEqual(Object.keys(exp).sort(), [
     'companyName',
     'description',
@@ -50,10 +49,10 @@ test('experience objects expose only position/companyName/description', () => {
   ]);
 });
 
-test('accented linkedinUrl is preserved (Axel Guérot)', () => {
-  const axel = byName('Axel');
-  assert.match(axel.linkedinUrl, /^https:\/\/www\.linkedin\.com\/in\//);
-  assert.ok(axel.linkedinUrl.includes('guérot'));
+test('accented linkedinUrl is preserved (Théo Lefèvre)', () => {
+  const theo = byName('Théo');
+  assert.match(theo.linkedinUrl, /^https:\/\/www\.linkedin\.com\/in\//);
+  assert.ok(theo.linkedinUrl.includes('lefèvre'));
 });
 
 test('mapper is defensive on minimal / malformed items', () => {
