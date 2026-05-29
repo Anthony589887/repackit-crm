@@ -25,6 +25,7 @@ import {
   updateLeadNotes,
   updateLeadStatus,
   updateOutreachStatus as dbUpdateOutreachStatus,
+  findLeadByLinkedin,
   upsertLead,
   reclassifyUnassigned,
   db,
@@ -843,4 +844,167 @@ export async function getFunnelData(
     market === "all" ? "All markets" : market.toUpperCase();
   const scopeLabel = `${marketLabel} · ${period}`;
   return { overview, byNiche, byTemplate, byChannel, scopeLabel };
+}
+
+// ============================================================
+// LinkedIn-first import pipeline (Sprint 5, option B)
+// Phase 1: one non-blocking Apify run for the whole list (.start) + poll.
+// Phase 2: chunked Sonnet → YouTube → routing → DB (5 profiles / call).
+// ============================================================
+
+import {
+  startLinkedInScrape,
+  getScrapeRunStatus,
+  listScrapedProfiles,
+} from "@/lib/linkedin/harvest";
+import { extractYoutubeFromLinkedin } from "@/lib/linkedin/extractYoutube";
+import { resolveYoutubeChannel } from "@/lib/linkedin/resolve";
+import {
+  enrichProfilesChunk,
+  type NoChannelEntry,
+} from "@/lib/linkedin/import";
+
+function linkedinConfigError(): string | null {
+  if (!isApifyConfigured()) return "APIFY_API_TOKEN not configured";
+  if (!isClaudeConfigured()) return "ANTHROPIC_API_KEY not configured";
+  const yt = process.env.YOUTUBE_API_KEY;
+  if (!yt || yt === "placeholder_change_me")
+    return "YOUTUBE_API_KEY not configured";
+  return null;
+}
+
+export interface StartLinkedinImportResult {
+  runId: string | null;
+  datasetId: string | null;
+  submitted: number;
+  error?: string;
+}
+
+export async function startLinkedinImport(
+  urls: string[],
+): Promise<StartLinkedinImportResult> {
+  const cfg = linkedinConfigError();
+  if (cfg) return { runId: null, datasetId: null, submitted: 0, error: cfg };
+  const clean = urls.map((u) => u.trim()).filter(Boolean);
+  if (clean.length === 0) {
+    return {
+      runId: null,
+      datasetId: null,
+      submitted: 0,
+      error: "No LinkedIn URLs to import",
+    };
+  }
+  try {
+    const { runId, datasetId } = await startLinkedInScrape(clean);
+    return { runId, datasetId, submitted: clean.length };
+  } catch (e) {
+    return {
+      runId: null,
+      datasetId: null,
+      submitted: 0,
+      error: `Apify start failed: ${e instanceof Error ? e.message : String(e)}`,
+    };
+  }
+}
+
+export interface LinkedinRunStatusResult {
+  status: string;
+  ready: boolean;
+  failed: boolean;
+  error?: string;
+}
+
+export async function getLinkedinRunStatus(
+  runId: string,
+): Promise<LinkedinRunStatusResult> {
+  try {
+    const s = await getScrapeRunStatus(runId);
+    return {
+      status: s.status,
+      ready: s.ready,
+      failed: s.failed,
+      error: s.failed ? `Apify run ${s.status}` : undefined,
+    };
+  } catch (e) {
+    return {
+      status: "ERROR",
+      ready: false,
+      failed: true,
+      error: e instanceof Error ? e.message : String(e),
+    };
+  }
+}
+
+export interface EnrichLinkedinChunkResult {
+  processed: number;
+  inserted: number;
+  needsReview: number;
+  alreadyExisted: number;
+  errors: number;
+  noChannel: NoChannelEntry[];
+  searchListCalls: number;
+  nextCursor: number;
+  total: number;
+  remaining: number;
+  done: boolean;
+  error?: string;
+}
+
+export async function enrichLinkedinChunk(
+  datasetId: string,
+  cursor: number,
+  limit: number = 5,
+): Promise<EnrichLinkedinChunkResult> {
+  const base: EnrichLinkedinChunkResult = {
+    processed: 0,
+    inserted: 0,
+    needsReview: 0,
+    alreadyExisted: 0,
+    errors: 0,
+    noChannel: [],
+    searchListCalls: 0,
+    nextCursor: cursor,
+    total: 0,
+    remaining: 0,
+    done: true,
+  };
+  const cfg = linkedinConfigError();
+  if (cfg) return { ...base, error: cfg };
+  const apiKey = process.env.YOUTUBE_API_KEY ?? "";
+  try {
+    const { profiles, total, read } = await listScrapedProfiles(
+      datasetId,
+      cursor,
+      limit,
+    );
+    const chunk = await enrichProfilesChunk(
+      profiles,
+      {
+        extractYoutube: extractYoutubeFromLinkedin,
+        resolveChannel: (extraction, profile) =>
+          resolveYoutubeChannel(extraction, profile, apiKey),
+        findLeadByLinkedin,
+        upsertLead,
+      },
+      400,
+    );
+    const nextCursor = cursor + read;
+    const done = read === 0 || nextCursor >= total;
+    if (done) {
+      revalidatePath("/import-linkedin");
+      revalidatePath("/leads");
+    }
+    return {
+      ...chunk,
+      nextCursor,
+      total,
+      remaining: Math.max(0, total - nextCursor),
+      done,
+    };
+  } catch (e) {
+    return {
+      ...base,
+      error: e instanceof Error ? e.message : String(e),
+    };
+  }
 }

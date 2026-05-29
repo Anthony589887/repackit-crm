@@ -3,7 +3,11 @@ import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { mapApifyItemToProfile, type LinkedInProfile } from '../harvest';
+import {
+  mapApifyItemToProfile,
+  interpretRunStatus,
+  type LinkedInProfile,
+} from '../harvest';
 
 // Real HarvestAPI dataset (10 FR profiles), trimmed to the mapped fields but
 // keeping the native `experience` array shape the wrapper receives in prod.
@@ -72,4 +76,13 @@ test('mapper is defensive on minimal / malformed items', () => {
   assert.equal(badExp.experiences[0].position, 'Founder');
   assert.equal(badExp.experiences[0].companyName, null);
   assert.equal(badExp.experiences[3].companyName, 'YouTube');
+});
+
+test('interpretRunStatus flags ready / failed / in-progress', () => {
+  assert.deepEqual(interpretRunStatus('SUCCEEDED'), { ready: true, failed: false });
+  assert.deepEqual(interpretRunStatus('RUNNING'), { ready: false, failed: false });
+  assert.deepEqual(interpretRunStatus('READY'), { ready: false, failed: false });
+  assert.deepEqual(interpretRunStatus('FAILED'), { ready: false, failed: true });
+  assert.deepEqual(interpretRunStatus('TIMED-OUT'), { ready: false, failed: true });
+  assert.deepEqual(interpretRunStatus('ABORTED'), { ready: false, failed: true });
 });
