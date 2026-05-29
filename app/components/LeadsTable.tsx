@@ -691,6 +691,22 @@ export default function LeadsTable({
                       {lead.country && (
                         <span className="text-gray-400">{lead.country}</span>
                       )}
+                      {lead.source === "linkedin" && (
+                        <span
+                          className="rounded bg-sky-100 px-1.5 py-0.5 text-[10px] font-medium text-sky-700"
+                          title="Imported from LinkedIn"
+                        >
+                          LinkedIn
+                        </span>
+                      )}
+                      {lead.needs_review === 1 && (
+                        <span
+                          className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-800"
+                          title={`Low-confidence match${lead.confidence != null ? ` (${lead.confidence}%)` : ""} — verify the channel`}
+                        >
+                          à vérifier
+                        </span>
+                      )}
                     </div>
                   </td>
                   <td className="px-4 py-2.5 align-top tabular-nums text-gray-800">

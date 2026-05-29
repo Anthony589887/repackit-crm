@@ -9,6 +9,7 @@ export default function Nav() {
   const isLeads = pathname.startsWith("/leads");
   const isOutreach = pathname.startsWith("/outreach");
   const isFunnel = pathname.startsWith("/funnel");
+  const isImport = pathname.startsWith("/import-linkedin");
 
   return (
     <header className="border-b border-gray-200 bg-white">
@@ -56,6 +57,16 @@ export default function Nav() {
             }
           >
             Funnel
+          </Link>
+          <Link
+            href="/import-linkedin"
+            className={
+              isImport
+                ? "font-medium text-gray-900"
+                : "text-gray-500 hover:text-gray-900"
+            }
+          >
+            Import LinkedIn
           </Link>
         </nav>
       </div>
